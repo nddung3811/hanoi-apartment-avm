@@ -12,7 +12,9 @@ license = { file = "LICENSE" }
 authors = [
     { name = "Hanoi Apartment AVM contributors" },
 ]
-dependencies = []
+dependencies = [
+    "duckdb>=1.0",
+]
 
 [project.optional-dependencies]
 dev = [

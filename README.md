@@ -39,6 +39,17 @@ python -m pip install --upgrade pip
 python -m pip install -e ".[dev]"
 ```
 
+Run the offline acquisition smoke pipeline:
+
+```bash
+python scripts/smoke_crawl.py --source fixture
+```
+
+The fixture pipeline records discovery and snapshot metadata in
+`data/metadata/acquisition.duckdb`, stores gzip-compressed raw bytes under
+`data/raw/`, and reads the payload back to verify replay. These generated files
+are local-only and ignored by Git. No live portal adapter is included yet.
+
 Run the test suite and lint checks:
 
 ```bash
