@@ -19,19 +19,20 @@ class StoredPayload:
     sha256: str
     path: Path
     created: bool
+    relative_path: Path
 
     @property
     def storage_path(self) -> str:
         """Portable path string suitable for snapshot metadata."""
 
-        return self.path.as_posix()
+        return self.relative_path.as_posix()
 
 
 class RawPayloadStore:
     """Store gzip-compressed bodies without ever overwriting an existing path."""
 
     def __init__(self, root: Path | str = Path("data/raw")) -> None:
-        self.root = Path(root)
+        self.root = Path(root).resolve()
 
     def store(
         self,
@@ -43,25 +44,26 @@ class RawPayloadStore:
         """Write a body once and return its content-addressed storage details."""
 
         _validate_source(source)
-        fetched_at_utc = _as_utc(fetched_at_utc)
+        _as_utc(fetched_at_utc)
         digest = hashlib.sha256(body).hexdigest()
-        target = (
-            self.root
-            / source
-            / f"{fetched_at_utc:%Y}"
-            / f"{fetched_at_utc:%m}"
-            / f"{fetched_at_utc:%d}"
-            / f"{digest}.html.gz"
-        )
+        relative_target = Path(source) / digest[:2] / f"{digest}.html.gz"
+        target = self.root / relative_target
         target.parent.mkdir(parents=True, exist_ok=True)
         compressed = gzip.compress(body, mtime=0)
 
-        existing_target = self._find_existing_payload(digest)
+        existing_target = (
+            target if target.exists() else self._find_legacy_payload(digest)
+        )
         if existing_target is not None:
             existing = self.read(existing_target)
             if hashlib.sha256(existing).hexdigest() != digest:
                 raise ValueError(f"Payload integrity mismatch: {existing_target}")
-            return StoredPayload(digest, existing_target, created=False)
+            return StoredPayload(
+                digest,
+                existing_target,
+                created=False,
+                relative_path=existing_target.relative_to(self.root),
+            )
 
         try:
             with target.open("xb") as file:
@@ -70,12 +72,18 @@ class RawPayloadStore:
             existing = self.read(target)
             if hashlib.sha256(existing).hexdigest() != digest:
                 raise ValueError(f"Payload integrity mismatch: {target}") from None
-            return StoredPayload(digest, target, created=False)
+            return StoredPayload(
+                digest, target, created=False, relative_path=relative_target
+            )
 
-        return StoredPayload(digest, target, created=True)
+        return StoredPayload(
+            digest, target, created=True, relative_path=relative_target
+        )
 
-    def _find_existing_payload(self, digest: str) -> Path | None:
-        for candidate in self.root.rglob(f"{digest}.html.gz"):
+    def _find_legacy_payload(self, digest: str) -> Path | None:
+        """Reuse date-partitioned payloads written by the pre-migration layout."""
+
+        for candidate in self.root.glob(f"*/????/??/??/{digest}.html.gz"):
             return candidate
         return None
 

@@ -6,7 +6,10 @@ Research foundation for an asking-price Automated Valuation Model (AVM) for Hano
 
 Version 1 is intended to predict a listing's asking price. It is not a transaction-price model and does not claim to estimate fair market value.
 
-The project is currently in the data acquisition and data-quality research phase. Crawler, parser, modeling, feature engineering, entity-resolution, NLP, and portal-specific implementations are intentionally deferred.
+The project is currently in the data acquisition and data-quality research
+phase. Only bounded acquisition smoke adapters exist; production crawling,
+parsing, modeling, feature engineering, entity resolution, and NLP remain
+intentionally deferred.
 
 The planned high-level pipeline is:
 
@@ -58,6 +61,24 @@ The fixture pipeline records discovery and snapshot metadata in
 are local-only and ignored by Git. Batdongsan live mode is currently disabled
 pending the source-access review in
 `docs/research/source_access_batdongsan.md`.
+
+Run the selected Mogi adapter entirely offline:
+
+```bash
+python scripts/smoke_crawl.py --source mogi --max-pages 1 --max-details 5
+```
+
+After reviewing `docs/research/source_access_mogi.md`, a deliberately bounded
+live smoke must be invoked explicitly. It is sequential, disables retries, and
+enforces a minimum three-second delay:
+
+```bash
+python scripts/smoke_crawl.py --source mogi --live --max-pages 1 --max-details 5 --delay-seconds 5
+```
+
+Mogi access is approved only for this small non-commercial research smoke.
+Commercial use or a larger collection requires a fresh access review and,
+where appropriate, written permission.
 
 Run the test suite and lint checks:
 

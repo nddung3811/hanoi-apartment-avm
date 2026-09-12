@@ -3,5 +3,11 @@
 from avm.sources.base import SourceAdapter
 from avm.sources.batdongsan import BatdongsanAdapter
 from avm.sources.fixture import FixtureSourceAdapter
+from avm.sources.mogi import MogiAdapter
 
-__all__ = ["BatdongsanAdapter", "FixtureSourceAdapter", "SourceAdapter"]
+__all__ = [
+    "BatdongsanAdapter",
+    "FixtureSourceAdapter",
+    "MogiAdapter",
+    "SourceAdapter",
+]

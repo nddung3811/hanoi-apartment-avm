@@ -23,11 +23,14 @@ DuckDB stores only compact provenance rows in `discoveries` and `snapshots`.
 Raw response bytes are stored outside DuckDB in gzip-compressed files:
 
 ```text
-data/raw/<source>/<YYYY>/<MM>/<DD>/<sha256>.html.gz
+data/raw/<source>/<sha-prefix>/<sha256>.html.gz
 ```
 
-The SHA-256 is calculated from the uncompressed response bytes. A body that is
-already present is reused, so separate snapshots can reference one payload.
+The SHA-256 is calculated from the uncompressed response bytes and determines
+the payload path; observation dates remain in snapshot metadata. This provides
+cross-date physical deduplication while separate snapshots preserve each
+observation time. The store continues to read and reuse legacy date-partitioned
+paths created before this layout change, so historical metadata remains valid.
 The `body_storage_path` column stores the file path used for replay.
 
 ## Immutable raw storage

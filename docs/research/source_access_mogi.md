@@ -1,0 +1,96 @@
+# Mogi source-access gate
+
+## Decision
+
+**GO, conditional, for one tiny non-commercial manual smoke only.**
+
+Checked at `2026-09-12T14:36:33+07:00`
+(`2026-09-12T07:36:33Z`). This is a technical access assessment, not legal
+advice. Recheck before any later audit or larger collection.
+
+## URLs checked
+
+- `https://mogi.vn/robots.txt`
+- `https://trogiup.mogi.vn/dieu-khoan-su-dung/`
+- `https://mogi.vn/ha-noi/mua-can-ho-chung-cu`
+- `https://mogi.vn/quan-cau-giay/mua-can-ho-chung-cu/gia-dinh-can-ban-chcc-cao-cap-toa-trung-yen-1-trung-kinh-hn-id22752905`
+
+The detail URL was obtained from the checked category page. No seller contact
+fields were extracted or retained in research documentation or fixtures.
+
+## robots.txt findings
+
+The `User-agent: *` group says `Allow: /` and disallows several paths including
+`/trang-ca-nhan/`, `/api/`, `/template/`, `/MarketPrice/`, and `/Property/`, plus
+selected tracking-query patterns. The chosen lowercase category and detail
+paths do not match those exclusions. No crawl delay is declared.
+
+## Terms findings and uncertainty
+
+The current Mogi Terms page states that using any part of Mogi for a commercial
+purpose or on behalf of a third party requires written permission. The review
+did not find an explicit clause naming robots, spiders, crawlers, scraping, or
+automated collection. This project is therefore assumed to be non-commercial
+research for this smoke only.
+
+That absence is not affirmative permission. Listing content is user-provided
+and may carry rights belonging to Mogi or listing authors. Raw responses remain
+private, local research artifacts and must not be committed or republished. If
+the project becomes commercial, collection scales up, or Terms/robots change,
+live acquisition must stop pending a new review and possibly written consent.
+
+## Technical access observations
+
+- Category: `200`, `text/html`, server-returned HTML with 15 distinct listing
+  URLs carrying numeric `-id...` suffixes.
+- One detail: `200`, `text/html`, about 85 KB, with the URL listing ID, Open
+  Graph metadata and two JSON-LD blocks. This is sufficient to preserve and
+  replay for a future parser.
+- The detail HTML referenced CAPTCHA-related code, but the returned document
+  itself was a complete listing rather than a CAPTCHA/interstitial. Validation
+  therefore requires page-level block signals and must not classify a passive
+  CAPTCHA script reference alone as a block.
+- No login was required. No inaccessible JS/API endpoint was needed for the
+  acquisition smoke.
+
+## Exact smoke frame
+
+- Scope: Hanoi apartment sales only.
+- Discovery: exactly 1 category page.
+- Detail cap: maximum 5 pages in the approved command (adapter hard cap: 10).
+- Requests: at most 6 HTTP attempts per manual run; retries disabled.
+- Concurrency: none.
+- Delay: 5 seconds by default and never below 3 seconds in live CLI mode.
+- Identity: explicit configurable User-Agent.
+- Invocation: manual `--live` only; tests are socket-blocked and fixture-only.
+- Stop rule: stop immediately if discovery is invalid or any detail is
+  classified `block_or_interstitial`; never solve or bypass a challenge.
+
+Approved command:
+
+```bash
+python scripts/smoke_crawl.py --source mogi --live --max-pages 1 --max-details 5 --delay-seconds 5
+```
+
+## Manual smoke result
+
+Run completed at `2026-09-12T14:43:09+07:00`
+(`2026-09-12T07:43:09Z`) with `--max-details 3` and a five-second delay.
+Exactly four requests were made: one category and three detail pages. All four
+returned `200` HTML. The category classified `valid_discovery_page`; all three
+details classified `valid_listing`; no block, interstitial, soft 404, HTTP
+failure, or network failure was observed.
+
+The detail IDs were `22752905`, `22750972`, and `22752812`, each agreeing with
+the numeric suffix in its URL and returned HTML. All three raw bodies were
+stored at content-addressed paths and replayed byte-for-byte successfully.
+The responses did not expose any of the selected non-sensitive headers
+(`ETag`, `Last-Modified`, `Content-Length`, `Retry-After`), so their selected
+metadata field is null. No unselected headers were persisted.
+
+Exact smoke URLs:
+
+1. `https://mogi.vn/ha-noi/mua-can-ho-chung-cu`
+2. `https://mogi.vn/quan-cau-giay/mua-can-ho-chung-cu/gia-dinh-can-ban-chcc-cao-cap-toa-trung-yen-1-trung-kinh-hn-id22752905`
+3. `https://mogi.vn/quan-ba-dinh/mua-can-ho-chung-cu/gia-hap-dan-chcc-toa-c7-giang-vo-sat-ho-giang-vo-va-tt-vincom-can-goc-id22750972`
+4. `https://mogi.vn/quan-nam-tu-liem/mua-can-ho-chung-cu/ban-can-ho-115m2-tai-du-an-chung-cu-c37-bo-cong-an-so-17-pho-to-huu-id22752812`

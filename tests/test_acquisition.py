@@ -77,6 +77,9 @@ def test_identical_body_storage_deduplication_across_dates(tmp_path: Path) -> No
 
     assert second.created is False
     assert second.path == first.path
+    assert first.storage_path.startswith("fixture/")
+    assert first.storage_path.split("/")[1] == first.sha256[:2]
+    assert "/2026/" not in first.storage_path
     assert len(list((tmp_path / "raw").rglob("*.html.gz"))) == 1
 
 
@@ -117,6 +120,11 @@ def test_two_snapshots_reference_one_identical_payload(tmp_path: Path) -> None:
 
     assert snapshots[0].payload_sha256 == snapshots[1].payload_sha256
     assert snapshots[0].body_storage_path == snapshots[1].body_storage_path
+    assert all(
+        raw_store.read(snapshot.body_storage_path or "") == body
+        for snapshot in snapshots
+    )
+    assert len(list((tmp_path / "raw").rglob("*.html.gz"))) == 1
     assert query(
         metadata_store.database_path,
         "SELECT COUNT(*) FROM snapshots",
@@ -159,7 +167,7 @@ def test_snapshot_persistence(tmp_path: Path) -> None:
         fetch_outcome=FetchOutcome.SUCCESS,
         error_type=None,
         payload_sha256="a" * 64,
-        body_storage_path="fixture/2026/09/12/" + "a" * 64 + ".html.gz",
+        body_storage_path="fixture/aa/" + "a" * 64 + ".html.gz",
         crawler_version="test",
     )
     store.insert_snapshot(snapshot)
