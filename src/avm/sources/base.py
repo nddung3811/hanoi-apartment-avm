@@ -7,7 +7,7 @@ from collections.abc import Iterable
 from typing import TYPE_CHECKING
 
 from avm.acquisition.fetcher import FetchResult
-from avm.acquisition.models import DiscoveryObservation
+from avm.acquisition.models import DiscoveryObservation, ResponseClassification
 
 if TYPE_CHECKING:
     from avm.acquisition.fetcher import HttpFetcher
@@ -38,5 +38,12 @@ class SourceAdapter(ABC):
         """Acquire a detail response for one discovered listing."""
 
     @abstractmethod
+    def classify_response(
+        self, response: FetchResult
+    ) -> ResponseClassification | None:
+        """Classify source content without parsing business fields."""
+
     def validate_response(self, response: FetchResult) -> bool:
-        """Check only whether a response resembles the expected source content."""
+        """Return whether the response is a valid listing response."""
+
+        return self.classify_response(response) is ResponseClassification.VALID_LISTING

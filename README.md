@@ -45,10 +45,19 @@ Run the offline acquisition smoke pipeline:
 python scripts/smoke_crawl.py --source fixture
 ```
 
+Run the Batdongsan adapter against its sanitized offline fixtures with the
+same bounded frame used for a future manual smoke:
+
+```bash
+python scripts/smoke_crawl.py --source batdongsan --max-pages 1 --max-details 5
+```
+
 The fixture pipeline records discovery and snapshot metadata in
 `data/metadata/acquisition.duckdb`, stores gzip-compressed raw bytes under
 `data/raw/`, and reads the payload back to verify replay. These generated files
-are local-only and ignored by Git. No live portal adapter is included yet.
+are local-only and ignored by Git. Batdongsan live mode is currently disabled
+pending the source-access review in
+`docs/research/source_access_batdongsan.md`.
 
 Run the test suite and lint checks:
 

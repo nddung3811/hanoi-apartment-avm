@@ -68,9 +68,10 @@ class MetadataStore:
                 INSERT INTO snapshots (
                     snapshot_id, source, fetched_at_utc, request_url, final_url,
                     source_listing_id_raw, http_status, content_type,
-                    fetch_outcome, error_type, payload_sha256,
-                    body_storage_path, crawler_version
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    fetch_outcome, response_classification, error_type,
+                    payload_sha256, body_storage_path, response_metadata_json,
+                    crawler_version
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """,
                 [
                     snapshot.snapshot_id,
@@ -82,15 +83,26 @@ class MetadataStore:
                     snapshot.http_status,
                     snapshot.content_type,
                     snapshot.fetch_outcome.value,
+                    (
+                        snapshot.response_classification.value
+                        if snapshot.response_classification is not None
+                        else None
+                    ),
                     snapshot.error_type,
                     snapshot.payload_sha256,
                     snapshot.body_storage_path,
+                    _optional_json_text(snapshot.response_metadata),
                     snapshot.crawler_version,
                 ],
             )
 
+
 def _json_text(value: object) -> str:
     return json.dumps(value, ensure_ascii=False, sort_keys=True, default=str)
+
+
+def _optional_json_text(value: object | None) -> str | None:
+    return None if value is None else _json_text(value)
 
 
 def _ensure_schema(connection: duckdb.DuckDBPyConnection) -> None:
@@ -123,12 +135,22 @@ def _ensure_schema(connection: duckdb.DuckDBPyConnection) -> None:
             http_status INTEGER,
             content_type VARCHAR,
             fetch_outcome VARCHAR NOT NULL,
+            response_classification VARCHAR,
             error_type VARCHAR,
             payload_sha256 VARCHAR,
             body_storage_path VARCHAR,
+            response_metadata_json VARCHAR,
             crawler_version VARCHAR NOT NULL
         )
         """
+    )
+    connection.execute(
+        "ALTER TABLE snapshots ADD COLUMN IF NOT EXISTS "
+        "response_classification VARCHAR"
+    )
+    connection.execute(
+        "ALTER TABLE snapshots ADD COLUMN IF NOT EXISTS "
+        "response_metadata_json VARCHAR"
     )
     connection.execute(
         "CREATE INDEX IF NOT EXISTS discoveries_source_time "

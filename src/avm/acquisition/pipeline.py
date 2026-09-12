@@ -9,6 +9,7 @@ from avm.acquisition.metadata import MetadataStore
 from avm.acquisition.models import (
     DiscoveryObservation,
     FetchOutcome,
+    ResponseClassification,
     Snapshot,
 )
 from avm.acquisition.raw_store import RawPayloadStore
@@ -28,9 +29,17 @@ def capture_snapshot(
 
     outcome = result.fetch_outcome
     error_type = result.error_type
-    if outcome is FetchOutcome.SUCCESS and not adapter.validate_response(result):
+    response_classification = adapter.classify_response(result)
+    if (
+        outcome is FetchOutcome.SUCCESS
+        and response_classification is not ResponseClassification.VALID_LISTING
+    ):
         outcome = FetchOutcome.INVALID_CONTENT
-        error_type = "unexpected_content"
+        error_type = (
+            response_classification.value
+            if response_classification is not None
+            else "unexpected_content"
+        )
 
     payload_sha256: str | None = None
     body_storage_path: str | None = None
@@ -60,6 +69,8 @@ def capture_snapshot(
         payload_sha256=payload_sha256,
         body_storage_path=body_storage_path,
         crawler_version=crawler_version,
+        response_classification=response_classification,
+        response_metadata=result.response_metadata,
     )
     metadata_store.insert_snapshot(snapshot)
     return snapshot

@@ -71,6 +71,7 @@ class FetchResult:
     fetch_outcome: FetchOutcome
     error_type: str | None
     body: bytes | None
+    response_metadata: dict[str, str] | None = None
 
 
 class HttpFetcher:
@@ -124,6 +125,7 @@ class HttpFetcher:
                         ),
                         error_type=None if status < 400 else f"http_{status}",
                         body=body,
+                        response_metadata=_selected_response_metadata(response),
                     )
             except HTTPError as error:
                 result = FetchResult(
@@ -135,6 +137,7 @@ class HttpFetcher:
                     fetch_outcome=FetchOutcome.HTTP_ERROR,
                     error_type=f"http_{error.code}",
                     body=_read_error_body(error),
+                    response_metadata=_selected_response_metadata(error),
                 )
                 last_result = result
                 if (
@@ -226,3 +229,15 @@ def _read_error_body(error: HTTPError) -> bytes | None:
         return error.read()
     except OSError:
         return None
+
+
+def _selected_response_metadata(response: Any) -> dict[str, str] | None:
+    headers = getattr(response, "headers", None)
+    if headers is None:
+        return None
+    selected: dict[str, str] = {}
+    for name in ("ETag", "Last-Modified", "Content-Length", "Retry-After"):
+        value = headers.get(name)
+        if value is not None:
+            selected[name] = str(value)
+    return selected or None

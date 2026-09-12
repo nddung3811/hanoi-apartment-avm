@@ -22,6 +22,16 @@ class FetchOutcome(StrEnum):
     UNKNOWN_ERROR = "unknown_error"
 
 
+class ResponseClassification(StrEnum):
+    """Source-level classification of an otherwise captured response."""
+
+    VALID_LISTING = "valid_listing"
+    VALID_DISCOVERY_PAGE = "valid_discovery_page"
+    SOFT_404 = "soft_404"
+    BLOCK_OR_INTERSTITIAL = "block_or_interstitial"
+    UNEXPECTED_CONTENT = "unexpected_content"
+
+
 @dataclass(frozen=True, slots=True)
 class DiscoveryObservation:
     """Provenance for a listing reference found during discovery."""
@@ -55,3 +65,5 @@ class Snapshot:
     payload_sha256: str | None
     body_storage_path: str | None
     crawler_version: str
+    response_classification: ResponseClassification | None = None
+    response_metadata: Mapping[str, str] | None = None

@@ -7,7 +7,11 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from avm.acquisition.fetcher import FetchResult
-from avm.acquisition.models import DiscoveryObservation, FetchOutcome
+from avm.acquisition.models import (
+    DiscoveryObservation,
+    FetchOutcome,
+    ResponseClassification,
+)
 from avm.sources.base import SourceAdapter
 
 
@@ -78,11 +82,17 @@ class FixtureSourceAdapter(SourceAdapter):
             body=body,
         )
 
-    def validate_response(self, response: FetchResult) -> bool:
+    def classify_response(
+        self, response: FetchResult
+    ) -> ResponseClassification | None:
+        if response.fetch_outcome is not FetchOutcome.SUCCESS:
+            return None
         if response.body is None:
-            return False
+            return ResponseClassification.UNEXPECTED_CONTENT
         lowered = response.body.lower()
-        return b"<html" in lowered and b"fixture listing" in lowered
+        if b"<html" in lowered and b"fixture listing" in lowered:
+            return ResponseClassification.VALID_LISTING
+        return ResponseClassification.UNEXPECTED_CONTENT
 
 
 def _utc_now(value: datetime) -> datetime:
