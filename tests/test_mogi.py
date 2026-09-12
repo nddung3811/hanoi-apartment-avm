@@ -124,14 +124,31 @@ class RecordingFetcher:
 def test_limits_and_fetcher_injection_without_network() -> None:
     adapter = MogiAdapter()
     fetcher = RecordingFetcher((FIXTURES / "mogi_category.html").read_bytes())
-    observations = tuple(adapter.discover(max_pages=1, fetcher=fetcher))
+    observations = tuple(adapter.discover(max_pages=2, fetcher=fetcher))
 
-    assert fetcher.urls == [adapter.DEFAULT_SEARCH_URL]
+    assert fetcher.urls == [
+        adapter.DEFAULT_SEARCH_URL,
+        adapter.DEFAULT_SEARCH_URL + "?cp=2",
+    ]
     assert len(adapter.limit_detail_observations(observations * 5, 5)) == 5
     with pytest.raises(ValueError):
-        tuple(adapter.discover(max_pages=2, fetcher=fetcher))
+        tuple(adapter.discover(max_pages=3, fetcher=fetcher))
     with pytest.raises(ValueError):
-        adapter.limit_detail_observations(observations, 11)
+        adapter.limit_detail_observations(observations, 31)
+
+
+def test_structural_completeness_flags() -> None:
+    flags = MogiAdapter().inspect_structure(
+        (FIXTURES / "mogi_listing.html").read_bytes(),
+        expected_listing_id="22752905",
+    )
+
+    assert flags.has_detail_container is True
+    assert flags.has_title_section is True
+    assert flags.has_attribute_section is True
+    assert flags.has_description_region is True
+    assert flags.listing_id_consistent is True
+    assert flags.sufficient_for_future_parser is True
 
 
 def test_snapshot_metadata_and_replay(tmp_path: Path) -> None:

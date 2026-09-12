@@ -57,7 +57,8 @@ live acquisition must stop pending a new review and possibly written consent.
 
 - Scope: Hanoi apartment sales only.
 - Discovery: exactly 1 category page.
-- Detail cap: maximum 5 pages in the approved command (adapter hard cap: 10).
+- Detail cap: maximum 5 pages in the approved smoke command. The separate,
+  manually scheduled acquisition-audit runner has a hard cap of 30.
 - Requests: at most 6 HTTP attempts per manual run; retries disabled.
 - Concurrency: none.
 - Delay: 5 seconds by default and never below 3 seconds in live CLI mode.
@@ -94,3 +95,11 @@ Exact smoke URLs:
 2. `https://mogi.vn/quan-cau-giay/mua-can-ho-chung-cu/gia-dinh-can-ban-chcc-cao-cap-toa-trung-yen-1-trung-kinh-hn-id22752905`
 3. `https://mogi.vn/quan-ba-dinh/mua-can-ho-chung-cu/gia-hap-dan-chcc-toa-c7-giang-vo-sat-ho-giang-vo-va-tt-vincom-can-goc-id22750972`
 4. `https://mogi.vn/quan-nam-tu-liem/mua-can-ho-chung-cu/ban-can-ho-115m2-tai-du-an-chung-cu-c37-bo-cong-an-so-17-pho-to-huu-id22752812`
+
+## Bounded audit extension
+
+The later acquisition audit remains non-commercial and manual. It defaults to
+one discovery page and 20 details, permits at most two pages and 30 details,
+uses no retries or concurrency, and retains the minimum three-second delay.
+Multiple small runs across different times/days are required; these limits do
+not authorize deep pagination or scaled collection.

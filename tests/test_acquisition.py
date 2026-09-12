@@ -236,11 +236,15 @@ def test_idempotent_metadata_schema_initialization(tmp_path: Path) -> None:
         SELECT table_name
         FROM information_schema.tables
         WHERE table_schema = 'main'
-          AND table_name IN ('discoveries', 'snapshots')
+          AND table_name IN ('acquisition_runs', 'discoveries', 'snapshots')
         ORDER BY table_name
         """,
     )
-    assert tables == [("discoveries",), ("snapshots",)]
+    assert tables == [
+        ("acquisition_runs",),
+        ("discoveries",),
+        ("snapshots",),
+    ]
 
 
 def test_http_fetcher_classifies_timeout() -> None:

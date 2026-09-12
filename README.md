@@ -80,6 +80,30 @@ Mogi access is approved only for this small non-commercial research smoke.
 Commercial use or a larger collection requires a fresh access review and,
 where appropriate, written permission.
 
+Run one bounded acquisition audit manually with the conservative defaults
+(one discovery page, at most 20 details, five-second delay):
+
+```bash
+python scripts/run_acquisition_audit.py --source mogi
+```
+
+The absolute audit caps are explicit and never increased silently:
+
+```bash
+python scripts/run_acquisition_audit.py --source mogi --max-pages 2 --max-details 30 --delay-seconds 5
+```
+
+Inspect linked run history and observation-only metrics:
+
+```bash
+python scripts/report_acquisition_audit.py --source mogi
+```
+
+For an offline demonstration, add `--offline-fixture` to the audit command.
+Read `docs/architecture/acquisition_audit.md` before scheduling repeated live
+runs. A disappearance is not a transaction signal, and a changed payload hash
+does not identify which content changed.
+
 Run the test suite and lint checks:
 
 ```bash

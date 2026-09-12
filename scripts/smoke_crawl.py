@@ -178,6 +178,10 @@ def run_mogi_smoke(
     """Run sanitized Mogi fixtures or an explicitly requested tiny live smoke."""
 
     project_root = Path(__file__).resolve().parents[1]
+    if max_pages != 1:
+        raise ValueError("Mogi smoke mode is limited to exactly one discovery page")
+    if not 1 <= max_details <= 5:
+        raise ValueError("Mogi smoke mode is limited to at most five details")
     adapter = MogiAdapter()
     adapter.discovery_url_for_page(max_pages)
     adapter.limit_detail_observations((), max_details)

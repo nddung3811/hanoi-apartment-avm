@@ -46,6 +46,7 @@ class DiscoveryObservation:
     page_or_cursor: str | None
     rank_on_page: int | None
     promoted_flag_raw: Any | None
+    run_id: str | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -67,3 +68,42 @@ class Snapshot:
     crawler_version: str
     response_classification: ResponseClassification | None = None
     response_metadata: Mapping[str, str] | None = None
+    run_id: str | None = None
+
+
+@dataclass(frozen=True, slots=True)
+class AcquisitionRun:
+    """Manifest for one bounded manual acquisition audit run."""
+
+    run_id: str
+    source: str
+    started_at_utc: datetime
+    configuration: Mapping[str, Any]
+    discovery_urls: tuple[str, ...]
+    discovery_pages_requested: int
+    detail_limit: int
+    request_delay_seconds: float
+
+
+@dataclass(frozen=True, slots=True)
+class StructuralCompleteness:
+    """Non-semantic flags describing replayed detail-page structure."""
+
+    has_detail_container: bool
+    has_title_section: bool
+    has_attribute_section: bool
+    has_description_region: bool
+    listing_id_consistent: bool
+
+    @property
+    def sufficient_for_future_parser(self) -> bool:
+        """Return whether core structural evidence is present."""
+
+        return all(
+            (
+                self.has_detail_container,
+                self.has_title_section,
+                self.has_description_region,
+                self.listing_id_consistent,
+            )
+        )

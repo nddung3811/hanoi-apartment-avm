@@ -36,8 +36,8 @@ The `body_storage_path` column stores the file path used for replay.
 ## Immutable raw storage
 
 Raw files are written with exclusive creation and are never overwritten. The
-content hash makes a payload address stable, while the first observation date
-provides a useful chronological directory layout. If the same body is seen on
+content hash makes a payload address stable; observation chronology lives in
+snapshot metadata rather than the payload path. If the same body is seen on
 another observation date, the existing canonical file is reused.
 
 This makes parser reruns and historical replay possible without recollecting

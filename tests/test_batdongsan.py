@@ -213,6 +213,23 @@ def test_response_metadata_schema_migration(tmp_path: Path) -> None:
     with duckdb.connect(str(database_path)) as connection:
         connection.execute(
             """
+            CREATE TABLE discoveries (
+                discovery_id VARCHAR PRIMARY KEY,
+                source VARCHAR NOT NULL,
+                discovered_at TIMESTAMP WITH TIME ZONE NOT NULL,
+                listing_url VARCHAR NOT NULL,
+                source_listing_id_raw VARCHAR,
+                discovery_url VARCHAR NOT NULL,
+                search_filter_params_json VARCHAR NOT NULL,
+                sort_order VARCHAR,
+                page_or_cursor VARCHAR,
+                rank_on_page INTEGER,
+                promoted_flag_raw_json VARCHAR
+            )
+            """
+        )
+        connection.execute(
+            """
             CREATE TABLE snapshots (
                 snapshot_id VARCHAR PRIMARY KEY,
                 source VARCHAR NOT NULL,
@@ -236,5 +253,19 @@ def test_response_metadata_schema_migration(tmp_path: Path) -> None:
         columns = [
             row[0] for row in connection.execute("DESCRIBE snapshots").fetchall()
         ]
+        discovery_columns = [
+            row[0]
+            for row in connection.execute("DESCRIBE discoveries").fetchall()
+        ]
+        run_table = connection.execute(
+            """
+            SELECT COUNT(*)
+            FROM information_schema.tables
+            WHERE table_name = 'acquisition_runs'
+            """
+        ).fetchone()
     assert "response_classification" in columns
     assert "response_metadata_json" in columns
+    assert "run_id" in columns
+    assert "run_id" in discovery_columns
+    assert run_table == (1,)

@@ -2,14 +2,17 @@
 
 from avm.acquisition.fetcher import FetcherConfig, FetchResult, HttpFetcher
 from avm.acquisition.models import (
+    AcquisitionRun,
     DiscoveryObservation,
     FetchOutcome,
     ResponseClassification,
     Snapshot,
+    StructuralCompleteness,
 )
 from avm.acquisition.raw_store import RawPayloadStore, StoredPayload
 
 __all__ = [
+    "AcquisitionRun",
     "DiscoveryObservation",
     "FetchOutcome",
     "FetchResult",
@@ -19,4 +22,5 @@ __all__ = [
     "ResponseClassification",
     "Snapshot",
     "StoredPayload",
+    "StructuralCompleteness",
 ]

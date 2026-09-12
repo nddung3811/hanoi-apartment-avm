@@ -71,6 +71,7 @@ def capture_snapshot(
         crawler_version=crawler_version,
         response_classification=response_classification,
         response_metadata=result.response_metadata,
+        run_id=observation.run_id,
     )
     metadata_store.insert_snapshot(snapshot)
     return snapshot

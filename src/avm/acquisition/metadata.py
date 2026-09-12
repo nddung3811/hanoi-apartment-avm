@@ -4,11 +4,13 @@ from __future__ import annotations
 
 import json
 import uuid
+from collections.abc import Mapping
+from datetime import datetime
 from pathlib import Path
 
 import duckdb
 
-from avm.acquisition.models import DiscoveryObservation, Snapshot
+from avm.acquisition.models import AcquisitionRun, DiscoveryObservation, Snapshot
 
 
 class MetadataStore:
@@ -39,8 +41,8 @@ class MetadataStore:
                     discovery_id, source, discovered_at, listing_url,
                     source_listing_id_raw, discovery_url,
                     search_filter_params_json, sort_order, page_or_cursor,
-                    rank_on_page, promoted_flag_raw_json
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    rank_on_page, promoted_flag_raw_json, run_id
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """,
                 [
                     discovery_id,
@@ -54,6 +56,7 @@ class MetadataStore:
                     observation.page_or_cursor,
                     observation.rank_on_page,
                     _json_text(observation.promoted_flag_raw),
+                    observation.run_id,
                 ],
             )
         return discovery_id
@@ -70,8 +73,8 @@ class MetadataStore:
                     source_listing_id_raw, http_status, content_type,
                     fetch_outcome, response_classification, error_type,
                     payload_sha256, body_storage_path, response_metadata_json,
-                    crawler_version
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    crawler_version, run_id
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """,
                 [
                     snapshot.snapshot_id,
@@ -93,8 +96,70 @@ class MetadataStore:
                     snapshot.body_storage_path,
                     _optional_json_text(snapshot.response_metadata),
                     snapshot.crawler_version,
+                    snapshot.run_id,
                 ],
             )
+
+    def insert_acquisition_run(self, run: AcquisitionRun) -> None:
+        """Create the immutable starting manifest for one audit run."""
+
+        with duckdb.connect(str(self.database_path)) as connection:
+            _ensure_schema(connection)
+            connection.execute(
+                """
+                INSERT INTO acquisition_runs (
+                    run_id, source, started_at_utc, ended_at_utc, status,
+                    configuration_json, discovery_urls_json,
+                    discovery_pages_requested, detail_limit,
+                    request_delay_seconds, listings_discovered,
+                    details_attempted, classification_counts_json
+                ) VALUES (?, ?, ?, NULL, 'running', ?, ?, ?, ?, ?, 0, 0, '{}')
+                """,
+                [
+                    run.run_id,
+                    run.source,
+                    run.started_at_utc,
+                    _json_text(run.configuration),
+                    _json_text(run.discovery_urls),
+                    run.discovery_pages_requested,
+                    run.detail_limit,
+                    run.request_delay_seconds,
+                ],
+            )
+
+    def finish_acquisition_run(
+        self,
+        run_id: str,
+        *,
+        ended_at_utc: datetime,
+        status: str,
+        listings_discovered: int,
+        details_attempted: int,
+        classification_counts: Mapping[str, int],
+    ) -> None:
+        """Finalize counters while retaining the original run configuration."""
+
+        with duckdb.connect(str(self.database_path)) as connection:
+            _ensure_schema(connection)
+            updated = connection.execute(
+                """
+                UPDATE acquisition_runs
+                SET ended_at_utc = ?, status = ?, listings_discovered = ?,
+                    details_attempted = ?, classification_counts_json = ?
+                WHERE run_id = ?
+                RETURNING run_id
+                """,
+                [
+                    ended_at_utc,
+                    status,
+                    listings_discovered,
+                    details_attempted,
+                    _json_text(classification_counts),
+                    run_id,
+                ],
+            ).fetchone()
+        if updated is None:
+            raise ValueError(f"Unknown acquisition run: {run_id}")
 
 
 def _json_text(value: object) -> str:
@@ -108,6 +173,25 @@ def _optional_json_text(value: object | None) -> str | None:
 def _ensure_schema(connection: duckdb.DuckDBPyConnection) -> None:
     connection.execute(
         """
+        CREATE TABLE IF NOT EXISTS acquisition_runs (
+            run_id VARCHAR PRIMARY KEY,
+            source VARCHAR NOT NULL,
+            started_at_utc TIMESTAMP WITH TIME ZONE NOT NULL,
+            ended_at_utc TIMESTAMP WITH TIME ZONE,
+            status VARCHAR NOT NULL,
+            configuration_json VARCHAR NOT NULL,
+            discovery_urls_json VARCHAR NOT NULL,
+            discovery_pages_requested INTEGER NOT NULL,
+            detail_limit INTEGER NOT NULL,
+            request_delay_seconds DOUBLE NOT NULL,
+            listings_discovered INTEGER NOT NULL,
+            details_attempted INTEGER NOT NULL,
+            classification_counts_json VARCHAR NOT NULL
+        )
+        """
+    )
+    connection.execute(
+        """
         CREATE TABLE IF NOT EXISTS discoveries (
             discovery_id VARCHAR PRIMARY KEY,
             source VARCHAR NOT NULL,
@@ -119,7 +203,8 @@ def _ensure_schema(connection: duckdb.DuckDBPyConnection) -> None:
             sort_order VARCHAR,
             page_or_cursor VARCHAR,
             rank_on_page INTEGER,
-            promoted_flag_raw_json VARCHAR
+            promoted_flag_raw_json VARCHAR,
+            run_id VARCHAR
         )
         """
     )
@@ -140,7 +225,8 @@ def _ensure_schema(connection: duckdb.DuckDBPyConnection) -> None:
             payload_sha256 VARCHAR,
             body_storage_path VARCHAR,
             response_metadata_json VARCHAR,
-            crawler_version VARCHAR NOT NULL
+            crawler_version VARCHAR NOT NULL,
+            run_id VARCHAR
         )
         """
     )
@@ -153,10 +239,26 @@ def _ensure_schema(connection: duckdb.DuckDBPyConnection) -> None:
         "response_metadata_json VARCHAR"
     )
     connection.execute(
+        "ALTER TABLE discoveries ADD COLUMN IF NOT EXISTS run_id VARCHAR"
+    )
+    connection.execute(
+        "ALTER TABLE snapshots ADD COLUMN IF NOT EXISTS run_id VARCHAR"
+    )
+    connection.execute(
         "CREATE INDEX IF NOT EXISTS discoveries_source_time "
         "ON discoveries (source, discovered_at)"
     )
     connection.execute(
         "CREATE INDEX IF NOT EXISTS snapshots_source_time "
         "ON snapshots (source, fetched_at_utc)"
+    )
+    connection.execute(
+        "CREATE INDEX IF NOT EXISTS acquisition_runs_source_time "
+        "ON acquisition_runs (source, started_at_utc)"
+    )
+    connection.execute(
+        "CREATE INDEX IF NOT EXISTS discoveries_run_id ON discoveries (run_id)"
+    )
+    connection.execute(
+        "CREATE INDEX IF NOT EXISTS snapshots_run_id ON snapshots (run_id)"
     )

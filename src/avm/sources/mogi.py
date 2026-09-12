@@ -10,13 +10,14 @@ import re
 from collections.abc import Callable, Iterable, Sequence
 from datetime import UTC, datetime
 from html.parser import HTMLParser
-from urllib.parse import urldefrag, urljoin, urlparse
+from urllib.parse import parse_qsl, urldefrag, urlencode, urljoin, urlparse, urlunparse
 
 from avm.acquisition.fetcher import FetchResult, HttpFetcher
 from avm.acquisition.models import (
     DiscoveryObservation,
     FetchOutcome,
     ResponseClassification,
+    StructuralCompleteness,
 )
 from avm.sources.base import SourceAdapter
 
@@ -25,8 +26,8 @@ class MogiAdapter(SourceAdapter):
     """Conservative adapter for one Hanoi apartment-sale discovery page."""
 
     DEFAULT_SEARCH_URL = "https://mogi.vn/ha-noi/mua-can-ho-chung-cu"
-    MAX_DISCOVERY_PAGES = 1
-    MAX_DETAIL_PAGES = 10
+    MAX_DISCOVERY_PAGES = 2
+    MAX_DETAIL_PAGES = 30
 
     _LISTING_ID_PATTERN = re.compile(r"-id(\d+)/?$", re.IGNORECASE)
     _BLOCK_MARKERS = (
@@ -206,10 +207,68 @@ class MogiAdapter(SourceAdapter):
         return tuple(observations[:max_details])
 
     def discovery_url_for_page(self, page: int) -> str:
-        """Return the only URL admitted by the initial smoke frame."""
+        """Build one of the two explicitly bounded category-page URLs."""
 
         _validate_limit(page, self.MAX_DISCOVERY_PAGES)
-        return self.search_url
+        if page == 1:
+            return self.search_url
+        parsed = urlparse(self.search_url)
+        query = dict(parse_qsl(parsed.query, keep_blank_values=True))
+        query["cp"] = str(page)
+        return urlunparse(parsed._replace(query=urlencode(query)))
+
+    def inspect_structure(
+        self,
+        body: bytes,
+        *,
+        expected_listing_id: str | None,
+    ) -> StructuralCompleteness:
+        """Return structural flags without extracting listing business fields."""
+
+        text = body.decode("utf-8", errors="replace").lower()
+        expected = (expected_listing_id or "").lower()
+        return StructuralCompleteness(
+            has_detail_container=_contains_any(
+                text,
+                (
+                    "data-listing-id=",
+                    "listing-detail",
+                    "property-detail",
+                    "application/ld+json",
+                ),
+            ),
+            has_title_section=_contains_any(
+                text,
+                ("<h1", '<meta property="og:title"'),
+            ),
+            has_attribute_section=_contains_any(
+                text,
+                (
+                    'data-role="attributes"',
+                    'class="attributes"',
+                    "additionalproperty",
+                    "property-info",
+                ),
+            ),
+            has_description_region=_contains_any(
+                text,
+                (
+                    'data-role="description"',
+                    'itemprop="description"',
+                    'class="description"',
+                    '"description"',
+                ),
+            ),
+            listing_id_consistent=bool(expected)
+            and _contains_any(
+                text,
+                (
+                    f"-id{expected}",
+                    f'data-listing-id="{expected}"',
+                    f'"listingid":"{expected}"',
+                ),
+            ),
+        )
 
     @staticmethod
     def _is_listing_url(listing_url: str) -> bool:
