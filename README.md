@@ -6,10 +6,10 @@ Research foundation for an asking-price Automated Valuation Model (AVM) for Hano
 
 Version 1 is intended to predict a listing's asking price. It is not a transaction-price model and does not claim to estimate fair market value.
 
-The project is currently in the bounded acquisition and semantic data-quality
-research phase. A versioned Mogi parser exists for audit purposes; production
-crawling, modeling, feature engineering, entity resolution, and NLP remain
-intentionally deferred.
+The project is currently in the bounded acquisition, semantic data-quality,
+and first-baseline phase. A versioned Mogi parser and a small canonical dataset
+builder exist for diagnostics; production crawling, entity resolution, and NLP
+remain intentionally deferred.
 
 The planned high-level pipeline is:
 
@@ -40,6 +40,9 @@ Install the package and minimal development tools in editable mode:
 ```bash
 python -m pip install --upgrade pip
 python -m pip install -e ".[dev]"
+
+# Add the optional lightweight baseline-model dependency when needed:
+python -m pip install -e ".[dev,ml]"
 ```
 
 Run the offline acquisition smoke pipeline:
@@ -141,6 +144,27 @@ Listing-card parsing is separate from detail parsing. Read
 `docs/research/mogi_listing_card_analysis.md` and the latest
 `docs/research/mogi_category_smoke_20260914.md` before planning further
 collection.
+
+Build the conservative canonical v0.1 dataset from the latest local card,
+quality, and semantic-detail artifacts. This does not access the network:
+
+```bash
+python scripts/build_canonical_dataset.py
+```
+
+The command writes `data/processed/canonical_v0_1.parquet`, a full audit view,
+metadata, and an EDA/quality report. Run the first diagnostic baselines with a
+fixed district-stratified MVP split:
+
+```bash
+python scripts/run_baselines.py
+```
+
+The target is total Hanoi apartment asking price. B0/B1 medians are computed
+from training rows only. The split is not temporal validation, and the current
+dataset is not yet a production or fair-market-value dataset. See
+`docs/architecture/canonical_baseline.md` for the inclusion rules and model
+limitations.
 
 Run the test suite and lint checks:
 
