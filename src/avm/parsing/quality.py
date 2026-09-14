@@ -22,6 +22,8 @@ from avm.parsing.normalization import (
 )
 
 _NUMBER = r"\d+(?:[.,]\d+)?"
+AREA_ABSOLUTE_TOLERANCE_M2 = 0.75
+AREA_RELATIVE_TOLERANCE = 0.01
 _PRICE_PATTERN = re.compile(
     rf"(?:từ[ \t]+)?{_NUMBER}[ \t]*(?:-|–|—|đến|tới)?[ \t]*"
     rf"(?:{_NUMBER}[ \t]*)?(?:tỷ|tỉ|triệu|tr)\b"
@@ -33,7 +35,8 @@ _OBFUSCATED_PRICE_PATTERN = re.compile(
     r"\b\d{1,3}\s*[.,]?\s*x+\s*(?:tỷ|tỉ)\b", re.IGNORECASE
 )
 _APPROX_PRICE_PATTERN = re.compile(
-    rf"\b(?:hơn|trên|khoảng)\s+{_NUMBER}\s*(?:tỷ|tỉ)\b", re.IGNORECASE
+    rf"\b(?:nhỉnh|hơn|trên|khoảng|tầm)\s+{_NUMBER}\s*(?:tỷ|tỉ)\b",
+    re.IGNORECASE,
 )
 _AREA_PAIR_PATTERN = re.compile(
     rf"{_NUMBER}\s*/\s*{_NUMBER}\s*m\s*(?:2|²)\s*"
@@ -57,12 +60,21 @@ _BATHROOM_PATTERN = re.compile(
     r"[ \t]*:?[ \t]*(\d{1,2})\b)",
     re.IGNORECASE,
 )
+_POTENTIAL_BEDROOM_PATTERN = re.compile(
+    r"\b(?:có thể cải tạo thành|có thể làm thành|có thể chuyển thành)\s*"
+    r"(\d{1,2})\s*(?:phòng ngủ|pn|bed(?:room)?s?)\b|"
+    r"\b(?:gần)\s*(\d{1,2})\s*(?:phòng ngủ|pn|bed(?:room)?s?)\b",
+    re.IGNORECASE,
+)
 _NON_TARGET_PRICE_CONTEXT = (
     "vay",
     "khoan vay",
     "tra truoc",
     "thanh toan",
     "von tu co",
+    "gia vay",
+    "gia theo tien do",
+    "thanh toan som",
 )
 _MULTI_KEYWORDS = (
     "quy can",
@@ -118,7 +130,7 @@ def compare_area_with_text(
         ComparisonResult.MATCH
         if structured.value_m2 is not None
         and contexts
-        and any(abs(structured.value_m2 - value) <= 0.1 for value in contexts[0])
+        and any(_areas_close(structured.value_m2, value) for value in contexts[0])
         else ComparisonResult.CONFLICT
     )
 
@@ -137,6 +149,22 @@ def compare_bathrooms_with_text(
     """Compare structured bathroom count with scoped explicit counts."""
 
     return _compare_count(structured, extract_bathroom_mentions(text))
+
+
+def detect_out_of_scope_candidate(
+    *, area: AreaNormalization, text: str
+) -> tuple[bool, tuple[str, ...]]:
+    """Flag generic signs that a row is not a normal focal apartment resale."""
+
+    reasons: list[str] = []
+    folded = fold_text(text)
+    if area.value_m2 is not None and area.value_m2 > 500:
+        reasons.append("very_large_structured_area")
+    if area.value_m2 is not None and area.value_m2 > 300 and any(
+        marker in folded for marker in ("thuong mai", "van phong", "cafe", "spa")
+    ):
+        reasons.append("commercial_use_signal")
+    return bool(reasons), tuple(reasons)
 
 
 def extract_price_mentions(text: str) -> tuple[str, ...]:
@@ -159,7 +187,17 @@ def extract_area_mentions(text: str) -> tuple[str, ...]:
 def extract_bedroom_mentions(text: str) -> tuple[int, ...]:
     """Return distinct explicit bedroom counts from primary listing text."""
 
-    return _count_mentions(text, _BEDROOM_PATTERN)
+    return _count_mentions(_mask_potential_bedroom_mentions(text), _BEDROOM_PATTERN)
+
+
+def extract_potential_bedrooms(text: str) -> tuple[int, ...]:
+    """Return bedroom counts described as convertible or alternative layouts."""
+
+    values = {
+        int(next(group for group in match.groups() if group is not None))
+        for match in _POTENTIAL_BEDROOM_PATTERN.finditer(text)
+    }
+    return tuple(sorted(values))
 
 
 def extract_bathroom_mentions(text: str) -> tuple[int, ...]:
@@ -177,6 +215,8 @@ def classify_listing(
     area_text_audit: ComparisonResult,
     bedroom_text_audit: ComparisonResult,
     bathroom_text_audit: ComparisonResult,
+    out_of_scope_candidate: bool = False,
+    out_of_scope_reasons: tuple[str, ...] = (),
 ) -> ListingClassification:
     """Apply conservative rules using primary-listing text and no other region."""
 
@@ -204,18 +244,59 @@ def classify_listing(
         if result is ComparisonResult.CONFLICT
     )
 
-    if len(multiple_fields) >= 2 or (multi_keywords and multiple_fields):
-        reasons = tuple(f"multiple_{name}_mentions" for name in multiple_fields)
-        reasons += tuple(f"keyword_{word.replace(' ', '_')}" for word in multi_keywords)
-        return ListingClassification(ListingSemanticClass.MULTI_UNIT, 0.95, reasons)
-    if project_keywords and (
-        price.semantics in {PriceSemantics.FROM_PRICE, PriceSemantics.PRICE_RANGE}
-        or multiple_fields
-    ):
+    if out_of_scope_candidate:
+        reasons = ("out_of_scope_candidate",) + out_of_scope_reasons
+        return ListingClassification(ListingSemanticClass.UNCERTAIN, 0.2, reasons)
+
+    strong_multi_unit = (
+        "price" in multiple_fields and "area" in multiple_fields
+    ) or (
+        bool(multi_keywords)
+        and len(multiple_fields) >= 2
+        and "price" in multiple_fields
+    )
+    project_inventory = (
+        "bang hang" in multi_keywords
+        or "danh sach can" in multi_keywords
+        or (
+            "quy can" in multi_keywords
+            and any(
+                marker in folded
+                for marker in (
+                    "da dang loai hinh",
+                    "loai hinh can ho",
+                    "studio",
+                    "penthouse",
+                    "tu 1pn",
+                )
+            )
+        )
+    )
+    project_shape = (
+        project_keywords
+        and (
+            multiple_fields
+            or price.semantics
+            in {PriceSemantics.FROM_PRICE, PriceSemantics.PRICE_RANGE}
+        )
+    ) or (project_inventory and multiple_fields and "price" not in multiple_fields)
+
+    if project_shape and not strong_multi_unit:
         reasons = tuple(
             f"project_keyword_{word.replace(' ', '_')}" for word in project_keywords
         )
+        reasons += tuple(
+            f"project_inventory_{word.replace(' ', '_')}"
+            for word in multi_keywords
+            if word in {"quy can", "bang hang", "danh sach can"}
+        )
+        reasons += tuple(f"multiple_{name}_mentions" for name in multiple_fields)
         return ListingClassification(ListingSemanticClass.PROJECT_AD, 0.85, reasons)
+
+    if strong_multi_unit:
+        reasons = tuple(f"multiple_{name}_mentions" for name in multiple_fields)
+        reasons += tuple(f"keyword_{word.replace(' ', '_')}" for word in multi_keywords)
+        return ListingClassification(ListingSemanticClass.MULTI_UNIT, 0.95, reasons)
     if (
         price.semantics in {PriceSemantics.EXACT_TOTAL, PriceSemantics.UNIT_PRICE}
         and area.semantics is AreaSemantics.EXACT
@@ -254,6 +335,7 @@ def parser_failure_reasons(
     area_text_audit: ComparisonResult,
     bedroom_text_audit: ComparisonResult,
     bathroom_text_audit: ComparisonResult,
+    out_of_scope_candidate: bool = False,
 ) -> tuple[str, ...]:
     """Return deterministic parser and semantic quality flags."""
 
@@ -281,6 +363,8 @@ def parser_failure_reasons(
         reasons.append("invalid_map_coordinates")
     if coordinate_hanoi_plausible is False:
         reasons.append("coordinate_outside_hanoi_plausibility")
+    if out_of_scope_candidate:
+        reasons.append("out_of_scope_candidate")
     if classification.predicted_class is not ListingSemanticClass.SINGLE_UNIT:
         reasons.append(f"listing_{classification.predicted_class.value.lower()}")
     for name, result in (
@@ -323,7 +407,8 @@ def _price_compatible(structured: PriceNormalization, raw: str) -> bool:
         lower = prefix * 1_000_000_000
         return lower - 10_000_000 <= structured.value_vnd < lower + 1_000_000_000
     approximate = re.search(
-        rf"\b(?:hon|tren|khoang)\s+({_NUMBER})\s*(?:ty|ti)\b", folded
+        rf"\b(?:nhinh|hon|tren|khoang|tam)\s+({_NUMBER})\s*(?:ty|ti)\b",
+        folded,
     )
     if approximate:
         lower = float(approximate.group(1).replace(",", ".")) * 1_000_000_000
@@ -334,8 +419,31 @@ def _price_compatible(structured: PriceNormalization, raw: str) -> bool:
 def _is_approximate_price(raw: str) -> bool:
     folded = fold_text(raw)
     return bool(re.search(r"\bx+\s*(?:ty|ti)\b", folded)) or any(
-        folded.startswith(prefix) for prefix in ("hon ", "tren ", "khoang ")
+        folded.startswith(prefix)
+        for prefix in ("nhinh ", "hon ", "tren ", "khoang ", "tam ")
     )
+
+
+def price_compatibility_reasons(
+    structured: PriceNormalization, text: str
+) -> tuple[str, ...]:
+    """Record why scoped text was accepted as compatible with structured price."""
+
+    reasons: list[str] = []
+    for raw in _target_price_mentions(text):
+        if not _price_compatible(structured, raw):
+            continue
+        folded = fold_text(raw)
+        if re.search(r"\bx+\s*(?:ty|ti)\b", folded):
+            reasons.append("obfuscated_price_compatible")
+        elif re.search(
+            rf"\b(?:nhinh|hon|tren|khoang|tam)\s+{_NUMBER}\s*(?:ty|ti)\b",
+            folded,
+        ):
+            reasons.append("approximate_price_compatible")
+        else:
+            reasons.append("exact_price_compatible")
+    return tuple(dict.fromkeys(reasons))
 
 
 def _normalize_area_mention(raw: str) -> AreaNormalization:
@@ -352,7 +460,16 @@ def _merge_area_contexts(
             for value in (mention.value_m2, mention.gross_m2, mention.net_m2)
             if value is not None
         }
-        overlapping = [context for context in contexts if context & values]
+        overlapping = [
+            context
+            for context in contexts
+            if context & values
+            or any(
+                _areas_close(left, right)
+                for left in context
+                for right in values
+            )
+        ]
         if not overlapping:
             contexts.append(values)
             continue
@@ -384,6 +501,21 @@ def _count_mentions(text: str, pattern: re.Pattern[str]) -> tuple[int, ...]:
         for match in pattern.finditer(text)
     }
     return tuple(sorted(values))
+
+
+def _mask_potential_bedroom_mentions(text: str) -> str:
+    return _POTENTIAL_BEDROOM_PATTERN.sub(
+        lambda match: " " * (match.end() - match.start()), text
+    )
+
+
+def _areas_close(left: float, right: float) -> bool:
+    difference = abs(left - right)
+    scale = max(abs(left), abs(right), 1.0)
+    return (
+        difference <= AREA_ABSOLUTE_TOLERANCE_M2
+        and difference / scale <= AREA_RELATIVE_TOLERANCE
+    )
 
 
 def _ordered_non_overlapping_matches(

@@ -125,8 +125,11 @@ class ParsedListing:
     price: PriceNormalization
     area: AreaNormalization
     bedrooms: int | None
+    potential_bedrooms: int | None
     bathrooms: int | None
     listing_classification: ListingClassification
+    out_of_scope_candidate: bool
+    out_of_scope_reasons: tuple[str, ...]
     price_text_audit: ComparisonResult
     area_text_audit: ComparisonResult
     bedroom_text_audit: ComparisonResult
@@ -135,4 +138,5 @@ class ParsedListing:
     area_mentions_raw: tuple[str, ...]
     bedroom_mentions: tuple[int, ...]
     bathroom_mentions: tuple[int, ...]
+    price_compatibility_reasons: tuple[str, ...]
     failure_reasons: tuple[str, ...]

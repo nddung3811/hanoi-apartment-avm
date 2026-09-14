@@ -23,6 +23,10 @@ from avm.parsing.models import (
     PriceSemantics,
 )
 from avm.parsing.mogi import PARSER_VERSION, parse_mogi_snapshot
+from avm.parsing.quality import (
+    AREA_ABSOLUTE_TOLERANCE_M2,
+    AREA_RELATIVE_TOLERANCE,
+)
 
 MAX_BATCH_LISTINGS = 800
 
@@ -151,6 +155,16 @@ def build_mogi_semantic_batch(
         "created_at_utc": created_at.isoformat(),
         "source": "mogi",
         "parser_version": PARSER_VERSION,
+        "parser_parameters": {
+            "area_absolute_tolerance_m2": AREA_ABSOLUTE_TOLERANCE_M2,
+            "area_relative_tolerance": AREA_RELATIVE_TOLERANCE,
+            "potential_bedroom_phrases": [
+                "có thể cải tạo thành",
+                "có thể làm thành",
+                "có thể chuyển thành",
+                "gần",
+            ],
+        },
         "input_policy": (
             "latest valid non-fixture payload per source listing ID"
         ),
@@ -349,6 +363,12 @@ def build_semantic_metrics(
         "net_area_coverage": _rate(
             sum(item.area.net_m2 is not None for item in parsed), total
         ),
+        "out_of_scope_candidate_count": sum(
+            item.out_of_scope_candidate for item in parsed
+        ),
+        "out_of_scope_candidate_rate": _rate(
+            sum(item.out_of_scope_candidate for item in parsed), total
+        ),
         "semantic_class_counts": _enum_counts(class_counts, ListingSemanticClass),
         "semantic_class_rates": _enum_rates(class_counts, ListingSemanticClass, total),
         "price_text_audit_counts": _enum_counts(price_audits, ComparisonResult),
@@ -456,6 +476,7 @@ def write_manual_audit_csv(parsed: tuple[ParsedListing, ...], path: Path) -> Non
         "price_raw",
         "area_raw",
         "bedrooms_raw",
+        "potential_bedrooms",
         "bathrooms_raw",
         "project_name_raw",
         "project_id_raw",
@@ -483,6 +504,7 @@ def write_manual_audit_csv(parsed: tuple[ParsedListing, ...], path: Path) -> Non
                     "price_raw": item.price_raw,
                     "area_raw": item.area_raw,
                     "bedrooms_raw": item.bedrooms_raw,
+                    "potential_bedrooms": item.potential_bedrooms,
                     "bathrooms_raw": item.bathrooms_raw,
                     "project_name_raw": item.project_name_raw,
                     "project_id_raw": item.project_id_raw,
@@ -551,10 +573,13 @@ def _parquet_columns() -> tuple[tuple[str, str], ...]:
         ("area_range_min_m2", "DOUBLE"),
         ("area_range_max_m2", "DOUBLE"),
         ("bedrooms", "INTEGER"),
+        ("potential_bedrooms", "INTEGER"),
         ("bathrooms", "INTEGER"),
         ("predicted_listing_type", "VARCHAR"),
         ("classification_confidence", "DOUBLE"),
         ("classification_reasons_json", "VARCHAR"),
+        ("out_of_scope_candidate", "BOOLEAN"),
+        ("out_of_scope_reasons_json", "VARCHAR"),
         ("price_text_audit", "VARCHAR"),
         ("area_text_audit", "VARCHAR"),
         ("bedroom_text_audit", "VARCHAR"),
@@ -563,6 +588,7 @@ def _parquet_columns() -> tuple[tuple[str, str], ...]:
         ("area_mentions_raw_json", "VARCHAR"),
         ("bedroom_mentions_json", "VARCHAR"),
         ("bathroom_mentions_json", "VARCHAR"),
+        ("price_compatibility_reasons_json", "VARCHAR"),
         ("failure_reasons_json", "VARCHAR"),
         ("preliminarily_usable", "BOOLEAN"),
     )
@@ -614,10 +640,13 @@ def _parquet_row(item: ParsedListing) -> tuple[object, ...]:
         item.area.range_min_m2,
         item.area.range_max_m2,
         item.bedrooms,
+        item.potential_bedrooms,
         item.bathrooms,
         item.listing_classification.predicted_class.value,
         item.listing_classification.confidence,
         json.dumps(item.listing_classification.reason_flags, ensure_ascii=False),
+        item.out_of_scope_candidate,
+        json.dumps(item.out_of_scope_reasons, ensure_ascii=False),
         item.price_text_audit.value,
         item.area_text_audit.value,
         item.bedroom_text_audit.value,
@@ -626,6 +655,7 @@ def _parquet_row(item: ParsedListing) -> tuple[object, ...]:
         json.dumps(item.area_mentions_raw, ensure_ascii=False),
         json.dumps(item.bedroom_mentions, ensure_ascii=False),
         json.dumps(item.bathroom_mentions, ensure_ascii=False),
+        json.dumps(item.price_compatibility_reasons, ensure_ascii=False),
         json.dumps(item.failure_reasons, ensure_ascii=False),
         is_preliminarily_usable(item),
     )

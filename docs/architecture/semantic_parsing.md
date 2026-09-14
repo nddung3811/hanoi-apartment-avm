@@ -28,7 +28,7 @@ It does not inspect or extract agent/contact regions. Project remains missing
 when no explicit structured project field exists; the parser does not infer a
 canonical project from title or description.
 
-Parser `mogi-v1.1.0` explicitly partitions the page. Target semantics use only
+Parser `mogi-v1.2.0` explicitly partitions the page. Target semantics use only
 the primary title, `.info-attrs`, and the `Giới thiệu` body in
 `.info-content-body`. Similar-property cards, `Có thể bạn muốn xem`, project
 metadata, map content, broker sidebar, advertising, discovery content, and
@@ -61,6 +61,15 @@ raw mentions but excluded from target-price agreement. Obfuscated or rounded
 mentions may be compatible with a structured exact price, but are never used to
 replace that exact target.
 
+Version 1.2 adds conservative contextual rules. `nhỉnh`, `hơn`, `khoảng`, and
+`tầm` are compatibility evidence only; they never create an exact target.
+Obfuscated values such as `8.x tỷ` are compared within their billion-dong band,
+not against every nearby integer value. Areas are merged only when both the
+absolute difference is at most `0.75 m²` and the relative difference is at most
+`1%`; this preserves materially different values such as `110` and `115 m²`.
+Bedroom phrases describing conversion or alternative layout are stored as
+`potential_bedrooms` and excluded from current-bedroom comparison.
+
 An explicit Mogi `-prj...` link can supply raw project name, URL, and source
 project ID. Developer, location, and year are populated only from a dedicated
 project metadata region when present. No fuzzy matching or canonical project
@@ -81,6 +90,14 @@ The v1 classifier emits `SINGLE_UNIT`, `MULTI_UNIT`, `PROJECT_AD`, or
 or a multi-unit keyword combined with multiple values are strong evidence.
 A keyword alone is weak evidence and does not auto-label a listing as
 `MULTI_UNIT`.
+
+`PROJECT_AD` takes precedence when the page broadly launches or advertises a
+project and lists configurations without a clear focal unit. `MULTI_UNIT` is
+reserved for a concrete inventory listing with multiple unit/price/area
+combinations; a project keyword alone does not turn every inventory page into
+`PROJECT_AD`. Large-area or commercial-use candidates receive an
+`out_of_scope_candidate` quality flag and remain conservatively reviewable as
+`UNCERTAIN`.
 
 This classifier is an audit aid, not ground truth. Manual-label columns are
 blank in the generated review CSV and must be completed by a reviewer.

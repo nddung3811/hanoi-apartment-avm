@@ -117,8 +117,9 @@ Compare a parser replay with a prior report without making network requests:
 python scripts/build_mogi_semantic_audit.py --source mogi --baseline-report reports/<prior-report>.json
 ```
 
-The parser preserves raw fields and distinguishes exact total, unit, from,
-range, negotiable, missing, and ambiguous price semantics. Manual labels in the
+The frozen MVP parser is `mogi-v1.2.0`. It preserves raw fields and distinguishes
+exact total, unit, from, range, negotiable, missing, and ambiguous price
+semantics. Manual labels in the
 CSV are intentionally blank. Generated data under `data/` and `reports/` stays
 local and ignored by Git. Read `docs/architecture/semantic_parsing.md` and the
 current Mogi access gate before any live run; parser readiness does not permit

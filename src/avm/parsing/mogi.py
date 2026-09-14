@@ -23,14 +23,17 @@ from avm.parsing.quality import (
     compare_bathrooms_with_text,
     compare_bedrooms_with_text,
     compare_price_with_text,
+    detect_out_of_scope_candidate,
     extract_area_mentions,
     extract_bathroom_mentions,
     extract_bedroom_mentions,
+    extract_potential_bedrooms,
     extract_price_mentions,
     parser_failure_reasons,
+    price_compatibility_reasons,
 )
 
-PARSER_VERSION = "mogi-v1.1.0"
+PARSER_VERSION = "mogi-v1.2.0"
 COORDINATE_SOURCE = "MOGI_GOOGLE_MAP_EMBED"
 
 _AREA_KEYS = ("diện tích sử dụng", "diện tích", "diện tích căn hộ")
@@ -111,6 +114,9 @@ def parse_mogi_snapshot(
     price = normalize_price(price_raw)
     area = enrich_area_from_text(normalize_area(area_raw), main_listing_text)
     bedrooms = normalize_count(bedrooms_raw)
+    potential_bedrooms = max(
+        extract_potential_bedrooms(main_listing_text), default=None
+    )
     bathrooms = normalize_count(bathrooms_raw)
     price_audit = compare_price_with_text(price, main_listing_text)
     area_audit = compare_area_with_text(area, main_listing_text)
@@ -120,6 +126,9 @@ def parse_mogi_snapshot(
     area_mentions = extract_area_mentions(main_listing_text)
     bedroom_mentions = extract_bedroom_mentions(main_listing_text)
     bathroom_mentions = extract_bathroom_mentions(main_listing_text)
+    out_of_scope_candidate, out_of_scope_reasons = detect_out_of_scope_candidate(
+        area=area, text=main_listing_text
+    )
     classification = classify_listing(
         price=price,
         area=area,
@@ -128,6 +137,8 @@ def parse_mogi_snapshot(
         area_text_audit=area_audit,
         bedroom_text_audit=bedroom_audit,
         bathroom_text_audit=bathroom_audit,
+        out_of_scope_candidate=out_of_scope_candidate,
+        out_of_scope_reasons=out_of_scope_reasons,
     )
     failures = parser_failure_reasons(
         title=title,
@@ -145,6 +156,7 @@ def parse_mogi_snapshot(
         area_text_audit=area_audit,
         bedroom_text_audit=bedroom_audit,
         bathroom_text_audit=bathroom_audit,
+        out_of_scope_candidate=out_of_scope_candidate,
     )
     return ParsedListing(
         snapshot_id=snapshot_id,
@@ -181,8 +193,11 @@ def parse_mogi_snapshot(
         price=price,
         area=area,
         bedrooms=bedrooms,
+        potential_bedrooms=potential_bedrooms,
         bathrooms=bathrooms,
         listing_classification=classification,
+        out_of_scope_candidate=out_of_scope_candidate,
+        out_of_scope_reasons=out_of_scope_reasons,
         price_text_audit=price_audit,
         area_text_audit=area_audit,
         bedroom_text_audit=bedroom_audit,
@@ -191,6 +206,9 @@ def parse_mogi_snapshot(
         area_mentions_raw=area_mentions,
         bedroom_mentions=bedroom_mentions,
         bathroom_mentions=bathroom_mentions,
+        price_compatibility_reasons=price_compatibility_reasons(
+            price, main_listing_text
+        ),
         failure_reasons=failures,
     )
 

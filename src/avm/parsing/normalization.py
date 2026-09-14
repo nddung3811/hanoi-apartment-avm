@@ -167,7 +167,8 @@ def fold_text(value: str | None) -> str:
     """Lowercase and remove accents for conservative keyword matching."""
 
     normalized = unicodedata.normalize("NFKD", _clean(value))
-    return "".join(char for char in normalized if not unicodedata.combining(char))
+    folded = "".join(char for char in normalized if not unicodedata.combining(char))
+    return folded.replace("đ", "d").replace("Đ", "D")
 
 
 def _first_price_value(text: str) -> int | None:

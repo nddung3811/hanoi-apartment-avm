@@ -22,7 +22,12 @@ from avm.parsing.models import (
 )
 from avm.parsing.mogi import PARSER_VERSION, parse_mogi_snapshot
 from avm.parsing.normalization import normalize_area, normalize_price
-from avm.parsing.quality import compare_price_with_text
+from avm.parsing.quality import (
+    AREA_ABSOLUTE_TOLERANCE_M2,
+    AREA_RELATIVE_TOLERANCE,
+    compare_area_with_text,
+    compare_price_with_text,
+)
 
 FIXTURES = Path(__file__).parent / "fixtures"
 FIXED_TIME = datetime(2026, 9, 14, 3, 0, tzinfo=UTC)
@@ -76,6 +81,40 @@ def test_price_context_distinguishes_approximation_revision_and_financing() -> N
         compare_price_with_text(structured, "Giá từ 6 tỷ")
         is ComparisonResult.CONFLICT
     )
+
+
+@pytest.mark.parametrize(
+    "text",
+    ("Giá nhỉnh 5 tỷ", "Giá hơn 5 tỷ", "Giá khoảng 5 tỷ", "Giá tầm 5 tỷ"),
+)
+def test_approximate_price_phrases_are_compatible_but_not_exact(text: str) -> None:
+    structured = normalize_price("5 tỷ 550 triệu")
+    assert compare_price_with_text(structured, text) is ComparisonResult.MATCH
+
+
+def test_obfuscated_decimal_price_is_compatible_only_with_same_billion_band() -> None:
+    assert (
+        compare_price_with_text(normalize_price("7 tỷ 999 triệu"), "8.x tỷ")
+        is ComparisonResult.MATCH
+    )
+    assert (
+        compare_price_with_text(normalize_price("6 tỷ 900 triệu"), "8.x tỷ")
+        is ComparisonResult.CONFLICT
+    )
+
+
+def test_area_rounding_tolerance_is_bounded() -> None:
+    structured = normalize_area("61 m²")
+    assert (
+        compare_area_with_text(structured, "Diện tích 61.2m²")
+        is ComparisonResult.MATCH
+    )
+    assert (
+        compare_area_with_text(structured, "Diện tích 66m²")
+        is ComparisonResult.CONFLICT
+    )
+    assert AREA_ABSOLUTE_TOLERANCE_M2 == 0.75
+    assert AREA_RELATIVE_TOLERANCE == 0.01
 
 
 @pytest.mark.parametrize(
@@ -237,6 +276,56 @@ def test_project_ad_and_weak_multi_keyword_rules_are_conservative() -> None:
     )
     weak = parse_body(weak_body, "9001")
     assert weak.listing_classification.predicted_class is ListingSemanticClass.UNCERTAIN
+
+
+def test_potential_bedroom_layout_is_not_a_second_current_value() -> None:
+    parsed = parse_fixture("mogi_semantic_v12_contexts.html", "9011")
+    assert parsed.bedrooms == 2
+    assert parsed.potential_bedrooms == 3
+    assert parsed.bedroom_mentions == (2,)
+    assert parsed.bedroom_text_audit is ComparisonResult.MATCH
+    assert parsed.price_text_audit is ComparisonResult.MATCH
+    assert parsed.area_text_audit is ComparisonResult.MATCH
+    assert (
+        parsed.listing_classification.predicted_class
+        is ListingSemanticClass.SINGLE_UNIT
+    )
+    assert parsed.price_compatibility_reasons == ("approximate_price_compatible",)
+
+
+def test_out_of_scope_large_commercial_candidate_is_not_multi_unit() -> None:
+    body = (FIXTURES / "mogi_semantic_v12_contexts.html").read_bytes()
+    body = body.replace("61 m²".encode(), "1686 m²".encode()).replace(
+        "Căn hộ 61 m²".encode(), "Tài sản thương mại 1686 m²".encode()
+    )
+    parsed = parse_body(body, "9012")
+    assert parsed.out_of_scope_candidate is True
+    assert (
+        parsed.listing_classification.predicted_class
+        is ListingSemanticClass.UNCERTAIN
+    )
+
+
+def test_project_inventory_precedence_preserves_multi_unit_positive_control() -> None:
+    project = parse_fixture("mogi_semantic_project.html", "9013")
+    multi = parse_fixture("mogi_semantic_multi.html", "22751037")
+    assert (
+        project.listing_classification.predicted_class
+        is ListingSemanticClass.PROJECT_AD
+    )
+    assert (
+        multi.listing_classification.predicted_class
+        is ListingSemanticClass.MULTI_UNIT
+    )
+
+
+def test_area_conflict_negative_control_remains_uncertain() -> None:
+    parsed = parse_fixture("mogi_semantic_area_conflict.html", "22752905")
+    assert parsed.area_text_audit is ComparisonResult.MULTIPLE_VALUES
+    assert (
+        parsed.listing_classification.predicted_class
+        is ListingSemanticClass.UNCERTAIN
+    )
 
 
 def test_structured_text_conflict() -> None:
