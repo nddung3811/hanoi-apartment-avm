@@ -76,9 +76,21 @@ enforces a minimum three-second delay:
 python scripts/smoke_crawl.py --source mogi --live --max-pages 1 --max-details 5 --delay-seconds 5
 ```
 
-Mogi access is approved only for this small non-commercial research smoke.
-Commercial use or a larger collection requires a fresh access review and,
-where appropriate, written permission.
+Mogi access is used only for the owner-approved, non-commercial research
+scope documented in `docs/research/source_access_mogi.md`. Do not bypass
+robots, CAPTCHA, rate limits, or access controls.
+
+Run the bounded card-first MVP collection (20 category pages, at most 300
+unique IDs, no detail requests during category collection):
+
+```bash
+python scripts/collect_mogi_cards_mvp.py --source mogi --max-pages 20 --max-unique-listings 300 --delay-seconds 5
+```
+
+The command then validates a stratified 30-card sample, reusing existing detail
+snapshots first and making no more than 10 new detail requests. It writes
+ignored local artifacts under `data/interim/` and `reports/`. It must remain a
+manual invocation; it does not authorize 500–1,000-listing collection.
 
 Run one bounded acquisition audit manually with the conservative defaults
 (one discovery page, at most 20 details, five-second delay):
@@ -123,11 +135,11 @@ semantics. Manual labels in the
 CSV are intentionally blank. Generated data under `data/` and `reports/` stays
 local and ignored by Git. Read `docs/architecture/semantic_parsing.md` and the
 current Mogi access gate before any live run; parser readiness does not permit
-collection beyond the documented two-page/30-detail audit cap.
+collection beyond the documented bounded MVP frame.
 
-Listing-card parsing is separate from detail parsing and is currently fixture-
-tested only because prior runs did not persist category-page bodies. Read
-`docs/research/mogi_listing_card_analysis.md` before planning card-first
+Listing-card parsing is separate from detail parsing. Read
+`docs/research/mogi_listing_card_analysis.md` and the latest
+`docs/research/mogi_category_smoke_20260914.md` before planning further
 collection.
 
 Run the test suite and lint checks:

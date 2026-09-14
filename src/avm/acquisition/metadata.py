@@ -163,6 +163,51 @@ class MetadataStore:
         if updated is None:
             raise ValueError(f"Unknown acquisition run: {run_id}")
 
+    def update_run_detail_validation(
+        self,
+        run_id: str,
+        *,
+        details_attempted: int,
+        classification_counts: Mapping[str, int],
+        status: str | None = None,
+    ) -> None:
+        """Append post-collection detail-validation counters to a run."""
+
+        with duckdb.connect(str(self.database_path)) as connection:
+            _ensure_schema(connection)
+            if status is None:
+                updated = connection.execute(
+                    """
+                    UPDATE acquisition_runs
+                    SET details_attempted = ?, classification_counts_json = ?
+                    WHERE run_id = ?
+                    RETURNING run_id
+                    """,
+                    [
+                        details_attempted,
+                        _json_text(classification_counts),
+                        run_id,
+                    ],
+                ).fetchone()
+            else:
+                updated = connection.execute(
+                    """
+                    UPDATE acquisition_runs
+                    SET status = ?, details_attempted = ?,
+                        classification_counts_json = ?
+                    WHERE run_id = ?
+                    RETURNING run_id
+                    """,
+                    [
+                        status,
+                        details_attempted,
+                        _json_text(classification_counts),
+                        run_id,
+                    ],
+                ).fetchone()
+        if updated is None:
+            raise ValueError(f"Unknown acquisition run: {run_id}")
+
 
 def _json_text(value: object) -> str:
     return json.dumps(value, ensure_ascii=False, sort_keys=True, default=str)

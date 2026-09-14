@@ -147,3 +147,40 @@ with a five-second delay and no detail requests:
 Both returned `200` HTML and no block/interstitial signal. No page 3 or detail
 page was requested. The full evidence is in
 `docs/research/mogi_category_smoke_20260914.md`.
+
+## Owner-approved bounded MVP collection
+
+The project owner has confirmed that this project is personal, educational,
+non-commercial research and is not acting for a third party or redistributing
+data as a service. Under that explicit decision, the absence of an affirmative
+automated-collection permission clause is not treated as a stop condition by
+itself. The robots and Terms restrictions above still apply, and any explicit
+server stop signal remains an immediate stop condition.
+
+The first bounded MVP run used the owner-approved frame: 20 sequential Hanoi
+apartment-sale category pages, a hard cap of 300 unique source IDs, five-second
+delay, no concurrency, no retries, no proxy rotation, no CAPTCHA handling, and
+no detail requests during category collection. It completed with 20 valid
+category responses and 300 unique IDs. The subsequent stratified validation
+used 30 detail snapshots and made 10 new detail requests, also without a block
+or access-control signal. Full metrics are in the generated local report
+`reports/mogi_mvp_collection_20260914T080610Z.json`.
+
+## MVP collection pre-flight gate
+
+Rechecked on `2026-09-14T14:38:45+07:00` before the proposed first
+300-listing collection. The gate request to
+`https://mogi.vn/ha-noi/mua-can-ho-chung-cu` returned `200` HTML, approximately
+97,806 bytes, with no observed block/interstitial marker. Robots and Terms
+were also rechecked during this gate; the selected category path remains
+allowed by robots, while the Terms page continues to restrict commercial or
+third-party use without written permission and does not provide affirmative
+permission for automated collection.
+
+The requested MVP would require about 20 sequential category requests and is
+a material expansion beyond the currently documented tiny manual smoke. The
+technical response is accessible, but the compliance decision is therefore
+**NO-GO for the 300-listing collection under the current gate**. No category
+batch was collected, no detail validation requests were made, and no generated
+MVP dataset was created. A new explicit access/permission decision is required
+before moving from smoke to collection.

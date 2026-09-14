@@ -27,6 +27,8 @@ class MogiAdapter(SourceAdapter):
 
     DEFAULT_SEARCH_URL = "https://mogi.vn/ha-noi/mua-can-ho-chung-cu"
     MAX_DISCOVERY_PAGES = 2
+    MAX_MVP_DISCOVERY_PAGES = 20
+    MAX_MVP_UNIQUE_LISTINGS = 300
     MAX_DETAIL_PAGES = 30
 
     _LISTING_ID_PATTERN = re.compile(r"-id(\d+)/?$", re.IGNORECASE)
@@ -100,6 +102,21 @@ class MogiAdapter(SourceAdapter):
         """Extract listing references from captured HTML without business parsing."""
 
         _validate_limit(page, self.MAX_DISCOVERY_PAGES)
+        return self._discover_from_html(
+            body,
+            discovery_url=discovery_url,
+            page=page,
+            discovered_at=discovered_at,
+        )
+
+    def _discover_from_html(
+        self,
+        body: bytes,
+        *,
+        discovery_url: str,
+        page: int,
+        discovered_at: datetime | None,
+    ) -> tuple[DiscoveryObservation, ...]:
         parser = _LinkParser()
         parser.feed(body.decode("utf-8", errors="replace"))
         timestamp = _utc(discovered_at or self._clock())
@@ -131,6 +148,48 @@ class MogiAdapter(SourceAdapter):
                 )
             )
         return tuple(observations)
+
+    def discover_mvp_from_html(
+        self,
+        body: bytes,
+        *,
+        discovery_url: str,
+        page: int = 1,
+        discovered_at: datetime | None = None,
+    ) -> tuple[DiscoveryObservation, ...]:
+        """Extract references for the separately bounded MVP card run."""
+
+        _validate_limit(page, self.MAX_MVP_DISCOVERY_PAGES)
+        return self._discover_from_html(
+            body,
+            discovery_url=discovery_url,
+            page=page,
+            discovered_at=discovered_at,
+        )
+
+    def discovery_url_for_mvp_page(self, page: int) -> str:
+        """Build a page URL within the hard-bounded MVP frame."""
+
+        _validate_limit(page, self.MAX_MVP_DISCOVERY_PAGES)
+        if page == 1:
+            return self.search_url
+        parsed = urlparse(self.search_url)
+        query = dict(parse_qsl(parsed.query, keep_blank_values=True))
+        query["cp"] = str(page)
+        return urlunparse(parsed._replace(query=urlencode(query)))
+
+    def has_next_mvp_discovery_page(self, body: bytes, *, current_page: int) -> bool:
+        """Return whether the captured page explicitly links to its next page."""
+
+        if current_page >= self.MAX_MVP_DISCOVERY_PAGES:
+            return False
+        parser = _LinkParser()
+        parser.feed(body.decode("utf-8", errors="replace"))
+        expected = self.discovery_url_for_mvp_page(current_page + 1)
+        return any(
+            _canonical_url(self.search_url, href) == expected
+            for href in parser.hrefs
+        )
 
     def extract_raw_listing_id(self, listing_url: str) -> str | None:
         """Return Mogi's exposed numeric ``id`` suffix without interpretation."""
