@@ -125,6 +125,11 @@ local and ignored by Git. Read `docs/architecture/semantic_parsing.md` and the
 current Mogi access gate before any live run; parser readiness does not permit
 collection beyond the documented two-page/30-detail audit cap.
 
+Listing-card parsing is separate from detail parsing and is currently fixture-
+tested only because prior runs did not persist category-page bodies. Read
+`docs/research/mogi_listing_card_analysis.md` before planning card-first
+collection.
+
 Run the test suite and lint checks:
 
 ```bash
