@@ -166,6 +166,33 @@ dataset is not yet a production or fair-market-value dataset. See
 `docs/architecture/canonical_baseline.md` for the inclusion rules and model
 limitations.
 
+Build the v0.2 project/spatial enrichment from local detail snapshots first.
+The command is offline unless `--live` is supplied; live mode is bounded to at
+most 80 new sequential detail requests and must remain within the documented
+non-commercial Mogi access gate:
+
+```bash
+python scripts/enrich_mogi_details.py --max-details 80
+python scripts/enrich_mogi_details.py --live --max-details 80 --delay-seconds 5
+```
+
+This preserves `canonical_v0_1.parquet` and writes
+`canonical_v0_2.parquet`, metadata, and an enrichment report. Project mapping
+is conservative, does not use asking price, and coordinates are read only from
+embedded Mogi HTML; no geocoding or external maps API is used.
+
+Run the comparable feature ablation on the same persisted v0.1 split:
+
+```bash
+python scripts/run_feature_ablation.py
+```
+
+The ablation compares the district-median baseline with core, project, spatial,
+and combined models. It is a diagnostic holdout, not temporal validation, and
+does not establish transaction-price or fair-market-value accuracy. See
+`docs/architecture/project_spatial_enrichment.md` for the decisions and
+limitations.
+
 Run the test suite and lint checks:
 
 ```bash

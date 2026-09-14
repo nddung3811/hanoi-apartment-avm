@@ -1,5 +1,12 @@
 import pytest
 
+from avm.modeling.ablation import (
+    FeatureRow,
+    _project_support,
+    _project_support_metrics,
+    load_split_artifact,
+    write_split_artifact,
+)
 from avm.modeling.baselines import (
     ModelRow,
     district_median_unit_prices,
@@ -59,3 +66,79 @@ def test_target_log_transform_round_trip() -> None:
     )
     with pytest.raises(ValueError):
         transform_target(0)
+
+
+def test_split_artifact_reuse_and_project_support(tmp_path) -> None:
+    rows = tuple(
+        FeatureRow(
+            source_listing_id=str(index),
+            district="Cầu Giấy",
+            area_m2=70,
+            bedrooms=2,
+            bathrooms=2,
+            asking_price_vnd=5_000_000_000 + index * 100_000_000,
+            project_canonical="Project A" if index < 3 else None,
+        )
+        for index in range(1, 11)
+    )
+    path = tmp_path / "split.json"
+    artifact = write_split_artifact(rows, path)
+    train, test = load_split_artifact(rows, path)
+    assert len(train) + len(test) == 10
+    assert set(artifact["train_ids"]) == {row.source_listing_id for row in train}
+    support = _project_support(rows[:5], rows[5:])
+    assert "unknown_project" in support["test_rows_by_support"]
+
+
+def test_project_support_distinguishes_seen_unseen_and_unknown() -> None:
+    train = (
+        FeatureRow(
+            "train-a", "Cầu Giấy", 70, 2, 2, 5_000_000_000, project_canonical="A"
+        ),
+        FeatureRow(
+            "train-b", "Cầu Giấy", 75, 2, 2, 5_500_000_000, project_canonical="A"
+        ),
+    )
+    test = (
+        FeatureRow(
+            "test-seen", "Cầu Giấy", 70, 2, 2, 5_000_000_000, project_canonical="A"
+        ),
+        FeatureRow(
+            "test-unseen",
+            "Cầu Giấy",
+            70,
+            2,
+            2,
+            5_000_000_000,
+            project_canonical="B",
+        ),
+        FeatureRow("test-unknown", "Cầu Giấy", 70, 2, 2, 5_000_000_000),
+    )
+    support = _project_support(train, test)
+    groups = support["test_rows_by_support"]
+    assert groups["seen_project"]["count"] == 1
+    assert groups["seen_project"]["project_train_support"] == {"test-seen": 2}
+    assert groups["unseen_project"]["count"] == 1
+    assert groups["unknown_project"]["count"] == 1
+
+
+def test_project_support_metrics_are_reported_per_group() -> None:
+    train = (
+        FeatureRow(
+            "train", "Cầu Giấy", 70, 2, 2, 5_000_000_000, project_canonical="A"
+        ),
+    )
+    test = (
+        FeatureRow(
+            "seen", "Cầu Giấy", 70, 2, 2, 5_000_000_000, project_canonical="A"
+        ),
+        FeatureRow(
+            "unseen", "Cầu Giấy", 70, 2, 2, 6_000_000_000, project_canonical="B"
+        ),
+        FeatureRow("unknown", "Cầu Giấy", 70, 2, 2, 7_000_000_000),
+    )
+    metrics = _project_support_metrics(train, test, [5_000_000_000] * 3)
+    assert metrics["seen_project"]["count"] == 1
+    assert metrics["seen_project"]["mae_vnd"] == 0
+    assert metrics["unseen_project"]["mae_vnd"] == 1_000_000_000
+    assert metrics["unknown_project"]["mae_vnd"] == 2_000_000_000
