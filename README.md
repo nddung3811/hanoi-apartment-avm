@@ -193,6 +193,20 @@ does not establish transaction-price or fair-market-value accuracy. See
 `docs/architecture/project_spatial_enrichment.md` for the decisions and
 limitations.
 
+Replay the existing detail snapshots to audit non-target attributes and build
+canonical v0.3. This command is offline and does not crawl:
+
+```bash
+python scripts/build_mogi_detail_features.py --manual-sample-size 40
+python scripts/run_feature_ablation.py
+```
+
+The detail audit writes a separate feature Parquet, a sanitized manual-review
+CSV, `canonical_v0_3.parquet`, metadata, and a coverage report. Only audit-
+gated detail groups are added to the v0.3 ablation; low-coverage fields remain
+available for review but are not forced into the model. See
+`docs/architecture/detail_features.md`.
+
 Run the test suite and lint checks:
 
 ```bash

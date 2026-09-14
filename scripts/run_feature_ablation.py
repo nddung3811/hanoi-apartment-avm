@@ -24,9 +24,9 @@ def main() -> int:
         default=Path("data/processed/canonical_v0_1.parquet"),
     )
     parser.add_argument(
-        "--canonical-v02",
+        "--canonical-v03",
         type=Path,
-        default=Path("data/processed/canonical_v0_2.parquet"),
+        default=Path("data/processed/canonical_v0_3.parquet"),
     )
     parser.add_argument(
         "--split",
@@ -47,22 +47,22 @@ def main() -> int:
         split = write_split_artifact(v01_rows, args.split, seed=args.seed)
         train_ids = split["train_ids"]
         test_ids = split["test_ids"]
-    v02_rows = load_feature_rows(args.canonical_v02)
+    v03_rows = load_feature_rows(args.canonical_v03)
     if {row.source_listing_id for row in v01_rows} != {
-        row.source_listing_id for row in v02_rows
+        row.source_listing_id for row in v03_rows
     }:
-        raise SystemExit("canonical v0.1 and v0.2 IDs do not match")
+        raise SystemExit("canonical v0.1 and v0.3 IDs do not match")
     report = run_feature_ablation(
-        v02_rows,
+        v03_rows,
         train_ids=train_ids,
         test_ids=test_ids,
         seed=args.seed,
     )
     stamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
-    report_path = args.reports_dir / f"feature_ablation_v0_2_{stamp}.json"
+    report_path = args.reports_dir / f"feature_ablation_v0_3_{stamp}.json"
     report_path.parent.mkdir(parents=True, exist_ok=True)
     report["canonical_v01"] = str(args.canonical_v01)
-    report["canonical_v02"] = str(args.canonical_v02)
+    report["canonical_v03"] = str(args.canonical_v03)
     report["split_artifact"] = str(args.split)
     report_path.write_text(
         json.dumps(report, ensure_ascii=False, indent=2, sort_keys=True),

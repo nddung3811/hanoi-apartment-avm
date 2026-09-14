@@ -22,23 +22,39 @@ from avm.modeling.baselines import (
 
 @dataclass(frozen=True, slots=True)
 class FeatureRow(ModelRow):
-    """Canonical v0.2 row with optional project/spatial features."""
+    """Canonical v0.3 row with optional project, spatial, and detail features."""
 
     project_canonical: str | None = None
     latitude: float | None = None
     longitude: float | None = None
     distance_to_hanoi_center_km: float | None = None
+    floor_number: int | None = None
+    floor_band: str = "UNKNOWN"
+    tower_canonical_candidate: str | None = None
+    legal_status: str = "UNKNOWN"
+    furniture: str = "UNKNOWN"
+    condition: str = "UNKNOWN"
+    door_direction: str = "UNKNOWN"
+    balcony_direction: str = "UNKNOWN"
+    view_category: str = "UNKNOWN"
+    corner_unit: bool | None = None
+    multiple_exposure: bool | None = None
+    feature_ambiguous_flags: tuple[str, ...] = ()
 
 
 def load_feature_rows(path: Path | str) -> tuple[FeatureRow, ...]:
-    """Load v0.2 model fields without reading raw payloads."""
+    """Load v0.3 model fields without reading raw payloads."""
 
     with duckdb.connect() as connection:
         rows = connection.execute(
             """
             SELECT source_listing_id, district, area_m2, bedrooms, bathrooms,
                    asking_price_vnd, quality_flags, project_canonical,
-                   latitude, longitude, distance_to_hanoi_center_km
+                   latitude, longitude, distance_to_hanoi_center_km,
+                   floor_number, floor_band, tower_canonical_candidate,
+                   legal_status, furniture, condition, door_direction,
+                   balcony_direction, view_category, corner_unit,
+                   multiple_exposure, feature_ambiguous_flags
             FROM read_parquet(?)
             WHERE asking_price_vnd IS NOT NULL
               AND area_m2 IS NOT NULL
@@ -64,6 +80,18 @@ def load_feature_rows(path: Path | str) -> tuple[FeatureRow, ...]:
             distance_to_hanoi_center_km=(
                 float(row[10]) if row[10] is not None else None
             ),
+            floor_number=int(row[11]) if row[11] is not None else None,
+            floor_band=str(row[12]) if row[12] is not None else "UNKNOWN",
+            tower_canonical_candidate=(str(row[13]) if row[13] is not None else None),
+            legal_status=str(row[14]) if row[14] is not None else "UNKNOWN",
+            furniture=str(row[15]) if row[15] is not None else "UNKNOWN",
+            condition=str(row[16]) if row[16] is not None else "UNKNOWN",
+            door_direction=str(row[17]) if row[17] is not None else "UNKNOWN",
+            balcony_direction=str(row[18]) if row[18] is not None else "UNKNOWN",
+            view_category=str(row[19]) if row[19] is not None else "UNKNOWN",
+            corner_unit=bool(row[20]) if row[20] is not None else None,
+            multiple_exposure=bool(row[21]) if row[21] is not None else None,
+            feature_ambiguous_flags=_json_tuple(row[22]),
         )
         for row in rows
     )
@@ -114,7 +142,7 @@ def run_feature_ablation(
     test_ids: list[str],
     seed: int = 42,
 ) -> dict[str, Any]:
-    """Run B1 and four equal-implementation HistGradientBoosting variants."""
+    """Run B1, A4, and detail-feature variants gated by replay coverage."""
 
     by_id = {row.source_listing_id: row for row in rows}
     train = tuple(by_id[listing_id] for listing_id in train_ids)
@@ -127,15 +155,36 @@ def run_feature_ablation(
     predictions: dict[str, list[float]] = {
         "B1_district_median_unit_price": b1_predictions
     }
-    feature_sets = {
-        "A1_core_boosting": (False, False),
-        "A2_core_project_boosting": (True, False),
-        "A3_core_spatial_boosting": (False, True),
-        "A4_core_project_spatial_boosting": (True, True),
+    feature_sets: dict[str, tuple[bool, bool, tuple[str, ...]]] = {
+        "A1_core_boosting": (False, False, ()),
+        "A2_core_project_boosting": (True, False, ()),
+        "A3_core_spatial_boosting": (False, True, ()),
+        "A4_core_project_spatial_boosting": (True, True, ()),
     }
-    for name, (use_project, use_spatial) in feature_sets.items():
+    detail_gate = _detail_group_gate(rows)
+    detail_names = {
+        "floor": "A5_a4_plus_floor",
+        "legal": "A6_a4_plus_legal",
+        "furniture_condition": "A7_a4_plus_furniture_condition",
+        "direction_view_corner": "A8_a4_plus_direction_view_corner",
+        "tower": "A9_a4_plus_tower",
+    }
+    for group in detail_gate["included_groups"]:
+        feature_sets[detail_names[group]] = (True, True, (group,))
+    if detail_gate["included_groups"]:
+        feature_sets["A10_a4_plus_selected_detail"] = (
+            True,
+            True,
+            tuple(detail_gate["included_groups"]),
+        )
+    for name, (use_project, use_spatial, detail_groups) in feature_sets.items():
         predictions[name] = _fit_boosting(
-            train, test, use_project=use_project, use_spatial=use_spatial, seed=seed
+            train,
+            test,
+            use_project=use_project,
+            use_spatial=use_spatial,
+            detail_groups=detail_groups,
+            seed=seed,
         )
     metrics = {
         name: evaluate_predictions(test, values) for name, values in predictions.items()
@@ -143,6 +192,16 @@ def run_feature_ablation(
     best = min(metrics, key=lambda name: metrics[name]["mae_vnd"])
     enriched_names = tuple(feature_sets)
     best_enriched = min(enriched_names, key=lambda name: metrics[name]["mae_vnd"])
+    detail_model_names = tuple(
+        name
+        for name in feature_sets
+        if name.startswith(("A5_", "A6_", "A7_", "A8_", "A9_", "A10_"))
+    )
+    best_detail = (
+        min(detail_model_names, key=lambda name: metrics[name]["mae_vnd"])
+        if detail_model_names
+        else "A4_core_project_spatial_boosting"
+    )
     support = _project_support(train, test)
     support["test_metrics_by_support"] = _project_support_metrics(
         train, test, predictions[best_enriched]
@@ -170,11 +229,13 @@ def run_feature_ablation(
         },
         "best_model": best,
         "best_enriched_model": best_enriched,
+        "best_detail_model": best_detail,
+        "detail_group_gate": detail_gate,
         "project_support_analysis": support,
         "error_comparison": _error_comparison(
             test,
             b1_predictions,
-            predictions[best_enriched],
+            predictions[best_detail],
         ),
         "interpretation": {
             "target": (
@@ -197,6 +258,7 @@ def _fit_boosting(
     *,
     use_project: bool,
     use_spatial: bool,
+    detail_groups: tuple[str, ...] = (),
     seed: int,
 ) -> list[float]:
     try:
@@ -216,15 +278,26 @@ def _fit_boosting(
         columns.append("project_canonical")
     if use_spatial:
         columns.extend(("latitude", "longitude", "distance_to_hanoi_center_km"))
+    columns.extend(_detail_columns(detail_groups))
+    categorical_names = {
+        "district",
+        "project_canonical",
+        "floor_band",
+        "legal_status",
+        "furniture",
+        "condition",
+        "door_direction",
+        "balcony_direction",
+        "view_category",
+        "tower_canonical_candidate",
+        "corner_unit",
+        "multiple_exposure",
+    }
     numeric = [
-        index
-        for index, name in enumerate(columns)
-        if name != "district" and name != "project_canonical"
+        index for index, name in enumerate(columns) if name not in categorical_names
     ]
     categorical = [
-        index
-        for index, name in enumerate(columns)
-        if name in {"district", "project_canonical"}
+        index for index, name in enumerate(columns) if name in categorical_names
     ]
     encoder_kwargs = {"handle_unknown": "ignore"}
     try:
@@ -265,15 +338,29 @@ def _fit_boosting(
             ),
         ]
     )
-    x_train = _feature_matrix(train, use_project=use_project, use_spatial=use_spatial)
-    x_test = _feature_matrix(test, use_project=use_project, use_spatial=use_spatial)
+    x_train = _feature_matrix(
+        train,
+        use_project=use_project,
+        use_spatial=use_spatial,
+        detail_groups=detail_groups,
+    )
+    x_test = _feature_matrix(
+        test,
+        use_project=use_project,
+        use_spatial=use_spatial,
+        detail_groups=detail_groups,
+    )
     y_train = np.log([row.asking_price_vnd for row in train])
     model.fit(x_train, y_train)
     return [float(np.exp(value)) for value in model.predict(x_test)]
 
 
 def _feature_matrix(
-    rows: tuple[FeatureRow, ...], *, use_project: bool, use_spatial: bool
+    rows: tuple[FeatureRow, ...],
+    *,
+    use_project: bool,
+    use_spatial: bool,
+    detail_groups: tuple[str, ...] = (),
 ) -> list[list[Any]]:
     matrix = []
     for row in rows:
@@ -284,8 +371,115 @@ def _feature_matrix(
             values.extend(
                 [row.latitude, row.longitude, row.distance_to_hanoi_center_km]
             )
+        for column in _detail_columns(detail_groups):
+            values.append(_detail_value(row, column))
         matrix.append(values)
     return matrix
+
+
+def _detail_columns(groups: tuple[str, ...]) -> list[str]:
+    mapping = {
+        "floor": ["floor_number", "floor_band", "floor_missing"],
+        "legal": ["legal_status"],
+        "furniture_condition": ["furniture", "condition"],
+        "direction_view_corner": [
+            "door_direction",
+            "balcony_direction",
+            "view_category",
+            "corner_unit",
+            "multiple_exposure",
+        ],
+        "tower": ["tower_canonical_candidate"],
+    }
+    columns: list[str] = []
+    for group in groups:
+        columns.extend(mapping[group])
+    return columns
+
+
+def _detail_value(row: FeatureRow, column: str) -> Any:
+    if column == "floor_missing":
+        return int(row.floor_number is None and row.floor_band == "UNKNOWN")
+    if column in {"corner_unit", "multiple_exposure"}:
+        value = getattr(row, column)
+        return "TRUE" if value is True else "UNKNOWN"
+    value = getattr(row, column)
+    return value if value not in (None, "") else "UNKNOWN"
+
+
+def _detail_group_gate(rows: tuple[FeatureRow, ...]) -> dict[str, Any]:
+    """Gate detail groups using coverage and ambiguity from the audit replay."""
+
+    specs = {
+        "floor": (
+            lambda row: row.floor_number is not None or row.floor_band != "UNKNOWN",
+            {"floor"},
+        ),
+        "legal": (lambda row: row.legal_status != "UNKNOWN", {"legal"}),
+        "furniture_condition": (
+            lambda row: row.furniture != "UNKNOWN" or row.condition != "UNKNOWN",
+            {"furniture", "condition"},
+        ),
+        "direction_view_corner": (
+            lambda row: (
+                row.door_direction != "UNKNOWN"
+                or row.balcony_direction != "UNKNOWN"
+                or row.view_category != "UNKNOWN"
+                or row.corner_unit is True
+                or row.multiple_exposure is True
+            ),
+            {
+                "door_direction",
+                "balcony_direction",
+                "view",
+                "corner_unit",
+                "multiple_exposure",
+            },
+        ),
+        "tower": (
+            lambda row: row.tower_canonical_candidate is not None,
+            {"tower"},
+        ),
+    }
+    total = len(rows)
+    metrics: dict[str, Any] = {}
+    included: list[str] = []
+    skipped: list[str] = []
+    for group, (present, ambiguity_names) in specs.items():
+        count = sum(present(row) for row in rows)
+        ambiguous = sum(
+            bool(set(row.feature_ambiguous_flags) & ambiguity_names) for row in rows
+        )
+        coverage = count / total if total else 0.0
+        conflict_rate = ambiguous / total if total else 0.0
+        eligible = coverage >= 0.20 and conflict_rate <= 0.20
+        if eligible:
+            included.append(group)
+        else:
+            skipped.append(group)
+        metrics[group] = {
+            "detail_rows": total,
+            "extracted_rows": count,
+            "coverage_rate": coverage,
+            "ambiguous_or_conflict_rows": ambiguous,
+            "conflict_rate": conflict_rate,
+            "eligible_for_ablation": eligible,
+            "reason": (
+                "coverage/conflict evidence supports a bounded experiment"
+                if eligible
+                else "coverage too low or ambiguity too high; excluded from model group"
+            ),
+        }
+    return {
+        "group_metrics": metrics,
+        "included_groups": included,
+        "skipped_groups": skipped,
+        "gate_policy": (
+            "Include groups with at least 20% observed coverage and at most 20% "
+            "ambiguous/conflict rows; thresholds are an audit gate, not a claim "
+            "of predictive sufficiency."
+        ),
+    }
 
 
 def _project_support(
@@ -393,11 +587,33 @@ def _coverage_for(name: str, rows: tuple[FeatureRow, ...]) -> dict[str, float]:
     spatial = sum(
         row.latitude is not None and row.longitude is not None for row in rows
     )
-    return {
+    detail_groups = {
+        "A5_": ("floor",),
+        "A6_": ("legal",),
+        "A7_": ("furniture_condition",),
+        "A8_": ("direction_view_corner",),
+        "A9_": ("tower",),
+        "A10_": (
+            "floor",
+            "legal",
+            "furniture_condition",
+            "direction_view_corner",
+            "tower",
+        ),
+    }
+    coverage = {
         "core": 1.0,
         "project": project / total if total else 0.0 if "project" in name else 1.0,
         "spatial": spatial / total if total else 0.0 if "spatial" in name else 1.0,
     }
+    for prefix, groups in detail_groups.items():
+        if name.startswith(prefix):
+            gate = _detail_group_gate(rows)["group_metrics"]
+            coverage["detail"] = sum(
+                gate[group]["coverage_rate"] for group in groups
+            ) / len(groups)
+            break
+    return coverage
 
 
 def _features_for(name: str) -> list[str]:
@@ -406,6 +622,24 @@ def _features_for(name: str) -> list[str]:
         features.append("project_canonical")
     if "spatial" in name:
         features.extend(("latitude", "longitude", "distance_to_hanoi_center_km"))
+    detail_names = {
+        "A5_": ["floor_number", "floor_band", "floor_missing"],
+        "A6_": ["legal_status"],
+        "A7_": ["furniture", "condition"],
+        "A8_": [
+            "door_direction",
+            "balcony_direction",
+            "view_category",
+            "corner_unit",
+            "multiple_exposure",
+        ],
+        "A9_": ["tower_canonical_candidate"],
+        "A10_": ["selected_detail_groups"],
+    }
+    for prefix, values in detail_names.items():
+        if name.startswith(prefix):
+            features.extend(values)
+            break
     return features
 
 
