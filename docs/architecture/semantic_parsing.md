@@ -28,6 +28,21 @@ It does not inspect or extract agent/contact regions. Project remains missing
 when no explicit structured project field exists; the parser does not infer a
 canonical project from title or description.
 
+Parser `mogi-v1.1.0` explicitly partitions the page. Target semantics use only
+the primary title, `.info-attrs`, and the `Giới thiệu` body in
+`.info-content-body`. Similar-property cards, `Có thể bạn muốn xem`, project
+metadata, map content, broker sidebar, advertising, discovery content, and
+footer text are not part of `main_listing_text_raw`. Project links and map
+embeds are parsed separately and never contribute price/area/room evidence.
+
+The v1.0 implementation already selected the introduction node rather than
+calling whole-page `get_text()`. Replay of the 30-row batch therefore did not
+confirm similar cards as the direct cause of its conflicts. Confirmed causes
+included a gross/net pair being treated as two apartments, `tr` matching the
+beginning of an unrelated word, and compatible obfuscated prices such as
+`8.x tỷ` being compared as exact literals. Explicit region boundaries remain
+necessary to prevent future regressions.
+
 Prices retain one of `EXACT_TOTAL`, `UNIT_PRICE`, `FROM_PRICE`, `PRICE_RANGE`,
 `NEGOTIABLE`, `MISSING`, or `AMBIGUOUS`. Ranges retain lower and upper bounds
 rather than a fabricated midpoint. Areas retain `EXACT`, `RANGE`, `MISSING`,
@@ -37,6 +52,27 @@ Simple title/description mention extraction supports quality comparison, not
 offer extraction or full NLP. `MATCH`, `MULTIPLE_VALUES`, `CONFLICT`, and
 `NOT_MENTIONED` describe agreement with structured fields. They do not decide
 which mention belongs to a focal apartment.
+
+A labeled pair such as `115/107m2 (tim tường/thông thủy)` is one area context,
+with separate gross/net values. The structured area remains the primary value;
+its basis is set only when it matches an explicitly labeled side. Unlabeled
+pairs stay unresolved. Loan, down-payment, and payment mentions are retained as
+raw mentions but excluded from target-price agreement. Obfuscated or rounded
+mentions may be compatible with a structured exact price, but are never used to
+replace that exact target.
+
+An explicit Mogi `-prj...` link can supply raw project name, URL, and source
+project ID. Developer, location, and year are populated only from a dedicated
+project metadata region when present. No fuzzy matching or canonical project
+resolution occurs. `project_source` distinguishes a dedicated project section,
+primary listing attribute, and an internal `-prj` taxonomy link; downstream
+work must not treat these as equally authoritative.
+
+Coordinates are read only from an existing Google Maps embed `q=lat,lon` value;
+the parser does not call Google Maps or geocode. Range validity and a broad
+Hanoi plausibility flag are stored separately. A coordinate may identify a
+project, building, or representative point and is not guaranteed to be the
+precise location of an individual apartment.
 
 ## Listing semantic classifier
 
@@ -62,3 +98,13 @@ pages and 30 detail attempts in one manual bounded audit, sequentially, with a
 minimum three-second delay and immediate stop on a block/interstitial, 403, or
 429. The requested 100–200 same-day batch is not authorized by the current
 gate. Parser quality does not itself expand collection permission.
+
+For a reproducible parser comparison, pass the prior report explicitly:
+
+```bash
+python scripts/build_mogi_semantic_audit.py --source mogi \
+  --baseline-report reports/<prior-report>.json
+```
+
+The new report embeds before/after counts and every listing whose predicted
+class changed. Both Parquet files remain immutable derived artifacts.

@@ -22,6 +22,11 @@ def main() -> int:
     parser.add_argument("--reports-dir", type=Path, default=Path("reports"))
     parser.add_argument("--max-listings", type=int, default=200)
     parser.add_argument("--audit-sample-size", type=int, default=75)
+    parser.add_argument(
+        "--baseline-report",
+        type=Path,
+        help="Optional prior report used to produce before/after metrics.",
+    )
     args = parser.parse_args()
 
     result = build_mogi_semantic_batch(
@@ -31,6 +36,7 @@ def main() -> int:
         reports_dir=args.reports_dir,
         max_listings=args.max_listings,
         audit_sample_size=args.audit_sample_size,
+        baseline_report_path=args.baseline_report,
     )
     print(f"batch_id={result.batch_id}")
     print(f"raw_listings={result.raw_listings}")

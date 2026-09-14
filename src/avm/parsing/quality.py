@@ -1,4 +1,4 @@
-"""Simple text comparison and rule-based listing semantic classification."""
+"""Scoped text comparison and rule-based listing semantic classification."""
 
 from __future__ import annotations
 
@@ -14,23 +14,56 @@ from avm.parsing.models import (
     PriceNormalization,
     PriceSemantics,
 )
-from avm.parsing.normalization import fold_text, normalize_area, normalize_price
+from avm.parsing.normalization import (
+    extract_explicit_area_pair,
+    fold_text,
+    normalize_area,
+    normalize_price,
+)
 
 _NUMBER = r"\d+(?:[.,]\d+)?"
 _PRICE_PATTERN = re.compile(
-    rf"(?:từ\s+)?{_NUMBER}\s*(?:-|–|—|đến|tới)?\s*"
-    rf"(?:{_NUMBER}\s*)?(?:tỷ|tỉ|triệu|tr)"
-    rf"(?:\s+{_NUMBER}\s*(?:triệu|tr))?(?:\s*/\s*m\s*(?:2|²))?",
+    rf"(?:từ[ \t]+)?{_NUMBER}[ \t]*(?:-|–|—|đến|tới)?[ \t]*"
+    rf"(?:{_NUMBER}[ \t]*)?(?:tỷ|tỉ|triệu|tr)\b"
+    rf"(?:[ \t]+{_NUMBER}[ \t]*(?:triệu|tr)\b)?"
+    r"(?:[ \t]*/[ \t]*m[ \t]*(?:2|²))?",
+    re.IGNORECASE,
+)
+_OBFUSCATED_PRICE_PATTERN = re.compile(
+    r"\b\d{1,3}\s*[.,]?\s*x+\s*(?:tỷ|tỉ)\b", re.IGNORECASE
+)
+_APPROX_PRICE_PATTERN = re.compile(
+    rf"\b(?:hơn|trên|khoảng)\s+{_NUMBER}\s*(?:tỷ|tỉ)\b", re.IGNORECASE
+)
+_AREA_PAIR_PATTERN = re.compile(
+    rf"{_NUMBER}\s*/\s*{_NUMBER}\s*m\s*(?:2|²)\s*"
+    r"\(\s*(?:tim\s*tường|thông\s*thủy|thông\s*thuỷ)\s*/\s*"
+    r"(?:tim\s*tường|thông\s*thủy|thông\s*thuỷ)\s*\)",
     re.IGNORECASE,
 )
 _AREA_PATTERN = re.compile(
-    rf"{_NUMBER}\s*(?:-|–|—|đến|tới)?\s*(?:{_NUMBER}\s*)?m\s*(?:2|²)",
+    rf"{_NUMBER}\s*(?:-|–|—|đến|tới)?\s*"
+    rf"(?:{_NUMBER}\s*)?m\s*(?:2|²)",
     re.IGNORECASE,
 )
 _BEDROOM_PATTERN = re.compile(
-    r"\b(\d{1,2})\s*(?:phòng\s*ngủ|pn|bed(?:room)?s?)\b", re.IGNORECASE
+    r"(?:\b(\d{1,2})[ \t]*(?:phòng[ \t]*ngủ|pn|bed(?:room)?s?)\b|"
+    r"\b(?:phòng[ \t]*ngủ|pn|bed(?:room)?s?)[ \t]*:?[ \t]*(\d{1,2})\b)",
+    re.IGNORECASE,
 )
-
+_BATHROOM_PATTERN = re.compile(
+    r"(?:\b(\d{1,2})[ \t]*(?:phòng[ \t]*tắm|nhà[ \t]*tắm|wc|toilet)\b|"
+    r"\b(?:phòng[ \t]*tắm|nhà[ \t]*tắm|wc|toilet)"
+    r"[ \t]*:?[ \t]*(\d{1,2})\b)",
+    re.IGNORECASE,
+)
+_NON_TARGET_PRICE_CONTEXT = (
+    "vay",
+    "khoan vay",
+    "tra truoc",
+    "thanh toan",
+    "von tu co",
+)
 _MULTI_KEYWORDS = (
     "quy can",
     "bang hang",
@@ -51,35 +84,41 @@ _PROJECT_KEYWORDS = (
 def compare_price_with_text(
     structured: PriceNormalization, text: str
 ) -> ComparisonResult:
-    """Compare normalized structured price with simple title/body mentions."""
+    """Compare structured price only with target-like scoped text mentions."""
 
-    mentions = _unique_prices(
-        normalize_price(raw) for raw in extract_price_mentions(text)
-    )
-    if not mentions:
+    candidates = _target_price_mentions(text)
+    if not candidates:
         return ComparisonResult.NOT_MENTIONED
-    if len(mentions) > 1:
-        return ComparisonResult.MULTIPLE_VALUES
-    return (
-        ComparisonResult.MATCH
-        if _prices_equal(structured, mentions[0])
-        else ComparisonResult.CONFLICT
+    if all(_price_compatible(structured, raw) for raw in candidates):
+        return ComparisonResult.MATCH
+    concrete = _unique_prices(
+        normalize_price(raw)
+        for raw in candidates
+        if not _is_approximate_price(raw)
     )
+    if len(concrete) > 1 or len(candidates) > 1:
+        return ComparisonResult.MULTIPLE_VALUES
+    return ComparisonResult.CONFLICT
 
 
 def compare_area_with_text(
     structured: AreaNormalization, text: str
 ) -> ComparisonResult:
-    """Compare normalized structured area with simple title/body mentions."""
+    """Treat a labeled gross/net pair as one apartment-area context."""
 
-    mentions = _unique_areas(normalize_area(raw) for raw in extract_area_mentions(text))
+    mentions = tuple(
+        _normalize_area_mention(raw) for raw in extract_area_mentions(text)
+    )
     if not mentions:
         return ComparisonResult.NOT_MENTIONED
-    if len(mentions) > 1:
+    contexts = _merge_area_contexts(mentions)
+    if len(contexts) > 1:
         return ComparisonResult.MULTIPLE_VALUES
     return (
         ComparisonResult.MATCH
-        if _areas_equal(structured, mentions[0])
+        if structured.value_m2 is not None
+        and contexts
+        and any(abs(structured.value_m2 - value) <= 0.1 for value in contexts[0])
         else ComparisonResult.CONFLICT
     )
 
@@ -87,57 +126,60 @@ def compare_area_with_text(
 def compare_bedrooms_with_text(
     structured: int | None, text: str
 ) -> ComparisonResult:
-    """Compare structured bedroom count with explicit free-text counts."""
+    """Compare structured bedroom count with scoped explicit counts."""
 
-    mentions = extract_bedroom_mentions(text)
-    if not mentions:
-        return ComparisonResult.NOT_MENTIONED
-    if len(mentions) > 1:
-        return ComparisonResult.MULTIPLE_VALUES
-    return (
-        ComparisonResult.MATCH
-        if structured is not None and structured == mentions[0]
-        else ComparisonResult.CONFLICT
-    )
+    return _compare_count(structured, extract_bedroom_mentions(text))
+
+
+def compare_bathrooms_with_text(
+    structured: int | None, text: str
+) -> ComparisonResult:
+    """Compare structured bathroom count with scoped explicit counts."""
+
+    return _compare_count(structured, extract_bathroom_mentions(text))
 
 
 def extract_price_mentions(text: str) -> tuple[str, ...]:
-    """Return unique price snippets without interpreting focal-unit ownership."""
+    """Return all simple price snippets, including financial-context values."""
 
-    return tuple(
-        dict.fromkeys(match.group(0) for match in _PRICE_PATTERN.finditer(text))
+    return _ordered_non_overlapping_matches(
+        text,
+        (_OBFUSCATED_PRICE_PATTERN, _APPROX_PRICE_PATTERN, _PRICE_PATTERN),
     )
 
 
 def extract_area_mentions(text: str) -> tuple[str, ...]:
-    """Return unique area snippets without assigning them to an offer."""
+    """Return labeled area pairs atomically, then other distinct areas."""
 
-    return tuple(
-        dict.fromkeys(match.group(0) for match in _AREA_PATTERN.finditer(text))
+    return _ordered_non_overlapping_matches(
+        text, (_AREA_PAIR_PATTERN, _AREA_PATTERN)
     )
 
 
 def extract_bedroom_mentions(text: str) -> tuple[int, ...]:
-    """Return distinct explicit bedroom counts from title/description text."""
+    """Return distinct explicit bedroom counts from primary listing text."""
 
-    return tuple(
-        sorted({int(match.group(1)) for match in _BEDROOM_PATTERN.finditer(text)})
-    )
+    return _count_mentions(text, _BEDROOM_PATTERN)
+
+
+def extract_bathroom_mentions(text: str) -> tuple[int, ...]:
+    """Return distinct explicit bathroom counts from primary listing text."""
+
+    return _count_mentions(text, _BATHROOM_PATTERN)
 
 
 def classify_listing(
     *,
     price: PriceNormalization,
     area: AreaNormalization,
-    bedrooms: int | None,
     text: str,
     price_text_audit: ComparisonResult,
     area_text_audit: ComparisonResult,
     bedroom_text_audit: ComparisonResult,
+    bathroom_text_audit: ComparisonResult,
 ) -> ListingClassification:
-    """Apply conservative, inspectable rules to listing semantics."""
+    """Apply conservative rules using primary-listing text and no other region."""
 
-    del bedrooms
     folded = fold_text(text)
     multi_keywords = tuple(word for word in _MULTI_KEYWORDS if word in folded)
     project_keywords = tuple(word for word in _PROJECT_KEYWORDS if word in folded)
@@ -147,6 +189,7 @@ def classify_listing(
             ("price", price_text_audit),
             ("area", area_text_audit),
             ("bedroom", bedroom_text_audit),
+            ("bathroom", bathroom_text_audit),
         )
         if result is ComparisonResult.MULTIPLE_VALUES
     )
@@ -156,6 +199,7 @@ def classify_listing(
             ("price", price_text_audit),
             ("area", area_text_audit),
             ("bedroom", bedroom_text_audit),
+            ("bathroom", bathroom_text_audit),
         )
         if result is ComparisonResult.CONFLICT
     )
@@ -202,12 +246,16 @@ def parser_failure_reasons(
     bedrooms: int | None,
     bathrooms: int | None,
     project: str | None,
+    coordinate_source: str | None,
+    coordinate_valid: bool,
+    coordinate_hanoi_plausible: bool | None,
     classification: ListingClassification,
     price_text_audit: ComparisonResult,
     area_text_audit: ComparisonResult,
     bedroom_text_audit: ComparisonResult,
+    bathroom_text_audit: ComparisonResult,
 ) -> tuple[str, ...]:
-    """Return deterministic quality flags used by aggregate reports."""
+    """Return deterministic parser and semantic quality flags."""
 
     reasons: list[str] = []
     for missing, name in (
@@ -229,18 +277,138 @@ def parser_failure_reasons(
         reasons.append(f"area_{area.semantics.value.lower()}")
     elif area.value_m2 is not None and not 10 <= area.value_m2 <= 500:
         reasons.append("implausible_exact_area")
+    if coordinate_source is not None and not coordinate_valid:
+        reasons.append("invalid_map_coordinates")
+    if coordinate_hanoi_plausible is False:
+        reasons.append("coordinate_outside_hanoi_plausibility")
     if classification.predicted_class is not ListingSemanticClass.SINGLE_UNIT:
-        reasons.append(
-            f"listing_{classification.predicted_class.value.lower()}"
-        )
+        reasons.append(f"listing_{classification.predicted_class.value.lower()}")
     for name, result in (
         ("price", price_text_audit),
         ("area", area_text_audit),
         ("bedroom", bedroom_text_audit),
+        ("bathroom", bathroom_text_audit),
     ):
         if result in {ComparisonResult.CONFLICT, ComparisonResult.MULTIPLE_VALUES}:
             reasons.append(f"{name}_text_{result.value.lower()}")
     return tuple(reasons)
+
+
+def _target_price_mentions(text: str) -> tuple[str, ...]:
+    matches = _ordered_match_records(
+        text, (_OBFUSCATED_PRICE_PATTERN, _APPROX_PRICE_PATTERN, _PRICE_PATTERN)
+    )
+    target: list[str] = []
+    for start, end, raw in matches:
+        before = fold_text(text[max(0, start - 40) : start])
+        after = fold_text(text[end : min(len(text), end + 30)])
+        if any(marker in before for marker in _NON_TARGET_PRICE_CONTEXT):
+            continue
+        before_with_mention = f"{before} {fold_text(raw)}"
+        if "giam tu" in before_with_mention and "xuong" in after:
+            continue
+        target.append(raw)
+    return tuple(dict.fromkeys(target))
+
+
+def _price_compatible(structured: PriceNormalization, raw: str) -> bool:
+    if structured.value_vnd is None:
+        return _prices_equal(structured, normalize_price(raw))
+    folded = fold_text(raw)
+    obfuscated = re.search(
+        r"\b(\d{1,3})\s*[.,]?\s*x+\s*(?:ty|ti)\b", folded
+    )
+    if obfuscated:
+        prefix = int(obfuscated.group(1))
+        lower = prefix * 1_000_000_000
+        return lower - 10_000_000 <= structured.value_vnd < lower + 1_000_000_000
+    approximate = re.search(
+        rf"\b(?:hon|tren|khoang)\s+({_NUMBER})\s*(?:ty|ti)\b", folded
+    )
+    if approximate:
+        lower = float(approximate.group(1).replace(",", ".")) * 1_000_000_000
+        return lower <= structured.value_vnd < lower + 1_000_000_000
+    return _prices_equal(structured, normalize_price(raw))
+
+
+def _is_approximate_price(raw: str) -> bool:
+    folded = fold_text(raw)
+    return bool(re.search(r"\bx+\s*(?:ty|ti)\b", folded)) or any(
+        folded.startswith(prefix) for prefix in ("hon ", "tren ", "khoang ")
+    )
+
+
+def _normalize_area_mention(raw: str) -> AreaNormalization:
+    return extract_explicit_area_pair(raw) or normalize_area(raw)
+
+
+def _merge_area_contexts(
+    mentions: tuple[AreaNormalization, ...],
+) -> list[set[float]]:
+    contexts: list[set[float]] = []
+    for mention in mentions:
+        values = {
+            value
+            for value in (mention.value_m2, mention.gross_m2, mention.net_m2)
+            if value is not None
+        }
+        overlapping = [context for context in contexts if context & values]
+        if not overlapping:
+            contexts.append(values)
+            continue
+        merged = values.copy()
+        for context in overlapping:
+            merged.update(context)
+            contexts.remove(context)
+        contexts.append(merged)
+    return contexts
+
+
+def _compare_count(
+    structured: int | None, mentions: tuple[int, ...]
+) -> ComparisonResult:
+    if not mentions:
+        return ComparisonResult.NOT_MENTIONED
+    if len(mentions) > 1:
+        return ComparisonResult.MULTIPLE_VALUES
+    return (
+        ComparisonResult.MATCH
+        if structured is not None and structured == mentions[0]
+        else ComparisonResult.CONFLICT
+    )
+
+
+def _count_mentions(text: str, pattern: re.Pattern[str]) -> tuple[int, ...]:
+    values = {
+        int(next(group for group in match.groups() if group is not None))
+        for match in pattern.finditer(text)
+    }
+    return tuple(sorted(values))
+
+
+def _ordered_non_overlapping_matches(
+    text: str, patterns: tuple[re.Pattern[str], ...]
+) -> tuple[str, ...]:
+    return tuple(raw for _start, _end, raw in _ordered_match_records(text, patterns))
+
+
+def _ordered_match_records(
+    text: str, patterns: tuple[re.Pattern[str], ...]
+) -> tuple[tuple[int, int, str], ...]:
+    records: list[tuple[int, int, str]] = []
+    occupied: list[tuple[int, int]] = []
+    for pattern in patterns:
+        for match in pattern.finditer(text):
+            span = match.span()
+            if any(span[0] < end and start < span[1] for start, end in occupied):
+                continue
+            occupied.append(span)
+            records.append((span[0], span[1], match.group(0)))
+    records.sort(key=lambda item: item[0])
+    unique: dict[str, tuple[int, int, str]] = {}
+    for record in records:
+        unique.setdefault(record[2], record)
+    return tuple(unique.values())
 
 
 def _unique_prices(
@@ -258,29 +426,10 @@ def _unique_prices(
     return tuple(unique.values())
 
 
-def _unique_areas(
-    mentions: Iterable[AreaNormalization],
-) -> tuple[AreaNormalization, ...]:
-    unique: dict[tuple[object, ...], AreaNormalization] = {}
-    for item in mentions:
-        key = (item.semantics, item.value_m2, item.range_min_m2, item.range_max_m2)
-        unique.setdefault(key, item)
-    return tuple(unique.values())
-
-
 def _prices_equal(left: PriceNormalization, right: PriceNormalization) -> bool:
     return (
         left.semantics is right.semantics
         and left.value_vnd == right.value_vnd
         and left.range_min_vnd == right.range_min_vnd
         and left.range_max_vnd == right.range_max_vnd
-    )
-
-
-def _areas_equal(left: AreaNormalization, right: AreaNormalization) -> bool:
-    return (
-        left.semantics is right.semantics
-        and left.value_m2 == right.value_m2
-        and left.range_min_m2 == right.range_min_m2
-        and left.range_max_m2 == right.range_max_m2
     )

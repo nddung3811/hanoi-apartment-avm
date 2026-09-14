@@ -74,6 +74,8 @@ class AreaNormalization:
     basis: AreaBasis = AreaBasis.UNKNOWN
     range_min_m2: float | None = None
     range_max_m2: float | None = None
+    gross_m2: float | None = None
+    net_m2: float | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -99,12 +101,26 @@ class ParsedListing:
     published_at_raw: str | None
     title_raw: str | None
     description_raw: str | None
+    main_listing_text_raw: str | None
     price_raw: str | None
     area_raw: str | None
     bedrooms_raw: str | None
     bathrooms_raw: str | None
     project_raw: str | None
+    project_name_raw: str | None
+    project_url: str | None
+    project_id_raw: str | None
+    project_source: str | None
+    developer_raw: str | None
+    project_location_raw: str | None
+    project_year_raw: str | None
+    project_attributes: tuple[tuple[str, str], ...]
     location_raw: str | None
+    latitude: float | None
+    longitude: float | None
+    coordinate_source: str | None
+    coordinate_valid: bool
+    coordinate_hanoi_plausible: bool | None
     raw_attributes: tuple[tuple[str, str], ...]
     price: PriceNormalization
     area: AreaNormalization
@@ -114,7 +130,9 @@ class ParsedListing:
     price_text_audit: ComparisonResult
     area_text_audit: ComparisonResult
     bedroom_text_audit: ComparisonResult
+    bathroom_text_audit: ComparisonResult
     price_mentions_raw: tuple[str, ...]
     area_mentions_raw: tuple[str, ...]
     bedroom_mentions: tuple[int, ...]
+    bathroom_mentions: tuple[int, ...]
     failure_reasons: tuple[str, ...]

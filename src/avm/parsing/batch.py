@@ -63,6 +63,7 @@ def build_mogi_semantic_batch(
     max_listings: int = 200,
     audit_sample_size: int = 75,
     batch_id: str | None = None,
+    baseline_report_path: Path | str | None = None,
     clock: Callable[[], datetime] | None = None,
 ) -> SemanticBatchResult:
     """Replay latest valid snapshots into Parquet, report, and audit CSV."""
@@ -136,6 +137,15 @@ def build_mogi_semantic_batch(
     source_run_ids = sorted(
         {snapshot.run_id for snapshot in snapshots if snapshot.run_id is not None}
     )
+    comparison = (
+        build_before_after_comparison(
+            baseline_report_path=baseline_report_path,
+            current_metrics=metrics,
+            current_parsed=parsed,
+        )
+        if baseline_report_path is not None
+        else None
+    )
     report = {
         "batch_id": active_batch_id,
         "created_at_utc": created_at.isoformat(),
@@ -151,6 +161,21 @@ def build_mogi_semantic_batch(
         ),
         "snapshot_ids": [snapshot.snapshot_id for snapshot in snapshots],
         "metrics": metrics,
+        "before_after_comparison": comparison,
+        "required_case_checks": build_required_case_checks(parsed),
+        "scope_policy": {
+            "semantic_input": "title + primary structured attributes + introduction",
+            "project_input": "dedicated project region or explicit -prj link",
+            "location_input": "listing address + existing Google Maps embed",
+            "excluded_from_semantic_input": [
+                "similar properties",
+                "internal discovery links",
+                "project metadata",
+                "broker sidebar",
+                "advertising",
+                "footer",
+            ],
+        },
         "parse_errors": parse_errors,
         "outputs": {
             "parquet": parquet_path.as_posix(),
@@ -291,6 +316,7 @@ def build_semantic_metrics(
     price_audits = Counter(item.price_text_audit.value for item in parsed)
     area_audits = Counter(item.area_text_audit.value for item in parsed)
     bedroom_audits = Counter(item.bedroom_text_audit.value for item in parsed)
+    bathroom_audits = Counter(item.bathroom_text_audit.value for item in parsed)
     failures = Counter(reason for item in parsed for reason in item.failure_reasons)
     usable = sum(is_preliminarily_usable(item) for item in parsed)
     return {
@@ -312,7 +338,16 @@ def build_semantic_metrics(
             sum(item.bathrooms is not None for item in parsed), total
         ),
         "project_coverage": _rate(
-            sum(item.project_raw is not None for item in parsed), total
+            sum(item.project_name_raw is not None for item in parsed), total
+        ),
+        "coordinate_coverage": _rate(
+            sum(item.coordinate_valid for item in parsed), total
+        ),
+        "gross_area_coverage": _rate(
+            sum(item.area.gross_m2 is not None for item in parsed), total
+        ),
+        "net_area_coverage": _rate(
+            sum(item.area.net_m2 is not None for item in parsed), total
         ),
         "semantic_class_counts": _enum_counts(class_counts, ListingSemanticClass),
         "semantic_class_rates": _enum_rates(class_counts, ListingSemanticClass, total),
@@ -323,6 +358,12 @@ def build_semantic_metrics(
         "bedroom_text_audit_counts": _enum_counts(bedroom_audits, ComparisonResult),
         "bedroom_text_audit_rates": _enum_rates(
             bedroom_audits, ComparisonResult, total
+        ),
+        "bathroom_text_audit_counts": _enum_counts(
+            bathroom_audits, ComparisonResult
+        ),
+        "bathroom_text_audit_rates": _enum_rates(
+            bathroom_audits, ComparisonResult, total
         ),
         "top_failure_reasons": [
             {"reason": reason, "count": count}
@@ -416,7 +457,11 @@ def write_manual_audit_csv(parsed: tuple[ParsedListing, ...], path: Path) -> Non
         "area_raw",
         "bedrooms_raw",
         "bathrooms_raw",
-        "project_raw",
+        "project_name_raw",
+        "project_id_raw",
+        "project_source",
+        "latitude",
+        "longitude",
         "predicted_listing_type",
         "classification_reasons",
         "price_text_audit",
@@ -439,7 +484,11 @@ def write_manual_audit_csv(parsed: tuple[ParsedListing, ...], path: Path) -> Non
                     "area_raw": item.area_raw,
                     "bedrooms_raw": item.bedrooms_raw,
                     "bathrooms_raw": item.bathrooms_raw,
-                    "project_raw": item.project_raw,
+                    "project_name_raw": item.project_name_raw,
+                    "project_id_raw": item.project_id_raw,
+                    "project_source": item.project_source,
+                    "latitude": item.latitude,
+                    "longitude": item.longitude,
                     "predicted_listing_type": (
                         item.listing_classification.predicted_class.value
                     ),
@@ -468,18 +517,35 @@ def _parquet_columns() -> tuple[tuple[str, str], ...]:
         ("published_at_raw", "VARCHAR"),
         ("title_raw", "VARCHAR"),
         ("description_raw", "VARCHAR"),
+        ("main_listing_text_raw", "VARCHAR"),
         ("price_raw", "VARCHAR"),
         ("area_raw", "VARCHAR"),
         ("bedrooms_raw", "VARCHAR"),
         ("bathrooms_raw", "VARCHAR"),
         ("project_raw", "VARCHAR"),
+        ("project_name_raw", "VARCHAR"),
+        ("project_url", "VARCHAR"),
+        ("project_id_raw", "VARCHAR"),
+        ("project_source", "VARCHAR"),
+        ("developer_raw", "VARCHAR"),
+        ("project_location_raw", "VARCHAR"),
+        ("project_year_raw", "VARCHAR"),
+        ("project_attributes_json", "VARCHAR"),
         ("location_raw", "VARCHAR"),
+        ("latitude", "DOUBLE"),
+        ("longitude", "DOUBLE"),
+        ("coordinate_source", "VARCHAR"),
+        ("coordinate_valid", "BOOLEAN"),
+        ("coordinate_hanoi_plausible", "BOOLEAN"),
         ("raw_attributes_json", "VARCHAR"),
         ("price_value_vnd", "BIGINT"),
         ("price_semantics", "VARCHAR"),
         ("price_range_min_vnd", "BIGINT"),
         ("price_range_max_vnd", "BIGINT"),
         ("area_m2", "DOUBLE"),
+        ("area_primary_m2", "DOUBLE"),
+        ("area_gross_m2", "DOUBLE"),
+        ("area_net_m2", "DOUBLE"),
         ("area_semantics", "VARCHAR"),
         ("area_basis", "VARCHAR"),
         ("area_range_min_m2", "DOUBLE"),
@@ -492,9 +558,11 @@ def _parquet_columns() -> tuple[tuple[str, str], ...]:
         ("price_text_audit", "VARCHAR"),
         ("area_text_audit", "VARCHAR"),
         ("bedroom_text_audit", "VARCHAR"),
+        ("bathroom_text_audit", "VARCHAR"),
         ("price_mentions_raw_json", "VARCHAR"),
         ("area_mentions_raw_json", "VARCHAR"),
         ("bedroom_mentions_json", "VARCHAR"),
+        ("bathroom_mentions_json", "VARCHAR"),
         ("failure_reasons_json", "VARCHAR"),
         ("preliminarily_usable", "BOOLEAN"),
     )
@@ -512,18 +580,35 @@ def _parquet_row(item: ParsedListing) -> tuple[object, ...]:
         item.published_at_raw,
         item.title_raw,
         item.description_raw,
+        item.main_listing_text_raw,
         item.price_raw,
         item.area_raw,
         item.bedrooms_raw,
         item.bathrooms_raw,
         item.project_raw,
+        item.project_name_raw,
+        item.project_url,
+        item.project_id_raw,
+        item.project_source,
+        item.developer_raw,
+        item.project_location_raw,
+        item.project_year_raw,
+        json.dumps(dict(item.project_attributes), ensure_ascii=False, sort_keys=True),
         item.location_raw,
+        item.latitude,
+        item.longitude,
+        item.coordinate_source,
+        item.coordinate_valid,
+        item.coordinate_hanoi_plausible,
         json.dumps(dict(item.raw_attributes), ensure_ascii=False, sort_keys=True),
         item.price.value_vnd,
         item.price.semantics.value,
         item.price.range_min_vnd,
         item.price.range_max_vnd,
         item.area.value_m2,
+        item.area.value_m2,
+        item.area.gross_m2,
+        item.area.net_m2,
         item.area.semantics.value,
         item.area.basis.value,
         item.area.range_min_m2,
@@ -536,12 +621,112 @@ def _parquet_row(item: ParsedListing) -> tuple[object, ...]:
         item.price_text_audit.value,
         item.area_text_audit.value,
         item.bedroom_text_audit.value,
+        item.bathroom_text_audit.value,
         json.dumps(item.price_mentions_raw, ensure_ascii=False),
         json.dumps(item.area_mentions_raw, ensure_ascii=False),
         json.dumps(item.bedroom_mentions, ensure_ascii=False),
+        json.dumps(item.bathroom_mentions, ensure_ascii=False),
         json.dumps(item.failure_reasons, ensure_ascii=False),
         is_preliminarily_usable(item),
     )
+
+
+def build_before_after_comparison(
+    *,
+    baseline_report_path: Path | str,
+    current_metrics: dict[str, object],
+    current_parsed: list[ParsedListing],
+) -> dict[str, object]:
+    """Compare one prior parser artifact with the current replay of the same IDs."""
+
+    baseline_path = Path(baseline_report_path)
+    baseline_report = json.loads(baseline_path.read_text(encoding="utf-8"))
+    baseline_metrics = baseline_report["metrics"]
+    metric_paths = (
+        ("SINGLE_UNIT", "semantic_class_counts", "SINGLE_UNIT"),
+        ("MULTI_UNIT", "semantic_class_counts", "MULTI_UNIT"),
+        ("PROJECT_AD", "semantic_class_counts", "PROJECT_AD"),
+        ("UNCERTAIN", "semantic_class_counts", "UNCERTAIN"),
+        ("price_MATCH", "price_text_audit_counts", "MATCH"),
+        ("price_CONFLICT", "price_text_audit_counts", "CONFLICT"),
+        ("price_MULTIPLE_VALUES", "price_text_audit_counts", "MULTIPLE_VALUES"),
+        ("area_MATCH", "area_text_audit_counts", "MATCH"),
+        ("area_CONFLICT", "area_text_audit_counts", "CONFLICT"),
+        ("area_MULTIPLE_VALUES", "area_text_audit_counts", "MULTIPLE_VALUES"),
+    )
+    comparison_rows: list[dict[str, object]] = []
+    for name, group, key in metric_paths:
+        before = int(baseline_metrics[group][key])
+        after = int(current_metrics[group][key])  # type: ignore[index]
+        comparison_rows.append(
+            {"metric": name, "before": before, "after": after, "delta": after - before}
+        )
+    for name in ("project_coverage", "coordinate_coverage"):
+        before = float(baseline_metrics.get(name, 0.0))
+        after = float(current_metrics.get(name, 0.0))
+        comparison_rows.append(
+            {"metric": name, "before": before, "after": after, "delta": after - before}
+        )
+
+    baseline_parquet = Path(baseline_report["outputs"]["parquet"])
+    with duckdb.connect() as connection:
+        before_rows = connection.execute(
+            """
+            SELECT source_listing_id, predicted_listing_type
+            FROM read_parquet(?)
+            """,
+            [str(baseline_parquet)],
+        ).fetchall()
+    before_classes = {str(row[0]): str(row[1]) for row in before_rows}
+    after_classes = {
+        str(item.source_listing_id): item.listing_classification.predicted_class.value
+        for item in current_parsed
+        if item.source_listing_id is not None
+    }
+    changed = [
+        {
+            "source_listing_id": listing_id,
+            "before": before_classes[listing_id],
+            "after": after_classes[listing_id],
+        }
+        for listing_id in sorted(before_classes.keys() & after_classes.keys())
+        if before_classes[listing_id] != after_classes[listing_id]
+    ]
+    return {
+        "baseline_report": baseline_path.as_posix(),
+        "baseline_parser_version": baseline_report.get("parser_version"),
+        "current_parser_version": PARSER_VERSION,
+        "metrics": comparison_rows,
+        "classification_changes": changed,
+    }
+
+
+def build_required_case_checks(
+    parsed: list[ParsedListing],
+) -> dict[str, dict[str, object]]:
+    """Record non-text regression facts for the two known live edge cases."""
+
+    checks: dict[str, dict[str, object]] = {}
+    for item in parsed:
+        if item.source_listing_id not in {"22752812", "22751513"}:
+            continue
+        checks[item.source_listing_id] = {
+            "predicted_listing_type": (
+                item.listing_classification.predicted_class.value
+            ),
+            "price_text_audit": item.price_text_audit.value,
+            "area_text_audit": item.area_text_audit.value,
+            "area_primary_m2": item.area.value_m2,
+            "area_gross_m2": item.area.gross_m2,
+            "area_net_m2": item.area.net_m2,
+            "area_basis": item.area.basis.value,
+            "project_name_raw": item.project_name_raw,
+            "project_id_raw": item.project_id_raw,
+            "project_source": item.project_source,
+            "coordinate_valid": item.coordinate_valid,
+            "coordinate_hanoi_plausible": item.coordinate_hanoi_plausible,
+        }
+    return checks
 
 
 def _enum_counts(counts: Counter[str], enum_type: object) -> dict[str, int]:

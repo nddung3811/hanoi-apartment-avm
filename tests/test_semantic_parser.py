@@ -7,12 +7,14 @@ from pathlib import Path
 
 import duckdb
 import pytest
+from bs4 import BeautifulSoup
 
 from avm.acquisition.metadata import MetadataStore
 from avm.acquisition.models import FetchOutcome, ResponseClassification, Snapshot
 from avm.acquisition.raw_store import RawPayloadStore
 from avm.parsing.batch import build_mogi_semantic_batch
 from avm.parsing.models import (
+    AreaBasis,
     AreaSemantics,
     ComparisonResult,
     ListingSemanticClass,
@@ -20,6 +22,7 @@ from avm.parsing.models import (
 )
 from avm.parsing.mogi import PARSER_VERSION, parse_mogi_snapshot
 from avm.parsing.normalization import normalize_area, normalize_price
+from avm.parsing.quality import compare_price_with_text
 
 FIXTURES = Path(__file__).parent / "fixtures"
 FIXED_TIME = datetime(2026, 9, 14, 3, 0, tzinfo=UTC)
@@ -52,6 +55,27 @@ def test_price_semantics(
     result = normalize_price(raw)
     assert (result.semantics, result.value_vnd) == (semantics, value)
     assert (result.range_min_vnd, result.range_max_vnd) == (low, high)
+
+
+def test_price_context_distinguishes_approximation_revision_and_financing() -> None:
+    structured = normalize_price("6 tỷ 200 triệu")
+
+    assert (
+        compare_price_with_text(structured, "Giá hơn 6 tỷ")
+        is ComparisonResult.MATCH
+    )
+    assert (
+        compare_price_with_text(structured, "Giảm từ 6,5 tỷ xuống 6,2 tỷ")
+        is ComparisonResult.MATCH
+    )
+    assert (
+        compare_price_with_text(structured, "Giá 6,2 tỷ, khoản vay 2 tỷ")
+        is ComparisonResult.MATCH
+    )
+    assert (
+        compare_price_with_text(structured, "Giá từ 6 tỷ")
+        is ComparisonResult.CONFLICT
+    )
 
 
 @pytest.mark.parametrize(
@@ -94,9 +118,11 @@ def test_exact_fixture_fields_and_structured_text_match() -> None:
     assert parsed.price_text_audit is ComparisonResult.MATCH
     assert parsed.area_text_audit is ComparisonResult.MATCH
     assert parsed.bedroom_text_audit is ComparisonResult.MATCH
+    assert parsed.bathroom_text_audit is ComparisonResult.MATCH
     assert parsed.price_mentions_raw == ("5 tỷ 800 triệu",)
     assert parsed.area_mentions_raw == ("110 m²",)
     assert parsed.bedroom_mentions == (3,)
+    assert parsed.bathroom_mentions == (2,)
     assert (
         parsed.listing_classification.predicted_class
         is ListingSemanticClass.SINGLE_UNIT
@@ -115,6 +141,79 @@ def test_multi_unit_fixture_and_multiple_values() -> None:
         is ListingSemanticClass.MULTI_UNIT
     )
     assert "multiple_price_mentions" in parsed.listing_classification.reason_flags
+
+
+def test_scoped_regions_project_coordinates_and_gross_net_area() -> None:
+    parsed = parse_fixture("mogi_semantic_scoped.html", "9010")
+
+    assert parsed.description_raw is not None
+    assert "Quỹ căn khác" not in parsed.description_raw
+    assert parsed.main_listing_text_raw is not None
+    assert "Quỹ căn khác" not in parsed.main_listing_text_raw
+    assert "55 m²" not in parsed.area_mentions_raw
+    assert "2 tỷ" not in parsed.price_mentions_raw
+    assert parsed.price_text_audit is ComparisonResult.MATCH
+    assert parsed.area_text_audit is ComparisonResult.MATCH
+    assert parsed.bedroom_text_audit is ComparisonResult.MATCH
+    assert parsed.bathroom_text_audit is ComparisonResult.MATCH
+    assert (
+        parsed.listing_classification.predicted_class
+        is ListingSemanticClass.SINGLE_UNIT
+    )
+    assert parsed.area.value_m2 == 115
+    assert parsed.area.gross_m2 == 115
+    assert parsed.area.net_m2 == 107
+    assert parsed.area.basis is AreaBasis.GROSS
+    assert parsed.project_name_raw == "Ecolife Capitol"
+    assert parsed.project_url is not None
+    assert parsed.project_url.endswith("ecolife-capitol-prj4778")
+    assert parsed.project_id_raw == "prj4778"
+    assert parsed.project_source == "MOGI_PROJECT_SECTION"
+    assert parsed.developer_raw == "Nhà phát triển mẫu"
+    assert parsed.project_location_raw == "Nam Từ Liêm, Hà Nội"
+    assert parsed.project_year_raw == "2017"
+    assert parsed.latitude == pytest.approx(21.0147853)
+    assert parsed.longitude == pytest.approx(105.7878805)
+    assert parsed.coordinate_source == "MOGI_GOOGLE_MAP_EMBED"
+    assert parsed.coordinate_valid is True
+    assert parsed.coordinate_hanoi_plausible is True
+
+
+def test_missing_and_malformed_project_or_map_are_safe() -> None:
+    missing = parse_fixture("mogi_semantic_missing.html", "9003")
+    assert missing.project_name_raw is None
+    assert missing.project_url is None
+    assert missing.latitude is None
+    assert missing.coordinate_source is None
+
+    malformed_body = (FIXTURES / "mogi_semantic_missing.html").read_bytes().replace(
+        b"</main>",
+        (
+            '<section data-role="project"><h2>Thông tin dự án</h2></section>'
+            '<iframe data-src="https://www.google.com/maps/embed/v1/place?q=bad">'
+            "</iframe></main>"
+        ).encode(),
+    )
+    malformed = parse_body(malformed_body, "9003")
+    assert malformed.project_name_raw is None
+    assert malformed.project_id_raw is None
+    assert malformed.latitude is None
+    assert malformed.coordinate_source == "MOGI_GOOGLE_MAP_EMBED"
+    assert malformed.coordinate_valid is False
+    assert "invalid_map_coordinates" in malformed.failure_reasons
+
+
+def test_project_can_come_from_explicit_prj_internal_link() -> None:
+    soup = BeautifulSoup(
+        (FIXTURES / "mogi_semantic_scoped.html").read_bytes(), "html.parser"
+    )
+    soup.select_one("[data-role='project']").decompose()
+
+    parsed = parse_body(soup.encode(), "9010")
+
+    assert parsed.project_name_raw == "Ecolife Capitol"
+    assert parsed.project_id_raw == "prj4778"
+    assert parsed.project_source == "MOGI_INTERNAL_PRJ_LINK"
 
 
 def test_project_ad_and_weak_multi_keyword_rules_are_conservative() -> None:
@@ -267,6 +366,24 @@ def test_batch_writes_parquet_report_and_blank_manual_labels(tmp_path: Path) -> 
     assert len(audit_rows) == 2
     assert all(row["manual_listing_type"] == "" for row in audit_rows)
     assert all(row["manual_notes"] == "" for row in audit_rows)
+
+    comparison_result = build_mogi_semantic_batch(
+        database_path=database,
+        raw_store=raw_store,
+        interim_dir=tmp_path / "interim",
+        reports_dir=tmp_path / "reports",
+        max_listings=10,
+        audit_sample_size=2,
+        batch_id="test-comparison",
+        baseline_report_path=result.report_path,
+        clock=lambda: FIXED_TIME,
+    )
+    comparison_report = json.loads(
+        comparison_result.report_path.read_text(encoding="utf-8")
+    )
+    comparison = comparison_report["before_after_comparison"]
+    assert comparison["classification_changes"] == []
+    assert all(item["delta"] == 0 for item in comparison["metrics"])
 
 
 def test_batch_hard_limit() -> None:

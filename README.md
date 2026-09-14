@@ -111,6 +111,12 @@ versioned interim Parquet, JSON quality report, and manual-review CSV:
 python scripts/build_mogi_semantic_audit.py --source mogi --max-listings 200 --audit-sample-size 75
 ```
 
+Compare a parser replay with a prior report without making network requests:
+
+```bash
+python scripts/build_mogi_semantic_audit.py --source mogi --baseline-report reports/<prior-report>.json
+```
+
 The parser preserves raw fields and distinguishes exact total, unit, from,
 range, negotiable, missing, and ambiguous price semantics. Manual labels in the
 CSV are intentionally blank. Generated data under `data/` and `reports/` stays

@@ -16,6 +16,12 @@ from avm.parsing.models import (
 _NUMBER = r"\d+(?:[.,]\d+)?"
 _PRICE_UNIT = r"(?:tỷ|tỉ|triệu|tr|đ|đồng|vnd)"
 _SPACE = re.compile(r"\s+")
+_AREA_PAIR = re.compile(
+    rf"({_NUMBER})\s*/\s*({_NUMBER})\s*m\s*(?:2|²)\s*"
+    r"\(\s*(tim\s*tường|thông\s*thủy|thông\s*thuỷ)\s*/\s*"
+    r"(tim\s*tường|thông\s*thủy|thông\s*thuỷ)\s*\)",
+    re.IGNORECASE,
+)
 
 
 def normalize_price(raw: str | None) -> PriceNormalization:
@@ -63,6 +69,16 @@ def normalize_area(raw: str | None) -> AreaNormalization:
     text = _clean(raw)
     if not text:
         return AreaNormalization(None, AreaSemantics.MISSING)
+    pair = _area_pair(text)
+    if pair is not None:
+        gross, net, primary, basis = pair
+        return AreaNormalization(
+            primary,
+            AreaSemantics.EXACT,
+            basis=basis,
+            gross_m2=gross,
+            net_m2=net,
+        )
     range_match = re.search(
         rf"({_NUMBER})\s*(?:-|–|—|đến|tới)\s*({_NUMBER})\s*m\s*(?:2|²)\b",
         text,
@@ -88,6 +104,50 @@ def normalize_area(raw: str | None) -> AreaNormalization:
             basis=_area_basis(text),
         )
     return AreaNormalization(None, AreaSemantics.AMBIGUOUS)
+
+
+def enrich_area_from_text(
+    structured: AreaNormalization, text: str
+) -> AreaNormalization:
+    """Attach an explicit gross/net pair without inventing either measurement."""
+
+    pair = _area_pair(_clean(text))
+    if pair is None:
+        return structured
+    gross, net, pair_primary, pair_basis = pair
+    primary = structured.value_m2
+    basis = structured.basis
+    if primary is None:
+        primary, basis = pair_primary, pair_basis
+    elif _close(primary, gross):
+        basis = AreaBasis.GROSS
+    elif _close(primary, net):
+        basis = AreaBasis.NET
+    return AreaNormalization(
+        primary,
+        structured.semantics,
+        basis=basis,
+        range_min_m2=structured.range_min_m2,
+        range_max_m2=structured.range_max_m2,
+        gross_m2=gross,
+        net_m2=net,
+    )
+
+
+def extract_explicit_area_pair(raw: str) -> AreaNormalization | None:
+    """Parse only a labeled ``gross/net`` pair from one mention."""
+
+    pair = _area_pair(_clean(raw))
+    if pair is None:
+        return None
+    gross, net, primary, basis = pair
+    return AreaNormalization(
+        primary,
+        AreaSemantics.EXACT,
+        basis=basis,
+        gross_m2=gross,
+        net_m2=net,
+    )
 
 
 def normalize_count(raw: str | None) -> int | None:
@@ -156,6 +216,32 @@ def _area_basis(text: str) -> AreaBasis:
     if re.search(r"\bnet\b", text):
         return AreaBasis.NET
     return AreaBasis.UNKNOWN
+
+
+def _area_pair(
+    text: str,
+) -> tuple[float, float, float, AreaBasis] | None:
+    match = _AREA_PAIR.search(text)
+    if match is None:
+        return None
+    first = _decimal_number(match.group(1))
+    second = _decimal_number(match.group(2))
+    first_basis = _pair_basis(match.group(3))
+    second_basis = _pair_basis(match.group(4))
+    if {first_basis, second_basis} != {AreaBasis.GROSS, AreaBasis.NET}:
+        return None
+    gross = first if first_basis is AreaBasis.GROSS else second
+    net = first if first_basis is AreaBasis.NET else second
+    return gross, net, first, first_basis
+
+
+def _pair_basis(value: str) -> AreaBasis:
+    folded = fold_text(value)
+    return AreaBasis.GROSS if "tim tuong" in folded else AreaBasis.NET
+
+
+def _close(left: float, right: float) -> bool:
+    return abs(left - right) <= 0.1
 
 
 def _clean(value: str | None) -> str:
