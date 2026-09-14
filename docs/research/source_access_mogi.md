@@ -103,3 +103,23 @@ one discovery page and 20 details, permits at most two pages and 30 details,
 uses no retries or concurrency, and retains the minimum three-second delay.
 Multiple small runs across different times/days are required; these limits do
 not authorize deep pagination or scaled collection.
+
+## Day-one semantic-audit recheck
+
+Rechecked at `2026-09-14T10:29:33+07:00`
+(`2026-09-14T03:29:33Z`) before the proposed 100–200-listing batch:
+
+- `https://mogi.vn/robots.txt` still declares `User-agent: *`, `Allow: /`, and
+  the same exclusions listed above. One access-check request was made; no
+  listing path was requested.
+- `https://trogiup.mogi.vn/dieu-khoan-su-dung/` still states that commercial or
+  third-party use requires written permission and still does not provide
+  affirmative permission for automated bulk collection.
+
+Verdict: the existing bounded audit remains **GO** at no more than two
+discovery pages and 30 details per manually invoked run. A 100–200-listing
+same-day collection would require deeper pagination or repeated runs used to
+circumvent the documented cap, so it is **NO-GO without a new permission/access
+decision**. Semantic parser development may proceed from existing raw payloads,
+fixtures, and at most one ordinary bounded audit. No CAPTCHA, login, API,
+blocked path, or access-control mechanism may be used.

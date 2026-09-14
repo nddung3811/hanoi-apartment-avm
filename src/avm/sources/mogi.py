@@ -246,6 +246,7 @@ class MogiAdapter(SourceAdapter):
                 (
                     'data-role="attributes"',
                     'class="attributes"',
+                    "info-attrs",
                     "additionalproperty",
                     "property-info",
                 ),

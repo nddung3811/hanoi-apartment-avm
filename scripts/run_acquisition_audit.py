@@ -35,6 +35,7 @@ def main() -> int:
     parser.add_argument("--raw-root", type=Path, default=Path("data/raw"))
     args = parser.parse_args()
 
+    mode = "offline_fixture" if args.offline_fixture else "live_manual"
     base_fetcher_config = FetcherConfig.from_env()
     config = AuditConfig(
         max_pages=args.max_pages,
@@ -43,6 +44,7 @@ def main() -> int:
         user_agent=base_fetcher_config.user_agent,
         timeout_seconds=base_fetcher_config.timeout_seconds,
         crawler_version=base_fetcher_config.crawler_version,
+        acquisition_mode=mode,
     )
     config.validate()
     adapter = MogiAdapter()
@@ -54,10 +56,8 @@ def main() -> int:
     if args.offline_fixture:
         fixture_root = Path(__file__).resolve().parents[1] / "tests" / "fixtures"
         fetcher = FixtureAuditFetcher(fixture_root)
-        mode = "offline_fixture"
     else:
         fetcher = HttpFetcher(fetcher_config)
-        mode = "live_manual"
 
     result = run_mogi_acquisition_audit(
         adapter=adapter,

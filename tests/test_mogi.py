@@ -151,6 +151,15 @@ def test_structural_completeness_flags() -> None:
     assert flags.sufficient_for_future_parser is True
 
 
+def test_live_shape_info_attrs_counts_as_attribute_section() -> None:
+    flags = MogiAdapter().inspect_structure(
+        (FIXTURES / "mogi_semantic_single.html").read_bytes(),
+        expected_listing_id="9001",
+    )
+
+    assert flags.has_attribute_section is True
+
+
 def test_snapshot_metadata_and_replay(tmp_path: Path) -> None:
     adapter = MogiAdapter(clock=lambda: FIXED_TIME)
     observation = adapter.discover_from_html(

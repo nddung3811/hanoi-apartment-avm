@@ -39,6 +39,7 @@ class AuditConfig:
     user_agent: str = "hanoi-apartment-avm/0.1"
     timeout_seconds: float = 20.0
     crawler_version: str = "0.1.0"
+    acquisition_mode: str = "live_manual"
 
     def validate(self) -> None:
         """Reject values outside the approved research frame."""
@@ -59,6 +60,8 @@ class AuditConfig:
             raise ValueError("user_agent must not be empty")
         if self.timeout_seconds <= 0:
             raise ValueError("timeout_seconds must be positive")
+        if self.acquisition_mode not in {"live_manual", "offline_fixture"}:
+            raise ValueError("acquisition_mode must be live_manual or offline_fixture")
 
     def as_mapping(self) -> Mapping[str, int | float | str]:
         """Return the serializable manifest configuration."""
@@ -73,6 +76,7 @@ class AuditConfig:
             "crawler_version": self.crawler_version,
             "concurrency": 1,
             "retries": 0,
+            "acquisition_mode": self.acquisition_mode,
         }
 
 

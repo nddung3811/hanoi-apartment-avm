@@ -1,0 +1,293 @@
+from __future__ import annotations
+
+import csv
+import json
+from datetime import UTC, datetime, timedelta
+from pathlib import Path
+
+import duckdb
+import pytest
+
+from avm.acquisition.metadata import MetadataStore
+from avm.acquisition.models import FetchOutcome, ResponseClassification, Snapshot
+from avm.acquisition.raw_store import RawPayloadStore
+from avm.parsing.batch import build_mogi_semantic_batch
+from avm.parsing.models import (
+    AreaSemantics,
+    ComparisonResult,
+    ListingSemanticClass,
+    PriceSemantics,
+)
+from avm.parsing.mogi import PARSER_VERSION, parse_mogi_snapshot
+from avm.parsing.normalization import normalize_area, normalize_price
+
+FIXTURES = Path(__file__).parent / "fixtures"
+FIXED_TIME = datetime(2026, 9, 14, 3, 0, tzinfo=UTC)
+
+
+@pytest.mark.parametrize(
+    ("raw", "semantics", "value", "low", "high"),
+    [
+        ("5 tỷ 800 triệu", PriceSemantics.EXACT_TOTAL, 5_800_000_000, None, None),
+        ("80 triệu/m²", PriceSemantics.UNIT_PRICE, 80_000_000, None, None),
+        ("Giá thương lượng", PriceSemantics.NEGOTIABLE, None, None, None),
+        ("Giá từ 4,5 tỷ", PriceSemantics.FROM_PRICE, 4_500_000_000, None, None),
+        (
+            "4,5 - 5 tỷ",
+            PriceSemantics.PRICE_RANGE,
+            None,
+            4_500_000_000,
+            5_000_000_000,
+        ),
+        (None, PriceSemantics.MISSING, None, None, None),
+    ],
+)
+def test_price_semantics(
+    raw: str | None,
+    semantics: PriceSemantics,
+    value: int | None,
+    low: int | None,
+    high: int | None,
+) -> None:
+    result = normalize_price(raw)
+    assert (result.semantics, result.value_vnd) == (semantics, value)
+    assert (result.range_min_vnd, result.range_max_vnd) == (low, high)
+
+
+@pytest.mark.parametrize(
+    ("raw", "semantics", "value", "low", "high"),
+    [
+        ("110 m²", AreaSemantics.EXACT, 110.0, None, None),
+        ("65-80 m2", AreaSemantics.RANGE, None, 65.0, 80.0),
+        (None, AreaSemantics.MISSING, None, None, None),
+        ("không rõ", AreaSemantics.AMBIGUOUS, None, None, None),
+    ],
+)
+def test_area_semantics(
+    raw: str | None,
+    semantics: AreaSemantics,
+    value: float | None,
+    low: float | None,
+    high: float | None,
+) -> None:
+    result = normalize_area(raw)
+    assert (result.semantics, result.value_m2) == (semantics, value)
+    assert (result.range_min_m2, result.range_max_m2) == (low, high)
+
+
+def test_exact_fixture_fields_and_structured_text_match() -> None:
+    parsed = parse_fixture("mogi_semantic_single.html", "9001")
+
+    assert parsed.parser_version == PARSER_VERSION
+    assert parsed.source == "mogi"
+    assert parsed.source_listing_id == "9001"
+    assert parsed.url.endswith("-id9001")
+    assert parsed.location_raw == "Quận Cầu Giấy, Hà Nội"
+    assert ("Phòng ngủ", "3") in parsed.raw_attributes
+    assert parsed.price.value_vnd == 5_800_000_000
+    assert parsed.price.semantics is PriceSemantics.EXACT_TOTAL
+    assert parsed.area.value_m2 == 110
+    assert parsed.bedrooms == 3
+    assert parsed.bathrooms == 2
+    assert parsed.project_raw == "Dự án mẫu"
+    assert parsed.published_at_raw == "14/09/2026"
+    assert parsed.price_text_audit is ComparisonResult.MATCH
+    assert parsed.area_text_audit is ComparisonResult.MATCH
+    assert parsed.bedroom_text_audit is ComparisonResult.MATCH
+    assert parsed.price_mentions_raw == ("5 tỷ 800 triệu",)
+    assert parsed.area_mentions_raw == ("110 m²",)
+    assert parsed.bedroom_mentions == (3,)
+    assert (
+        parsed.listing_classification.predicted_class
+        is ListingSemanticClass.SINGLE_UNIT
+    )
+
+
+def test_multi_unit_fixture_and_multiple_values() -> None:
+    parsed = parse_fixture("mogi_semantic_multi.html", "9002")
+
+    assert parsed.price.semantics is PriceSemantics.FROM_PRICE
+    assert parsed.price_text_audit is ComparisonResult.MULTIPLE_VALUES
+    assert parsed.area_text_audit is ComparisonResult.MULTIPLE_VALUES
+    assert parsed.bedroom_text_audit is ComparisonResult.MULTIPLE_VALUES
+    assert (
+        parsed.listing_classification.predicted_class
+        is ListingSemanticClass.MULTI_UNIT
+    )
+    assert "multiple_price_mentions" in parsed.listing_classification.reason_flags
+
+
+def test_project_ad_and_weak_multi_keyword_rules_are_conservative() -> None:
+    project_body = (FIXTURES / "mogi_semantic_single.html").read_bytes()
+    project_body = project_body.replace(
+        b"5 t\xe1\xbb\xb7 800 tri\xe1\xbb\x87u",
+        b"T\xe1\xbb\xab 5 t\xe1\xbb\xb7",
+    ).replace(
+        "Căn hộ 110".encode(),
+        "Mở bán từ chủ đầu tư 110".encode(),
+    )
+    project = parse_body(project_body, "9001")
+    assert (
+        project.listing_classification.predicted_class
+        is ListingSemanticClass.PROJECT_AD
+    )
+
+    weak_body = (FIXTURES / "mogi_semantic_single.html").read_bytes().replace(
+        "Căn hộ 110".encode(),
+        "Quỹ căn, căn hộ 110".encode(),
+    )
+    weak = parse_body(weak_body, "9001")
+    assert weak.listing_classification.predicted_class is ListingSemanticClass.UNCERTAIN
+
+
+def test_structured_text_conflict() -> None:
+    body = (FIXTURES / "mogi_semantic_single.html").read_bytes().replace(
+        b"5 t\xe1\xbb\xb7 800 tri\xe1\xbb\x87u.</div>",
+        b"6 t\xe1\xbb\xb7.</div>",
+    )
+    parsed = parse_body(body, "9001")
+    assert parsed.price_text_audit is ComparisonResult.CONFLICT
+
+
+def test_missing_fields_do_not_crash_and_parsing_is_deterministic() -> None:
+    first = parse_fixture("mogi_semantic_missing.html", "9003")
+    second = parse_fixture("mogi_semantic_missing.html", "9003")
+
+    assert first == second
+    assert first.price.semantics is PriceSemantics.MISSING
+    assert first.area.semantics is AreaSemantics.MISSING
+    assert first.bedrooms is None
+    assert first.bathrooms is None
+    assert (
+        first.listing_classification.predicted_class
+        is ListingSemanticClass.UNCERTAIN
+    )
+
+
+def test_implausible_structured_values_are_flagged_not_silently_corrected() -> None:
+    body = (FIXTURES / "mogi_semantic_single.html").read_bytes()
+    body = body.replace(b"5 t\xe1\xbb\xb7 800 tri\xe1\xbb\x87u", b"12 tri\xe1\xbb\x87u")
+    body = body.replace(b"110 m\xc2\xb2", b"1686 m\xc2\xb2")
+
+    parsed = parse_body(body, "9001")
+
+    assert parsed.price.value_vnd == 12_000_000
+    assert parsed.area.value_m2 == 1686
+    assert "implausible_exact_total_price" in parsed.failure_reasons
+    assert "implausible_exact_area" in parsed.failure_reasons
+
+
+def test_batch_writes_parquet_report_and_blank_manual_labels(tmp_path: Path) -> None:
+    database = tmp_path / "metadata.duckdb"
+    raw_store = RawPayloadStore(tmp_path / "raw")
+    metadata = MetadataStore(database)
+    metadata.initialize_schema()
+    for index, fixture in enumerate(
+        ("mogi_semantic_single.html", "mogi_semantic_multi.html"), start=1
+    ):
+        listing_id = str(9000 + index)
+        body = (FIXTURES / fixture).read_bytes()
+        stored = raw_store.store(body, source="mogi", fetched_at_utc=FIXED_TIME)
+        metadata.insert_snapshot(
+            Snapshot(
+                snapshot_id=f"snapshot-{index}",
+                source="mogi",
+                fetched_at_utc=FIXED_TIME,
+                request_url=f"https://mogi.vn/test/listing-id{listing_id}",
+                final_url=f"https://mogi.vn/test/listing-id{listing_id}",
+                source_listing_id_raw=listing_id,
+                http_status=200,
+                content_type="text/html",
+                fetch_outcome=FetchOutcome.SUCCESS,
+                error_type=None,
+                payload_sha256=stored.sha256,
+                body_storage_path=stored.storage_path,
+                crawler_version="test",
+                response_classification=ResponseClassification.VALID_LISTING,
+            )
+        )
+    fixture_body = (FIXTURES / "mogi_listing.html").read_bytes()
+    fixture_stored = raw_store.store(
+        fixture_body,
+        source="mogi",
+        fetched_at_utc=FIXED_TIME + timedelta(days=1),
+    )
+    metadata.insert_snapshot(
+        Snapshot(
+            snapshot_id="snapshot-newer-fixture",
+            source="mogi",
+            fetched_at_utc=FIXED_TIME + timedelta(days=1),
+            request_url="https://mogi.vn/test/listing-id9001",
+            final_url="https://mogi.vn/test/listing-id9001",
+            source_listing_id_raw="9001",
+            http_status=200,
+            content_type="text/html",
+            fetch_outcome=FetchOutcome.SUCCESS,
+            error_type=None,
+            payload_sha256=fixture_stored.sha256,
+            body_storage_path=fixture_stored.storage_path,
+            crawler_version="test",
+            response_classification=ResponseClassification.VALID_LISTING,
+        )
+    )
+
+    result = build_mogi_semantic_batch(
+        database_path=database,
+        raw_store=raw_store,
+        interim_dir=tmp_path / "interim",
+        reports_dir=tmp_path / "reports",
+        max_listings=10,
+        audit_sample_size=2,
+        batch_id="test-batch",
+        clock=lambda: FIXED_TIME,
+    )
+
+    assert (result.raw_listings, result.parsed_listings, result.parse_errors) == (
+        2,
+        2,
+        0,
+    )
+    with duckdb.connect() as connection:
+        rows = connection.execute(
+            "SELECT source_listing_id, parser_version FROM read_parquet(?)",
+            [str(result.parquet_path)],
+        ).fetchall()
+    assert sorted(rows) == [("9001", PARSER_VERSION), ("9002", PARSER_VERSION)]
+    report = json.loads(result.report_path.read_text(encoding="utf-8"))
+    assert report["excluded_fixture_snapshots"] == 1
+    assert report["metrics"]["parse_success_rate"] == 1.0
+    assert report["metrics"]["semantic_class_counts"] == {
+        "MULTI_UNIT": 1,
+        "PROJECT_AD": 0,
+        "SINGLE_UNIT": 1,
+        "UNCERTAIN": 0,
+    }
+    with result.audit_sample_path.open(encoding="utf-8-sig", newline="") as file:
+        audit_rows = list(csv.DictReader(file))
+    assert len(audit_rows) == 2
+    assert all(row["manual_listing_type"] == "" for row in audit_rows)
+    assert all(row["manual_notes"] == "" for row in audit_rows)
+
+
+def test_batch_hard_limit() -> None:
+    with pytest.raises(ValueError, match="between 1 and 800"):
+        build_mogi_semantic_batch(
+            database_path="unused.duckdb",
+            raw_store=RawPayloadStore("unused"),
+            max_listings=801,
+        )
+
+
+def parse_fixture(name: str, listing_id: str):
+    return parse_body((FIXTURES / name).read_bytes(), listing_id)
+
+
+def parse_body(body: bytes, listing_id: str):
+    return parse_mogi_snapshot(
+        body,
+        snapshot_id="snapshot",
+        payload_sha256="a" * 64,
+        source_listing_id=listing_id,
+        url=f"https://mogi.vn/test/listing-id{listing_id}",
+        crawl_timestamp=FIXED_TIME,
+    )

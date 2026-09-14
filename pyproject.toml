@@ -13,6 +13,7 @@ authors = [
     { name = "Hanoi Apartment AVM contributors" },
 ]
 dependencies = [
+    "beautifulsoup4>=4.12",
     "duckdb>=1.0",
 ]
 

@@ -48,6 +48,9 @@ credentials*
 data/**
 !data/**/
 !data/**/.gitkeep
+reports/**
+!reports/
+!reports/.gitkeep
 
 # Future model and artifact outputs
 models/

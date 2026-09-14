@@ -6,9 +6,9 @@ Research foundation for an asking-price Automated Valuation Model (AVM) for Hano
 
 Version 1 is intended to predict a listing's asking price. It is not a transaction-price model and does not claim to estimate fair market value.
 
-The project is currently in the data acquisition and data-quality research
-phase. Only bounded acquisition smoke adapters exist; production crawling,
-parsing, modeling, feature engineering, entity resolution, and NLP remain
+The project is currently in the bounded acquisition and semantic data-quality
+research phase. A versioned Mogi parser exists for audit purposes; production
+crawling, modeling, feature engineering, entity resolution, and NLP remain
 intentionally deferred.
 
 The planned high-level pipeline is:
@@ -103,6 +103,20 @@ For an offline demonstration, add `--offline-fixture` to the audit command.
 Read `docs/architecture/acquisition_audit.md` before scheduling repeated live
 runs. A disappearance is not a transaction signal, and a changed payload hash
 does not identify which content changed.
+
+Replay the latest valid, non-fixture Mogi snapshot for each listing into a
+versioned interim Parquet, JSON quality report, and manual-review CSV:
+
+```bash
+python scripts/build_mogi_semantic_audit.py --source mogi --max-listings 200 --audit-sample-size 75
+```
+
+The parser preserves raw fields and distinguishes exact total, unit, from,
+range, negotiable, missing, and ambiguous price semantics. Manual labels in the
+CSV are intentionally blank. Generated data under `data/` and `reports/` stays
+local and ignored by Git. Read `docs/architecture/semantic_parsing.md` and the
+current Mogi access gate before any live run; parser readiness does not permit
+collection beyond the documented two-page/30-detail audit cap.
 
 Run the test suite and lint checks:
 

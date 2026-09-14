@@ -116,6 +116,7 @@ def test_run_manifest_linkage_and_request_limit(tmp_path: Path) -> None:
     assert manifest[:7] == ("completed", 2, 1, 5.0, 2, 1, True)
     assert json.loads(manifest[7])["concurrency"] == 1
     assert json.loads(manifest[7])["retries"] == 0
+    assert json.loads(manifest[7])["acquisition_mode"] == "live_manual"
     assert json.loads(manifest[8]) == [
         adapter.DEFAULT_SEARCH_URL,
         adapter.DEFAULT_SEARCH_URL + "?cp=2",
