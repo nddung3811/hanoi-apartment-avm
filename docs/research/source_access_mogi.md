@@ -123,3 +123,27 @@ circumvent the documented cap, so it is **NO-GO without a new permission/access
 decision**. Semantic parser development may proceed from existing raw payloads,
 fixtures, and at most one ordinary bounded audit. No CAPTCHA, login, API,
 blocked path, or access-control mechanism may be used.
+
+## Category snapshot smoke recheck
+
+Rechecked immediately before the category smoke at
+`2026-09-14T14:28:37+07:00`. The exact access URLs were:
+
+- `https://mogi.vn/robots.txt`
+- `https://trogiup.mogi.vn/dieu-khoan-su-dung/`
+
+The robots response was `200` and continued to allow `/`; neither the selected
+category path nor its `?cp=2` pagination form matched the listed disallowed
+paths. The Terms page still contains the commercial/third-party written
+permission restriction. This remains a conditional research-only GO, not
+affirmative permission for scaled automated collection.
+
+The bounded smoke then requested only these two category URLs, sequentially,
+with a five-second delay and no detail requests:
+
+1. `https://mogi.vn/ha-noi/mua-can-ho-chung-cu`
+2. `https://mogi.vn/ha-noi/mua-can-ho-chung-cu?cp=2`
+
+Both returned `200` HTML and no block/interstitial signal. No page 3 or detail
+page was requested. The full evidence is in
+`docs/research/mogi_category_smoke_20260914.md`.

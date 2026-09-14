@@ -267,5 +267,7 @@ def test_response_metadata_schema_migration(tmp_path: Path) -> None:
     assert "response_classification" in columns
     assert "response_metadata_json" in columns
     assert "run_id" in columns
+    assert "snapshot_kind" in columns
+    assert "page_or_cursor" in columns
     assert "run_id" in discovery_columns
     assert run_table == (1,)

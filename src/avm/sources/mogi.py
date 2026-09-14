@@ -217,6 +217,19 @@ class MogiAdapter(SourceAdapter):
         query["cp"] = str(page)
         return urlunparse(parsed._replace(query=urlencode(query)))
 
+    def has_next_discovery_page(self, body: bytes, *, current_page: int) -> bool:
+        """Return whether the captured page explicitly links to the next page."""
+
+        if current_page >= self.MAX_DISCOVERY_PAGES:
+            return False
+        parser = _LinkParser()
+        parser.feed(body.decode("utf-8", errors="replace"))
+        expected = self.discovery_url_for_page(current_page + 1)
+        return any(
+            _canonical_url(self.search_url, href) == expected
+            for href in parser.hrefs
+        )
+
     def inspect_structure(
         self,
         body: bytes,

@@ -18,7 +18,7 @@ from avm.parsing.quality import (
     extract_price_mentions,
 )
 
-CARD_PARSER_VERSION = "mogi-card-v1.0.0"
+CARD_PARSER_VERSION = "mogi-card-v1.1.0"
 _LISTING_ID_PATTERN = re.compile(r"-id(\d+)(?:/)?$", re.IGNORECASE)
 _PAGE_PATTERN = re.compile(r"(?:page|trang|cp)[=/:\s]+(\d+)", re.IGNORECASE)
 _TOTAL_PAGES_PATTERN = re.compile(
@@ -72,6 +72,7 @@ class MogiListingCardParser:
         ".listing-card",
         ".property-card",
         ".list-item",
+        ".property-listing > ul.props > li",
     )
 
     def parse(
@@ -99,7 +100,14 @@ class MogiListingCardParser:
             price_raw = _field_text(node, (".price", "[data-role='price']"))
             if price_raw is None:
                 price_raw = _first_match(extract_price_mentions(text))
-            area_raw = _field_text(node, (".area", "[data-role='area']"))
+            area_raw = _field_text(
+                node,
+                (
+                    ".area",
+                    "[data-role='area']",
+                    ".prop-attr > li:first-child",
+                ),
+            )
             if area_raw is None:
                 area_raw = _first_match(extract_area_mentions(text))
             bedrooms = _first_value(extract_bedroom_mentions(text))
@@ -130,6 +138,7 @@ class MogiListingCardParser:
                         (
                             ".address",
                             ".location",
+                            ".prop-addr",
                             "[data-role='location']",
                         ),
                     ),
@@ -146,6 +155,7 @@ class MogiListingCardParser:
                             ".published",
                             ".date",
                             ".time",
+                            ".prop-created",
                             "[data-role='published']",
                         ),
                     ),
@@ -163,6 +173,16 @@ class MogiListingCardParser:
         soup = BeautifulSoup(body, "html.parser")
         current_page = _page_number(discovery_url)
         next_node = soup.select_one("a[rel='next'], [data-role='next'] a[href]")
+        if next_node is None:
+            current_page = current_page or 1
+            next_node = next(
+                (
+                    link
+                    for link in soup.select("a[href]")
+                    if _is_next_page(link, discovery_url, current_page)
+                ),
+                None,
+            )
         next_url = (
             urljoin(discovery_url, str(next_node.get("href")))
             if next_node is not None and next_node.get("href")
@@ -243,7 +263,7 @@ def _promoted_flag(node: Tag) -> str | None:
     marker = node.select_one(
         ".promoted, .sponsored, [data-role='promoted'], [data-role='sponsored']"
     )
-    return _text(marker)
+    return _text(marker) or None
 
 
 def _text(node: object | None) -> str:
@@ -278,6 +298,17 @@ def _page_number(url: str) -> int | None:
             return int(value)
     match = _PAGE_PATTERN.search(url)
     return int(match.group(1)) if match else None
+
+
+def _is_next_page(node: Tag, discovery_url: str, current_page: int) -> bool:
+    href = node.get("href")
+    if not href:
+        return False
+    candidate = urljoin(discovery_url, str(href)).split("#", 1)[0]
+    return (
+        urlparse(candidate).path == urlparse(discovery_url).path
+        and _page_number(candidate) == current_page + 1
+    )
 
 
 def _utc(value: datetime) -> datetime:

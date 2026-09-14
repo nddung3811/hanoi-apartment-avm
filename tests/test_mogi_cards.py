@@ -57,6 +57,35 @@ def test_card_parser_is_deterministic_and_skips_malformed_cards() -> None:
     assert parser.parse(body, **kwargs) == parser.parse(body, **kwargs)
 
 
+def test_card_parser_extracts_mogi_production_shape() -> None:
+    parser = MogiListingCardParser()
+    cards = parser.parse(
+        (FIXTURES / "mogi_category_real_shape.html").read_bytes(),
+        discovery_url="https://mogi.vn/ha-noi/mua-can-ho-chung-cu",
+        page_or_cursor="1",
+        crawl_timestamp=FIXED_TIME,
+    )
+
+    assert len(cards) == 2
+    assert cards[0].source_listing_id_raw == "900001"
+    assert cards[0].asking_price.value_vnd == 5_800_000_000
+    assert cards[0].area.value_m2 == 70
+    assert cards[0].bedrooms == 2
+    assert cards[0].bathrooms == 2
+    assert cards[0].location_raw == "Quận Cầu Giấy, Hà Nội"
+    assert cards[0].published_at_raw == "Hôm nay"
+    assert cards[0].thumbnail_url == "https://mogi.vn/images/example-1.jpg"
+    assert cards[0].promoted_flag_raw is None
+    assert cards[1].asking_price.value_vnd is None
+
+    pagination = parser.parse_pagination(
+        (FIXTURES / "mogi_category_real_shape.html").read_bytes(),
+        discovery_url="https://mogi.vn/ha-noi/mua-can-ho-chung-cu",
+    )
+    assert pagination.page_size == 2
+    assert pagination.next_url == "https://mogi.vn/ha-noi/mua-can-ho-chung-cu?cp=2"
+
+
 def test_pagination_parser_reads_explicit_signals_without_following_links() -> None:
     parser = MogiListingCardParser()
     pagination = parser.parse_pagination(

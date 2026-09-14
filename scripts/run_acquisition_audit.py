@@ -20,7 +20,12 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", choices=["mogi"], required=True)
     parser.add_argument("--max-pages", type=int, default=1)
-    parser.add_argument("--max-details", type=int, default=20)
+    parser.add_argument(
+        "--max-details",
+        type=int,
+        default=20,
+        help="Maximum detail requests; use 0 for category-only smoke.",
+    )
     parser.add_argument("--delay-seconds", type=float, default=5.0)
     parser.add_argument(
         "--offline-fixture",

@@ -96,6 +96,17 @@ def build_audit_metrics(
     """Build observation metrics without interpreting listing business content."""
 
     with duckdb.connect(str(database_path), read_only=True) as connection:
+        snapshot_columns = {
+            str(row[0])
+            for row in connection.execute(
+                "DESCRIBE snapshots"
+            ).fetchall()
+        }
+        detail_filter = (
+            "AND COALESCE(s.snapshot_kind, 'DETAIL') = 'DETAIL'"
+            if "snapshot_kind" in snapshot_columns
+            else ""
+        )
         runs = connection.execute(
             """
             SELECT run_id, details_attempted
@@ -116,13 +127,14 @@ def build_audit_metrics(
             [source],
         ).fetchall()
         snapshots = connection.execute(
-            """
+            f"""
             SELECT s.run_id, s.source_listing_id_raw, s.payload_sha256,
                    s.body_storage_path, s.fetch_outcome,
                    s.response_classification
             FROM snapshots AS s
             JOIN acquisition_runs AS r ON r.run_id = s.run_id
             WHERE r.source = ?
+              {detail_filter}
             ORDER BY r.started_at_utc, s.fetched_at_utc, s.snapshot_id
             """,
             [source],

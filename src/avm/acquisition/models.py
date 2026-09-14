@@ -69,6 +69,8 @@ class Snapshot:
     response_classification: ResponseClassification | None = None
     response_metadata: Mapping[str, str] | None = None
     run_id: str | None = None
+    snapshot_kind: str = "DETAIL"
+    page_or_cursor: str | None = None
 
 
 @dataclass(frozen=True, slots=True)

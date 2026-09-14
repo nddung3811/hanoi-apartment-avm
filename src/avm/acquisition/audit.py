@@ -49,9 +49,9 @@ class AuditConfig:
                 f"max_pages must be between 1 and "
                 f"{MogiAdapter.MAX_DISCOVERY_PAGES}"
             )
-        if not 1 <= self.max_details <= MogiAdapter.MAX_DETAIL_PAGES:
+        if not 0 <= self.max_details <= MogiAdapter.MAX_DETAIL_PAGES:
             raise ValueError(
-                f"max_details must be between 1 and "
+                f"max_details must be between 0 and "
                 f"{MogiAdapter.MAX_DETAIL_PAGES}"
             )
         if self.request_delay_seconds < 3:
@@ -133,6 +133,32 @@ def run_mogi_acquisition_audit(
             response = fetcher.fetch(discovery_url)
             classification = adapter.classify_discovery_response(response)
             counts[_classification_key(response, classification)] += 1
+            category_observation = DiscoveryObservation(
+                source=adapter.source_name,
+                discovered_at=response.fetched_at_utc,
+                listing_url=response.final_url or discovery_url,
+                source_listing_id_raw=None,
+                discovery_url=discovery_url,
+                search_filter_params={
+                    "acquisition_frame": "hanoi_apartment_sale"
+                },
+                sort_order=None,
+                page_or_cursor=str(page),
+                rank_on_page=None,
+                promoted_flag_raw=None,
+                run_id=audit_run_id,
+            )
+            capture_snapshot(
+                adapter,
+                category_observation,
+                response,
+                raw_store=raw_store,
+                metadata_store=metadata_store,
+                crawler_version=crawler_version,
+                response_classification=classification,
+                snapshot_kind="CATEGORY",
+                page_or_cursor=str(page),
+            )
             if _is_access_block(response, classification):
                 status = "stopped_block_or_rate_control"
                 break
@@ -150,6 +176,10 @@ def run_mogi_acquisition_audit(
                 metadata_store.insert_discovery(linked)
                 key = linked.source_listing_id_raw or linked.listing_url
                 unique_observations.setdefault(key, linked)
+            if page < config.max_pages and not adapter.has_next_discovery_page(
+                response.body or b"", current_page=page
+            ):
+                break
 
         if status == "completed" and not unique_observations:
             status = "stopped_no_listings"

@@ -10,9 +10,12 @@ interpretation to later parsing and data-quality stages.
 discovery: when and where it appeared, the discovery URL, search/filter
 parameters, sort order, page or cursor, page rank, and the raw promoted flag.
 
-`Snapshot` records one acquisition attempt for a listing: request and final
-URLs, fetch time, response status and content type, outcome/error, crawler
-version, and an optional reference to the stored raw body.
+`Snapshot` records one acquisition attempt for a source response: request and
+final URLs, fetch time, response status and content type, outcome/error, crawler
+version, and an optional reference to the stored raw body. `snapshot_kind`
+distinguishes `CATEGORY`/discovery responses from `DETAIL` responses, and
+`page_or_cursor` preserves category pagination context. Category snapshots do
+not require a listing ID.
 
 These are separate because one listing can be discovered repeatedly and can
 have many fetched states over time.

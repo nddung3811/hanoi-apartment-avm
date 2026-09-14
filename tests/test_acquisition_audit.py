@@ -112,6 +112,13 @@ def test_run_manifest_linkage_and_request_limit(tmp_path: Path) -> None:
         snapshot_links = connection.execute(
             "SELECT DISTINCT run_id FROM snapshots"
         ).fetchall()
+        snapshot_kinds = connection.execute(
+            """
+            SELECT snapshot_kind, page_or_cursor, response_classification,
+                   source_listing_id_raw
+            FROM snapshots ORDER BY snapshot_kind, page_or_cursor NULLS LAST
+            """
+        ).fetchall()
     assert manifest is not None
     assert manifest[:7] == ("completed", 2, 1, 5.0, 2, 1, True)
     assert json.loads(manifest[7])["concurrency"] == 1
@@ -127,6 +134,57 @@ def test_run_manifest_linkage_and_request_limit(tmp_path: Path) -> None:
     }
     assert discovery_links == [("run-manifest",)]
     assert snapshot_links == [("run-manifest",)]
+    assert snapshot_kinds[:2] == [
+        ("CATEGORY", "1", "valid_discovery_page", None),
+        ("CATEGORY", "2", "valid_discovery_page", None),
+    ]
+    assert snapshot_kinds[2][0] == "DETAIL"
+    assert snapshot_kinds[2][2] == "valid_listing"
+
+
+def test_category_only_audit_persists_raw_category_snapshots(tmp_path: Path) -> None:
+    fetcher = RecordingFetcher(
+        (FIXTURES / "mogi_category.html").read_bytes(),
+        (FIXTURES / "mogi_listing.html").read_bytes(),
+    )
+    metadata = MetadataStore(tmp_path / "audit.duckdb")
+    result = run_mogi_acquisition_audit(
+        adapter=MogiAdapter(),
+        fetcher=fetcher,
+        raw_store=RawPayloadStore(tmp_path / "raw"),
+        metadata_store=metadata,
+        config=AuditConfig(max_pages=2, max_details=0),
+        crawler_version="test",
+        run_id="category-only",
+        clock=lambda: FIXED_TIME,
+    )
+
+    assert fetcher.urls == [
+        MogiAdapter.DEFAULT_SEARCH_URL,
+        MogiAdapter.DEFAULT_SEARCH_URL + "?cp=2",
+    ]
+    assert result.details_attempted == 0
+    with duckdb.connect(str(metadata.database_path), read_only=True) as connection:
+        rows = connection.execute(
+            """
+            SELECT snapshot_kind, page_or_cursor, body_storage_path,
+                   source_listing_id_raw
+            FROM snapshots ORDER BY page_or_cursor
+            """
+        ).fetchall()
+    assert len(rows) == 2
+    assert all(row[0] == "CATEGORY" for row in rows)
+    assert all(row[1] in {"1", "2"} for row in rows)
+    assert all(row[2] for row in rows)
+    assert all(row[3] is None for row in rows)
+    metrics = build_audit_metrics(
+        metadata.database_path,
+        source="mogi",
+        raw_store=RawPayloadStore(tmp_path / "raw"),
+        adapter=MogiAdapter(),
+    )
+    assert metrics.snapshot_count == 0
+    assert all(value == 0 for value in metrics.response_counts.values())
 
 
 def test_block_response_stops_remaining_details(tmp_path: Path) -> None:

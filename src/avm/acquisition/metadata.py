@@ -73,8 +73,8 @@ class MetadataStore:
                     source_listing_id_raw, http_status, content_type,
                     fetch_outcome, response_classification, error_type,
                     payload_sha256, body_storage_path, response_metadata_json,
-                    crawler_version, run_id
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    crawler_version, run_id, snapshot_kind, page_or_cursor
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """,
                 [
                     snapshot.snapshot_id,
@@ -97,6 +97,8 @@ class MetadataStore:
                     _optional_json_text(snapshot.response_metadata),
                     snapshot.crawler_version,
                     snapshot.run_id,
+                    snapshot.snapshot_kind,
+                    snapshot.page_or_cursor,
                 ],
             )
 
@@ -226,7 +228,9 @@ def _ensure_schema(connection: duckdb.DuckDBPyConnection) -> None:
             body_storage_path VARCHAR,
             response_metadata_json VARCHAR,
             crawler_version VARCHAR NOT NULL,
-            run_id VARCHAR
+            run_id VARCHAR,
+            snapshot_kind VARCHAR NOT NULL DEFAULT 'DETAIL',
+            page_or_cursor VARCHAR
         )
         """
     )
@@ -243,6 +247,18 @@ def _ensure_schema(connection: duckdb.DuckDBPyConnection) -> None:
     )
     connection.execute(
         "ALTER TABLE snapshots ADD COLUMN IF NOT EXISTS run_id VARCHAR"
+    )
+    connection.execute(
+        "ALTER TABLE snapshots ADD COLUMN IF NOT EXISTS "
+        "snapshot_kind VARCHAR"
+    )
+    connection.execute(
+        "ALTER TABLE snapshots ADD COLUMN IF NOT EXISTS "
+        "page_or_cursor VARCHAR"
+    )
+    connection.execute(
+        "UPDATE snapshots SET snapshot_kind = 'DETAIL' "
+        "WHERE snapshot_kind IS NULL"
     )
     connection.execute(
         "CREATE INDEX IF NOT EXISTS discoveries_source_time "

@@ -46,6 +46,17 @@ def test_fixture_discovery_and_source_ids() -> None:
     )
 
 
+def test_next_page_requires_explicit_link() -> None:
+    adapter = MogiAdapter()
+    body = (FIXTURES / "mogi_category.html").read_bytes()
+    assert adapter.has_next_discovery_page(body, current_page=1)
+    assert not adapter.has_next_discovery_page(body, current_page=2)
+    assert not adapter.has_next_discovery_page(
+        b"<html><body><a href='/foo'>not pagination</a></body></html>",
+        current_page=1,
+    )
+
+
 @pytest.mark.parametrize(
     ("fixture_name", "expected"),
     [

@@ -24,15 +24,24 @@ def capture_snapshot(
     raw_store: RawPayloadStore,
     metadata_store: MetadataStore,
     crawler_version: str,
+    response_classification: ResponseClassification | None = None,
+    snapshot_kind: str = "DETAIL",
+    page_or_cursor: str | None = None,
 ) -> Snapshot:
     """Store a fetch body, classify source validation, and append its metadata."""
 
     outcome = result.fetch_outcome
     error_type = result.error_type
-    response_classification = adapter.classify_response(result)
+    response_classification = response_classification or adapter.classify_response(
+        result
+    )
     if (
         outcome is FetchOutcome.SUCCESS
-        and response_classification is not ResponseClassification.VALID_LISTING
+        and response_classification
+        not in {
+            ResponseClassification.VALID_LISTING,
+            ResponseClassification.VALID_DISCOVERY_PAGE,
+        }
     ):
         outcome = FetchOutcome.INVALID_CONTENT
         error_type = (
@@ -72,6 +81,8 @@ def capture_snapshot(
         response_classification=response_classification,
         response_metadata=result.response_metadata,
         run_id=observation.run_id,
+        snapshot_kind=snapshot_kind,
+        page_or_cursor=page_or_cursor,
     )
     metadata_store.insert_snapshot(snapshot)
     return snapshot

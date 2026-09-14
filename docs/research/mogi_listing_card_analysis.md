@@ -1,5 +1,10 @@
 # Mogi listing-card analysis
 
+> Historical baseline before the first live category snapshot. The zero-category
+> evidence and N/A coverage below are superseded for current status by
+> `docs/research/mogi_category_smoke_20260914.md`, which records two replayable
+> live category pages and real card coverage.
+
 ## Scope and evidence
 
 This analysis is offline-only. It uses the current DuckDB metadata, the 35
