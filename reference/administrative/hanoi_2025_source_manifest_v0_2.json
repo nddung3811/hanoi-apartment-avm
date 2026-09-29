@@ -1,0 +1,52 @@
+{
+  "dataset_version": "hanoi-2025-07-01-candidate-v0.2",
+  "downloaded_on": "2026-09-23",
+  "sources": {
+    "nq1286": {
+      "url": "https://xaydungchinhsach.chinhphu.vn/nghi-quyet-so-1286-nq-ubtvqh15-ve-viec-sap-xep-don-vi-hanh-chinh-cap-xa-cua-thanh-pho-ha-noi-119241122151657096.htm",
+      "local_path": "data/external/hanoi_administrative/1286_nq_official_20260923.html",
+      "sha256": "a256995d9668d821bdab906af5ae8c3b073c5a6c8706abe13a5852c8c1afc1c4",
+      "kind": "OFFICIAL",
+      "role": "Evidence of the separate 2025-01-01 rearrangement; no unit-level transition parsed yet"
+    },
+    "nq1656": {
+      "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-quyet-so-1656-nq-ubtvqh15-sap-xep-cac-dvhc-cap-xa-cua-thanh-pho-ha-noi-nam-2025-119250616192433872.htm",
+      "local_path": "data/external/hanoi_administrative/1656_nq_official_20260923.html",
+      "sha256": "cacc2ad49ec745048cb6c9a00d27cd91d2488fe6d90356a20821a0573960ea69",
+      "kind": "OFFICIAL",
+      "role": "126 article-1 clauses and name-level corroboration only"
+    },
+    "nso1027": {
+      "url": "https://www.nso.gov.vn/wp-content/uploads/2025/06/Danh-sach-va-ma-so-cac-don-vi-hanh-chinh-cap-xa.pdf",
+      "local_path": "data/external/hanoi_administrative/nso_1027_current_codes_20260923.pdf",
+      "sha256": "1ca4219efc16b50e1eb096cbbc0913be56d376956b4b972b53ec7075a25c7b33",
+      "kind": "OFFICIAL",
+      "role": "126 current Hanoi ward/commune names and codes"
+    },
+    "community_conversion": {
+      "url": "https://raw.githubusercontent.com/zindont/vietnam-address-kit/main/data/source/conversion-table.xlsx",
+      "local_path": "data/external/hanoi_administrative/community_conversion_candidate_20260923.xlsx",
+      "sha256": "213966723785859dedd7c88965d6f12f8c3c508c91796e003804cf60a1054fc2",
+      "kind": "COMMUNITY_MIRROR",
+      "role": "Unverified 2025-01 to 2025-07 candidate edges and old codes"
+    },
+    "community_reconciliation": {
+      "url": "https://raw.githubusercontent.com/zindont/vietnam-address-kit/main/data/source/doi-chieu-2024-09-01.xls",
+      "local_path": "data/external/hanoi_administrative/community_2024_09_reconciliation_candidate_20260923.xls",
+      "sha256": "d4d46d64ebd578f620de0288b58d563ef7639433b73903f9de3a7fd1f324f601",
+      "kind": "COMMUNITY_MIRROR",
+      "role": "Unverified 579-unit Hanoi 2024-09 candidate catalog"
+    }
+  },
+  "excluded_source": {
+    "url": "https://danhmuchanhchinh.nso.gov.vn/TAPTIN/BangChuyendoi%C4%90VHCmoi_cu_final.xlsx",
+    "reason": "Direct HEAD and bounded GET/retry timed out; no official bytes or checksum obtained"
+  },
+  "reference_only_document": {
+    "document_id": "19/2025/QĐ-TTg",
+    "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/7/19ttg.signed.pdf",
+    "local_path": "data/external/hanoi_administrative/19ttg_official_20260923.pdf",
+    "sha256": "2fd391335947affbfb86fa2b9438f0fdca90694e80887e205266542c3236aea1",
+    "note": "Scanned PDF; not parsed into all 126 code rows in v0.2"
+  }
+}

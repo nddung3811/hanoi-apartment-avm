@@ -1,0 +1,22 @@
+{
+  "schema_version": "vn-admin-manual-override-v1",
+  "dataset_version": "hanoi-nq1656-target-name-v1",
+  "entries": [
+    {
+      "source_id": "nq1656",
+      "source_sha256": "cacc2ad49ec745048cb6c9a00d27cd91d2488fe6d90356a20821a0573960ea69",
+      "locator": "Điều 1 khoản 63",
+      "clause_number": 63,
+      "raw_target_name": "xã Đại Xuyê n",
+      "raw_target_name_key": "dai xuye n",
+      "corrected_target_name_key": "dai xuyen",
+      "corroborating_source_id": "nso1027",
+      "corroborating_code": "10342",
+      "source_name_discrepancy": "NQ1656 HTML has 'Đại Xuyê n'; NSO 1027 has 'Đại Xuyên'",
+      "reason": "Spacing discrepancy in published HTML target name; preserve raw text and reconcile target name only, never infer a historical code or edge",
+      "reviewed_by": "offline-reference-review",
+      "reviewed_on": "2026-09-23",
+      "verification_status": "NAME_RECONCILIATION_ONLY"
+    }
+  ]
+}

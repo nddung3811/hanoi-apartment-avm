@@ -1,0 +1,14 @@
+{
+  "description": "Sanitized regression set for the nine audited location/status conflict project IDs.",
+  "project_ids": [
+    "6727",
+    "6514",
+    "6466",
+    "6454",
+    "6549",
+    "6402",
+    "6725",
+    "6567",
+    "6406"
+  ]
+}

@@ -1,0 +1,589 @@
+{
+  "dataset_version": "hanoi-2025-07-01-candidate-v0.2",
+  "warning": "Same-code continuity is not proof even for the other 526 units",
+  "units_without_same_code_candidate": [
+    {
+      "code_candidate": "00010",
+      "name": "Phường Nguyễn Trung Trực",
+      "source_refs": [
+        {
+          "source_id": "community_reconciliation",
+          "locator": "Sheet1, row 13"
+        }
+      ],
+      "status": "NO_SAME_CODE_2025_CANDIDATE"
+    },
+    {
+      "code_candidate": "00142",
+      "name": "Phường Sài Đồng",
+      "source_refs": [
+        {
+          "source_id": "community_reconciliation",
+          "locator": "Sheet1, row 57"
+        }
+      ],
+      "status": "NO_SAME_CODE_2025_CANDIDATE"
+    },
+    {
+      "code_candidate": "00184",
+      "name": "Phường Quốc Tử Giám",
+      "source_refs": [
+        {
+          "source_id": "community_reconciliation",
+          "locator": "Sheet1, row 72"
+        }
+      ],
+      "status": "NO_SAME_CODE_2025_CANDIDATE"
+    },
+    {
+      "code_candidate": "00211",
+      "name": "Phường Trung Phụng",
+      "source_refs": [
+        {
+          "source_id": "community_reconciliation",
+          "locator": "Sheet1, row 81"
+        }
+      ],
+      "status": "NO_SAME_CODE_2025_CANDIDATE"
+    },
+    {
+      "code_candidate": "00220",
+      "name": "Phường Phương Liên",
+      "source_refs": [
+        {
+          "source_id": "community_reconciliation",
+          "locator": "Sheet1, row 84"
+        }
+      ],
+      "status": "NO_SAME_CODE_2025_CANDIDATE"
+    },
+    {
+      "code_candidate": "00223",
+      "name": "Phường Thịnh Quang",
+      "source_refs": [
+        {
+          "source_id": "community_reconciliation",
+          "locator": "Sheet1, row 85"
+        }
+      ],
+      "status": "NO_SAME_CODE_2025_CANDIDATE"
+    },
+    {
+      "code_candidate": "00265",
+      "name": "Phường Đống Mác",
+      "source_refs": [
+        {
+          "source_id": "community_reconciliation",
+          "locator": "Sheet1, row 97"
+        }
+      ],
+      "status": "NO_SAME_CODE_2025_CANDIDATE"
+    },
+    {
+      "code_candidate": "00274",
+      "name": "Phường Cầu Dền",
+      "source_refs": [
+        {
+          "source_id": "community_reconciliation",
+          "locator": "Sheet1, row 100"
+        }
+      ],
+      "status": "NO_SAME_CODE_2025_CANDIDATE"
+    },
+    {
+      "code_candidate": "00286",
+      "name": "Phường Bạch Mai",
+      "source_refs": [
+        {
+          "source_id": "community_reconciliation",
+          "locator": "Sheet1, row 104"
+        }
+      ],
+      "status": "NO_SAME_CODE_2025_CANDIDATE"
+    },
+    {
+      "code_candidate": "00361",
+      "name": "Phường Hạ Đình",
+      "source_refs": [
+        {
+          "source_id": "community_reconciliation",
+          "locator": "Sheet1, row 129"
+        }
+      ],
+      "status": "NO_SAME_CODE_2025_CANDIDATE"
+    },
+    {
+      "code_candidate": "00370",
+      "name": "Phường Thanh Xuân Nam",
+      "source_refs": [
+        {
+          "source_id": "community_reconciliation",
+          "locator": "Sheet1, row 132"
+        }
+      ],
+      "status": "NO_SAME_CODE_2025_CANDIDATE"
+    },
+    {
+      "code_candidate": "00538",
+      "name": "Xã Đình Xuyên",
+      "source_refs": [
+        {
+          "source_id": "community_reconciliation",
+          "locator": "Sheet1, row 188"
+        }
+      ],
+      "status": "NO_SAME_CODE_2025_CANDIDATE"
+    },
+    {
+      "code_candidate": "00547",
+      "name": "Xã Trung Mầu",
+      "source_refs": [
+        {
+          "source_id": "community_reconciliation",
+          "locator": "Sheet1, row 191"
+        }
+      ],
+      "status": "NO_SAME_CODE_2025_CANDIDATE"
+    },
+    {
+      "code_candidate": "00559",
+      "name": "Xã Phú Thị",
+      "source_refs": [
+        {
+          "source_id": "community_reconciliation",
+          "locator": "Sheet1, row 195"
+        }
+      ],
+      "status": "NO_SAME_CODE_2025_CANDIDATE"
+    },
+    {
+      "code_candidate": "00574",
+      "name": "Xã Đông Dư",
+      "source_refs": [
+        {
+          "source_id": "community_reconciliation",
+          "locator": "Sheet1, row 200"
+        }
+      ],
+      "status": "NO_SAME_CODE_2025_CANDIDATE"
+    },
+    {
+      "code_candidate": "00586",
+      "name": "Xã Kim Lan",
+      "source_refs": [
+        {
+          "source_id": "community_reconciliation",
+          "locator": "Sheet1, row 204"
+        }
+      ],
+      "status": "NO_SAME_CODE_2025_CANDIDATE"
+    },
+    {
+      "code_candidate": "09001",
+      "name": "Xã Vạn Yên",
+      "source_refs": [
+        {
+          "source_id": "community_reconciliation",
+          "locator": "Sheet1, row 255"
+        }
+      ],
+      "status": "NO_SAME_CODE_2025_CANDIDATE"
+    },
+    {
+      "code_candidate": "09547",
+      "name": "Phường Yết Kiêu",
+      "source_refs": [
+        {
+          "source_id": "community_reconciliation",
+          "locator": "Sheet1, row 267"
+        }
+      ],
+      "status": "NO_SAME_CODE_2025_CANDIDATE"
+    },
+    {
+      "code_candidate": "09550",
+      "name": "Phường Quang Trung",
+      "source_refs": [
+        {
+          "source_id": "community_reconciliation",
+          "locator": "Sheet1, row 268"
+        }
+      ],
+      "status": "NO_SAME_CODE_2025_CANDIDATE"
+    },
+    {
+      "code_candidate": "09580",
+      "name": "Phường Ngô Quyền",
+      "source_refs": [
+        {
+          "source_id": "community_reconciliation",
+          "locator": "Sheet1, row 282"
+        }
+      ],
+      "status": "NO_SAME_CODE_2025_CANDIDATE"
+    },
+    {
+      "code_candidate": "09583",
+      "name": "Phường Quang Trung",
+      "source_refs": [
+        {
+          "source_id": "community_reconciliation",
+          "locator": "Sheet1, row 283"
+        }
+      ],
+      "status": "NO_SAME_CODE_2025_CANDIDATE"
+    },
+    {
+      "code_candidate": "09631",
+      "name": "Xã Tản Hồng",
+      "source_refs": [
+        {
+          "source_id": "community_reconciliation",
+          "locator": "Sheet1, row 298"
+        }
+      ],
+      "status": "NO_SAME_CODE_2025_CANDIDATE"
+    },
+    {
+      "code_candidate": "09637",
+      "name": "Xã Châu Sơn",
+      "source_refs": [
+        {
+          "source_id": "community_reconciliation",
+          "locator": "Sheet1, row 300"
+        }
+      ],
+      "status": "NO_SAME_CODE_2025_CANDIDATE"
+    },
+    {
+      "code_candidate": "09718",
+      "name": "Xã Vân Hà",
+      "source_refs": [
+        {
+          "source_id": "community_reconciliation",
+          "locator": "Sheet1, row 327"
+        }
+      ],
+      "status": "NO_SAME_CODE_2025_CANDIDATE"
+    },
+    {
+      "code_candidate": "09748",
+      "name": "Xã Thượng Cốc",
+      "source_refs": [
+        {
+          "source_id": "community_reconciliation",
+          "locator": "Sheet1, row 335"
+        }
+      ],
+      "status": "NO_SAME_CODE_2025_CANDIDATE"
+    },
+    {
+      "code_candidate": "09754",
+      "name": "Xã Tích Giang",
+      "source_refs": [
+        {
+          "source_id": "community_reconciliation",
+          "locator": "Sheet1, row 337"
+        }
+      ],
+      "status": "NO_SAME_CODE_2025_CANDIDATE"
+    },
+    {
+      "code_candidate": "09901",
+      "name": "Xã Phượng Cách",
+      "source_refs": [
+        {
+          "source_id": "community_reconciliation",
+          "locator": "Sheet1, row 386"
+        }
+      ],
+      "status": "NO_SAME_CODE_2025_CANDIDATE"
+    },
+    {
+      "code_candidate": "09913",
+      "name": "Xã Liệp Tuyết",
+      "source_refs": [
+        {
+          "source_id": "community_reconciliation",
+          "locator": "Sheet1, row 390"
+        }
+      ],
+      "status": "NO_SAME_CODE_2025_CANDIDATE"
+    },
+    {
+      "code_candidate": "09937",
+      "name": "Xã Đại Thành",
+      "source_refs": [
+        {
+          "source_id": "community_reconciliation",
+          "locator": "Sheet1, row 398"
+        }
+      ],
+      "status": "NO_SAME_CODE_2025_CANDIDATE"
+    },
+    {
+      "code_candidate": "09946",
+      "name": "Xã Tân Hòa",
+      "source_refs": [
+        {
+          "source_id": "community_reconciliation",
+          "locator": "Sheet1, row 401"
+        }
+      ],
+      "status": "NO_SAME_CODE_2025_CANDIDATE"
+    },
+    {
+      "code_candidate": "09979",
+      "name": "Xã Dị Nậu",
+      "source_refs": [
+        {
+          "source_id": "community_reconciliation",
+          "locator": "Sheet1, row 415"
+        }
+      ],
+      "status": "NO_SAME_CODE_2025_CANDIDATE"
+    },
+    {
+      "code_candidate": "09985",
+      "name": "Xã Chàng Sơn",
+      "source_refs": [
+        {
+          "source_id": "community_reconciliation",
+          "locator": "Sheet1, row 417"
+        }
+      ],
+      "status": "NO_SAME_CODE_2025_CANDIDATE"
+    },
+    {
+      "code_candidate": "09994",
+      "name": "Xã Hữu Bằng",
+      "source_refs": [
+        {
+          "source_id": "community_reconciliation",
+          "locator": "Sheet1, row 420"
+        }
+      ],
+      "status": "NO_SAME_CODE_2025_CANDIDATE"
+    },
+    {
+      "code_candidate": "10093",
+      "name": "Xã Hồng Phong",
+      "source_refs": [
+        {
+          "source_id": "community_reconciliation",
+          "locator": "Sheet1, row 452"
+        }
+      ],
+      "status": "NO_SAME_CODE_2025_CANDIDATE"
+    },
+    {
+      "code_candidate": "10111",
+      "name": "Xã Phú Nam An",
+      "source_refs": [
+        {
+          "source_id": "community_reconciliation",
+          "locator": "Sheet1, row 458"
+        }
+      ],
+      "status": "NO_SAME_CODE_2025_CANDIDATE"
+    },
+    {
+      "code_candidate": "10177",
+      "name": "Xã Xuân Dương",
+      "source_refs": [
+        {
+          "source_id": "community_reconciliation",
+          "locator": "Sheet1, row 478"
+        }
+      ],
+      "status": "NO_SAME_CODE_2025_CANDIDATE"
+    },
+    {
+      "code_candidate": "10228",
+      "name": "Xã Thư Phú",
+      "source_refs": [
+        {
+          "source_id": "community_reconciliation",
+          "locator": "Sheet1, row 495"
+        }
+      ],
+      "status": "NO_SAME_CODE_2025_CANDIDATE"
+    },
+    {
+      "code_candidate": "10252",
+      "name": "Xã Thống Nhất",
+      "source_refs": [
+        {
+          "source_id": "community_reconciliation",
+          "locator": "Sheet1, row 503"
+        }
+      ],
+      "status": "NO_SAME_CODE_2025_CANDIDATE"
+    },
+    {
+      "code_candidate": "10288",
+      "name": "Xã Tri Trung",
+      "source_refs": [
+        {
+          "source_id": "community_reconciliation",
+          "locator": "Sheet1, row 514"
+        }
+      ],
+      "status": "NO_SAME_CODE_2025_CANDIDATE"
+    },
+    {
+      "code_candidate": "10297",
+      "name": "Xã Văn Hoàng",
+      "source_refs": [
+        {
+          "source_id": "community_reconciliation",
+          "locator": "Sheet1, row 517"
+        }
+      ],
+      "status": "NO_SAME_CODE_2025_CANDIDATE"
+    },
+    {
+      "code_candidate": "10306",
+      "name": "Xã Quang Trung",
+      "source_refs": [
+        {
+          "source_id": "community_reconciliation",
+          "locator": "Sheet1, row 520"
+        }
+      ],
+      "status": "NO_SAME_CODE_2025_CANDIDATE"
+    },
+    {
+      "code_candidate": "10309",
+      "name": "Xã Nam Phong",
+      "source_refs": [
+        {
+          "source_id": "community_reconciliation",
+          "locator": "Sheet1, row 521"
+        }
+      ],
+      "status": "NO_SAME_CODE_2025_CANDIDATE"
+    },
+    {
+      "code_candidate": "10357",
+      "name": "Xã Viên An",
+      "source_refs": [
+        {
+          "source_id": "community_reconciliation",
+          "locator": "Sheet1, row 537"
+        }
+      ],
+      "status": "NO_SAME_CODE_2025_CANDIDATE"
+    },
+    {
+      "code_candidate": "10360",
+      "name": "Xã Viên Nội",
+      "source_refs": [
+        {
+          "source_id": "community_reconciliation",
+          "locator": "Sheet1, row 538"
+        }
+      ],
+      "status": "NO_SAME_CODE_2025_CANDIDATE"
+    },
+    {
+      "code_candidate": "10372",
+      "name": "Xã Cao Thành",
+      "source_refs": [
+        {
+          "source_id": "community_reconciliation",
+          "locator": "Sheet1, row 542"
+        }
+      ],
+      "status": "NO_SAME_CODE_2025_CANDIDATE"
+    },
+    {
+      "code_candidate": "10381",
+      "name": "Xã Đồng Tiến",
+      "source_refs": [
+        {
+          "source_id": "community_reconciliation",
+          "locator": "Sheet1, row 545"
+        }
+      ],
+      "status": "NO_SAME_CODE_2025_CANDIDATE"
+    },
+    {
+      "code_candidate": "10405",
+      "name": "Xã Hòa Xá",
+      "source_refs": [
+        {
+          "source_id": "community_reconciliation",
+          "locator": "Sheet1, row 553"
+        }
+      ],
+      "status": "NO_SAME_CODE_2025_CANDIDATE"
+    },
+    {
+      "code_candidate": "10408",
+      "name": "Xã Trầm Lộng",
+      "source_refs": [
+        {
+          "source_id": "community_reconciliation",
+          "locator": "Sheet1, row 554"
+        }
+      ],
+      "status": "NO_SAME_CODE_2025_CANDIDATE"
+    },
+    {
+      "code_candidate": "10414",
+      "name": "Xã Hòa Nam",
+      "source_refs": [
+        {
+          "source_id": "community_reconciliation",
+          "locator": "Sheet1, row 556"
+        }
+      ],
+      "status": "NO_SAME_CODE_2025_CANDIDATE"
+    },
+    {
+      "code_candidate": "10420",
+      "name": "Xã Đội Bình",
+      "source_refs": [
+        {
+          "source_id": "community_reconciliation",
+          "locator": "Sheet1, row 558"
+        }
+      ],
+      "status": "NO_SAME_CODE_2025_CANDIDATE"
+    },
+    {
+      "code_candidate": "10438",
+      "name": "Xã Hồng Quang",
+      "source_refs": [
+        {
+          "source_id": "community_reconciliation",
+          "locator": "Sheet1, row 564"
+        }
+      ],
+      "status": "NO_SAME_CODE_2025_CANDIDATE"
+    },
+    {
+      "code_candidate": "10456",
+      "name": "Xã Mỹ Thành",
+      "source_refs": [
+        {
+          "source_id": "community_reconciliation",
+          "locator": "Sheet1, row 570"
+        }
+      ],
+      "status": "NO_SAME_CODE_2025_CANDIDATE"
+    },
+    {
+      "code_candidate": "10486",
+      "name": "Xã Đốc Tín",
+      "source_refs": [
+        {
+          "source_id": "community_reconciliation",
+          "locator": "Sheet1, row 580"
+        }
+      ],
+      "status": "NO_SAME_CODE_2025_CANDIDATE"
+    }
+  ]
+}

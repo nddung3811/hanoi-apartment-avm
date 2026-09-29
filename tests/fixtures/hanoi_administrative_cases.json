@@ -1,0 +1,40 @@
+{
+  "cases": [
+    {
+      "old_name": "Phường Hàng Bạc",
+      "expected_status": "UNIQUE",
+      "expected_target_codes": ["00070"],
+      "source": "1656/NQ-UBTVQH15, Điều 1 khoản 1"
+    },
+    {
+      "old_name": "Phường Hàng Bài",
+      "expected_status": "UNIQUE",
+      "expected_target_codes": ["00082"],
+      "source": "1656/NQ-UBTVQH15, Điều 1 khoản 2"
+    },
+    {
+      "old_name": "Phường Quán Thánh",
+      "expected_status": "UNIQUE",
+      "expected_target_codes": ["00004"],
+      "source": "1656/NQ-UBTVQH15, Điều 1 khoản 3"
+    },
+    {
+      "old_name": "Phường Khâm Thiên",
+      "expected_status": "UNIQUE",
+      "expected_target_codes": ["00226"],
+      "source": "1656/NQ-UBTVQH15, Điều 1 khoản 11"
+    },
+    {
+      "old_name": "Phường Cửa Nam",
+      "expected_status": "AMBIGUOUS_SPLIT",
+      "expected_target_codes": ["00070", "00082", "00004", "00226"],
+      "source": "1656/NQ-UBTVQH15, Điều 1 khoản 1, 2, 3, 11"
+    },
+    {
+      "old_name": "Thành phố Hà Nội",
+      "expected_status": "UNIQUE",
+      "expected_target_codes": ["01"],
+      "source": "19/2025/QĐ-TTg, Phụ lục I; NSO 2024"
+    }
+  ]
+}

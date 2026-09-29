@@ -1,0 +1,140 @@
+{
+  "registry_version": "hanoi-official-conversion-v1",
+  "schema_version": "vn-administrative-source-registry-v1",
+  "sources": [
+    {
+      "affected_levels": [
+        "ward"
+      ],
+      "document_id": "1286/NQ-UBTVQH15",
+      "effective_date": "2025-01-01",
+      "extraction_status": "REFERENCE_ONLY",
+      "geographic_scope": [
+        "VN-01"
+      ],
+      "issuing_authority": "Ủy ban Thường vụ Quốc hội",
+      "kind": "OFFICIAL",
+      "local_raw_path": "data/external/hanoi_administrative/1286_nq_official_20260923.html",
+      "parser_version": "resolution-text-v0.2",
+      "sha256": "a256995d9668d821bdab906af5ae8c3b073c5a6c8706abe13a5852c8c1afc1c4",
+      "source_id": "nq1286",
+      "title": "Hà Nội 2024 ward rearrangement",
+      "url": "https://xaydungchinhsach.chinhphu.vn/nghi-quyet-so-1286-nq-ubtvqh15-ve-viec-sap-xep-don-vi-hanh-chinh-cap-xa-cua-thanh-pho-ha-noi-119241122151657096.htm"
+    },
+    {
+      "affected_levels": [
+        "ward"
+      ],
+      "document_id": "1656/NQ-UBTVQH15",
+      "effective_date": "2025-07-01",
+      "extraction_status": "PARSED",
+      "geographic_scope": [
+        "VN-01"
+      ],
+      "issuing_authority": "Ủy ban Thường vụ Quốc hội",
+      "kind": "OFFICIAL",
+      "local_raw_path": "data/external/hanoi_administrative/1656_nq_official_20260923.html",
+      "parser_version": "resolution-text-v0.2",
+      "sha256": "cacc2ad49ec745048cb6c9a00d27cd91d2488fe6d90356a20821a0573960ea69",
+      "source_id": "nq1656",
+      "title": "Hà Nội 2025 ward rearrangement",
+      "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-quyet-so-1656-nq-ubtvqh15-sap-xep-cac-dvhc-cap-xa-cua-thanh-pho-ha-noi-nam-2025-119250616192433872.htm"
+    },
+    {
+      "affected_levels": [
+        "ward"
+      ],
+      "document_id": "1027/CTK-CSCL",
+      "effective_date": "2025-07-01",
+      "extraction_status": "PARSED",
+      "geographic_scope": [
+        "VN"
+      ],
+      "issuing_authority": "Cục Thống kê",
+      "kind": "OFFICIAL",
+      "local_raw_path": "data/external/hanoi_administrative/nso_1027_current_codes_20260923.pdf",
+      "parser_version": "pdf-table-v0.2",
+      "sha256": "1ca4219efc16b50e1eb096cbbc0913be56d376956b4b972b53ec7075a25c7b33",
+      "source_id": "nso1027",
+      "title": "Danh sách và mã số đơn vị hành chính cấp xã",
+      "url": "https://www.nso.gov.vn/wp-content/uploads/2025/06/Danh-sach-va-ma-so-cac-don-vi-hanh-chinh-cap-xa.pdf"
+    },
+    {
+      "affected_levels": [
+        "ward"
+      ],
+      "document_id": "vietnam-address-kit/conversion-table",
+      "effective_date": "2025-07-01",
+      "extraction_status": "PARSED",
+      "geographic_scope": [
+        "VN"
+      ],
+      "issuing_authority": "Community mirror",
+      "kind": "COMMUNITY_MIRROR",
+      "local_raw_path": "data/external/hanoi_administrative/community_conversion_candidate_20260923.xlsx",
+      "parser_version": "xlsx-v0.2",
+      "sha256": "213966723785859dedd7c88965d6f12f8c3c508c91796e003804cf60a1054fc2",
+      "source_id": "community_conversion",
+      "title": "Community conversion candidate table",
+      "url": "https://raw.githubusercontent.com/zindont/vietnam-address-kit/main/data/source/conversion-table.xlsx"
+    },
+    {
+      "affected_levels": [
+        "ward"
+      ],
+      "document_id": "vietnam-address-kit/doi-chieu-2024-09-01",
+      "effective_date": null,
+      "extraction_status": "PARSED",
+      "geographic_scope": [
+        "VN"
+      ],
+      "issuing_authority": "Community mirror",
+      "kind": "COMMUNITY_MIRROR",
+      "local_raw_path": "data/external/hanoi_administrative/community_2024_09_reconciliation_candidate_20260923.xls",
+      "parser_version": "xls-v0.2",
+      "sha256": "d4d46d64ebd578f620de0288b58d563ef7639433b73903f9de3a7fd1f324f601",
+      "source_id": "community_reconciliation",
+      "title": "Community 2024 candidate catalog",
+      "url": "https://raw.githubusercontent.com/zindont/vietnam-address-kit/main/data/source/doi-chieu-2024-09-01.xls"
+    },
+    {
+      "affected_levels": [
+        "province",
+        "ward"
+      ],
+      "document_id": "19/2025/QĐ-TTg",
+      "effective_date": "2025-07-01",
+      "extraction_status": "REFERENCE_ONLY",
+      "geographic_scope": [
+        "VN"
+      ],
+      "issuing_authority": "Thủ tướng Chính phủ",
+      "kind": "OFFICIAL",
+      "local_raw_path": "data/external/hanoi_administrative/19ttg_official_20260923.pdf",
+      "parser_version": "not-parsed-v0.2",
+      "sha256": "2fd391335947affbfb86fa2b9438f0fdca90694e80887e205266542c3236aea1",
+      "source_id": "qd19",
+      "title": "Danh mục và mã số các đơn vị hành chính Việt Nam",
+      "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/7/19ttg.signed.pdf"
+    },
+    {
+      "affected_levels": [
+        "ward"
+      ],
+      "document_id": "NSO-BangChuyendoiDVHCmoi_cu-final",
+      "effective_date": "2025-07-01",
+      "extraction_status": "PARSED",
+      "geographic_scope": [
+        "VN"
+      ],
+      "issuing_authority": "Cục Thống kê",
+      "kind": "OFFICIAL",
+      "local_raw_path": "data/external/hanoi_administrative/nso_conversion_official_20260924.xlsx",
+      "parser_version": "xlsx-official-conversion-v1",
+      "sha256": "213966723785859dedd7c88965d6f12f8c3c508c91796e003804cf60a1054fc2",
+      "source_id": "nso_conversion_2025",
+      "title": "Bảng chuyển đổi đơn vị hành chính mới - cũ",
+      "url": "https://danhmuchanhchinh.nso.gov.vn/TAPTIN/BangChuyendoi%C4%90VHCmoi_cu_final.xlsx"
+    }
+  ]
+}

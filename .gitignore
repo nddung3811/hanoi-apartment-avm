@@ -62,5 +62,10 @@ checkpoints/
 *.joblib
 *.onnx
 
+# Local assistant and presentation workspaces
+.agents/
+.codex/
+.chart-data-*/
+
 # Compressed research data bundles stay private.
 *.zip

@@ -1,0 +1,36 @@
+{
+  "ambiguous_intermediate_units": 199,
+  "community_mirror_byte_identical": true,
+  "conflict_old_codes": [
+    "00553",
+    "00556"
+  ],
+  "current_units": 126,
+  "dataset_version": "hanoi-2025-07-01-official-conversion-v1-temporal",
+  "hanoi_source_rows": 795,
+  "intermediate_units": 526,
+  "official_source_sha256": "213966723785859dedd7c88965d6f12f8c3c508c91796e003804cf60a1054fc2",
+  "official_source_url": "https://danhmuchanhchinh.nso.gov.vn/TAPTIN/BangChuyendoi%C4%90VHCmoi_cu_final.xlsx",
+  "officially_verified_intermediate_codes": 524,
+  "old_2024_units": 579,
+  "old_2024_verified_codes": 0,
+  "production_ready": false,
+  "quarantined_rows": [
+    426
+  ],
+  "quarantined_source_claims": [
+    {
+      "claimed_old_code": "00553",
+      "claimed_old_name": "Xã Đặng Xá",
+      "existing_name_for_code": "Xã Cổ Bi",
+      "new_id": "new-ward-00562",
+      "reason": "SAME_CANDIDATE_CODE_DIFFERENT_OLD_NAME",
+      "source_row": 426
+    }
+  ],
+  "relation_verification": {
+    "CANDIDATE": 4,
+    "OFFICIAL_TEXT_VERIFIED": 790
+  },
+  "schema_version": "vn-admin-official-conversion-audit-v1"
+}

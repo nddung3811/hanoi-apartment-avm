@@ -1,0 +1,16 @@
+{
+  "artifact_sha256": {
+    "derived/coverage_v1.json": "c3d89285cda47dee863811a5d411289c09dfa1d84f3e4c467592887ca09a0490",
+    "derived/official_conversion_audit_v1.json": "c749a940280ada62cb4a21a0f1872a836225bb3e73bddfe0fcceaeb9a0c14273",
+    "relations/vn-01_2025_01_01_to_2025_07_01.json": "ee45148fec3b0a8da4ce4657414716b03f5c88173eb5eb6a239e849ee0df6259",
+    "sources/historical_province_scope_names_v1.json": "cf62c86fd6087b178a2f4d467f3bb7ed8b75a96d10f715d0ff6598ff7cc59c37",
+    "sources/registry_v1.json": "4b959e9df48a8625018b9cc8c862ba6a158c22dab86eb9b3d9284abff91cbddb",
+    "units/vn-01_2024_09_01.json": "3be6556a3a0248324f31706963ce952e0033693d22f0bea42822e64890079619",
+    "units/vn-01_2025_01_01.json": "2d70db6df8958d452382f4ae6a53f51da79cea09b0263c1e3d069f1d52c38bc3",
+    "units/vn-01_2025_07_01.json": "47a2d0ef583204cb681d0e690beda4ea7f6069862eaa59f187a9e4fdfbdca472"
+  },
+  "dataset_version": "hanoi-2025-07-01-official-conversion-v1-temporal",
+  "normalized_input_sha256": "f798514d36c067678e46ff9e2710460cbb3a544793019671f039c747d6abf030",
+  "schema_version": "vn-admin-reference-manifest-v1",
+  "source_registry_version": "hanoi-official-conversion-v1"
+}

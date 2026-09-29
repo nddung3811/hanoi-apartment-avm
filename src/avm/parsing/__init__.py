@@ -1,5 +1,12 @@
 """Replayable semantic parsing for stored listing snapshots."""
 
+from avm.parsing.batdongsan import (
+    PARSER_VERSION as BATDONGSAN_DETAIL_PARSER_VERSION,
+)
+from avm.parsing.batdongsan import (
+    BatdongsanDetailParser,
+    BatdongsanDetailRecord,
+)
 from avm.parsing.detail_features import (
     DETAIL_FEATURE_PARSER_VERSION,
     DetailFeatureInput,
@@ -21,6 +28,9 @@ from avm.parsing.mogi_cards import (
 
 __all__ = [
     "AreaSemantics",
+    "BATDONGSAN_DETAIL_PARSER_VERSION",
+    "BatdongsanDetailParser",
+    "BatdongsanDetailRecord",
     "ComparisonResult",
     "ListingSemanticClass",
     "ParsedListing",

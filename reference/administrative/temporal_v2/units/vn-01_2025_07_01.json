@@ -1,0 +1,3417 @@
+{
+  "dataset_version": "hanoi-2025-07-01-official-conversion-v1-temporal",
+  "epoch": {
+    "geographic_scope": "VN-01",
+    "id": "2025-07-01",
+    "valid_from": "2025-07-01",
+    "valid_to": null,
+    "validity_basis": "LEGAL_EFFECTIVE"
+  },
+  "normalized_input_sha256": "f798514d36c067678e46ff9e2710460cbb3a544793019671f039c747d6abf030",
+  "province_context": "01",
+  "schema_version": "vn-administrative-temporal-graph-v1",
+  "units": [
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-870ef8435a8f7c538c08",
+      "legacy_id": "new-ward-00070",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Phường Hoàn Kiếm",
+      "name_key": "hoan kiem",
+      "official_code": "00070",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 1, STT 1",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 1",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-05f6e4832e9676ecc909",
+      "legacy_id": "new-ward-00082",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Phường Cửa Nam",
+      "name_key": "cua nam",
+      "official_code": "00082",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 1, STT 2",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 2",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-34a5308b09a1546a2f78",
+      "legacy_id": "new-ward-00004",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Phường Ba Đình",
+      "name_key": "ba dinh",
+      "official_code": "00004",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 1, STT 3",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 3",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-9580f5a5e9fba2c3c141",
+      "legacy_id": "new-ward-00008",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Phường Ngọc Hà",
+      "name_key": "ngoc ha",
+      "official_code": "00008",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 1, STT 4",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 4",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-2b4297dded193d1e564a",
+      "legacy_id": "new-ward-00025",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Phường Giảng Võ",
+      "name_key": "giang vo",
+      "official_code": "00025",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 1, STT 5",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 5",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-b48a329a09927ad57951",
+      "legacy_id": "new-ward-00256",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Phường Hai Bà Trưng",
+      "name_key": "hai ba trung",
+      "official_code": "00256",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 1, STT 6",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 6",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-bfbf92624e0685c3ad4c",
+      "legacy_id": "new-ward-00283",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Phường Vĩnh Tuy",
+      "name_key": "vinh tuy",
+      "official_code": "00283",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 1, STT 7",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 7",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-1a8ed5aa241d64ddd36b",
+      "legacy_id": "new-ward-00292",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Phường Bạch Mai",
+      "name_key": "bach mai",
+      "official_code": "00292",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 1, STT 8",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 8",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-0d754c7910ae9f201b4d",
+      "legacy_id": "new-ward-00235",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Phường Đống Đa",
+      "name_key": "dong da",
+      "official_code": "00235",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 1, STT 9",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 9",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-fb9b9936bb33035ebd2b",
+      "legacy_id": "new-ward-00229",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Phường Kim Liên",
+      "name_key": "kim lien",
+      "official_code": "00229",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 1, STT 10",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 10",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-b014f04ffbf08db25dad",
+      "legacy_id": "new-ward-00226",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Phường Văn Miếu - Quốc Tử Giám",
+      "name_key": "van mieu quoc tu giam",
+      "official_code": "00226",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 1, STT 11",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 11",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-2fbb82e10de0bf0cee28",
+      "legacy_id": "new-ward-00199",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Phường Láng",
+      "name_key": "lang",
+      "official_code": "00199",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 1, STT 12",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 12",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-bdc0e4c58a1d48a09d74",
+      "legacy_id": "new-ward-00190",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Phường Ô Chợ Dừa",
+      "name_key": "o cho dua",
+      "official_code": "00190",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 1, STT 13",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 13",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-960d96c6756545ebc03c",
+      "legacy_id": "new-ward-00097",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Phường Hồng Hà",
+      "name_key": "hong ha",
+      "official_code": "00097",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 1, STT 14",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 14",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-2b066b2abaf0b2d241cd",
+      "legacy_id": "new-ward-00328",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Phường Lĩnh Nam",
+      "name_key": "linh nam",
+      "official_code": "00328",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 1, STT 15",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 15",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-da8c84a926f666a849fd",
+      "legacy_id": "new-ward-00331",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Phường Hoàng Mai",
+      "name_key": "hoang mai",
+      "official_code": "00331",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 1, STT 16",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 16",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-1b1a39c02c62bcdff3f4",
+      "legacy_id": "new-ward-00301",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Phường Vĩnh Hưng",
+      "name_key": "vinh hung",
+      "official_code": "00301",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 1, STT 17",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 17",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-9c5ada5462f5ab3c77b6",
+      "legacy_id": "new-ward-00322",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Phường Tương Mai",
+      "name_key": "tuong mai",
+      "official_code": "00322",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 1, STT 18",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 18",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-ccd7cfb6c8bdd6ca1790",
+      "legacy_id": "new-ward-00316",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Phường Định Công",
+      "name_key": "dinh cong",
+      "official_code": "00316",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 1, STT 19",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 19",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-55f0d2109521e1e11fb7",
+      "legacy_id": "new-ward-00337",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Phường Hoàng Liệt",
+      "name_key": "hoang liet",
+      "official_code": "00337",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 1, STT 20",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 20",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-b91a29c47ac4c7a752b8",
+      "legacy_id": "new-ward-00340",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Phường Yên Sở",
+      "name_key": "yen so",
+      "official_code": "00340",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 1, STT 21",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 21",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-1b8b439f1877e3d4726e",
+      "legacy_id": "new-ward-00367",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Phường Thanh Xuân",
+      "name_key": "thanh xuan",
+      "official_code": "00367",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 1, STT 22",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 22",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-6223a8e0130d87ef40e5",
+      "legacy_id": "new-ward-00364",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Phường Khương Đình",
+      "name_key": "khuong dinh",
+      "official_code": "00364",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 1, STT 23",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 23",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-0c75ea921bc60bd79693",
+      "legacy_id": "new-ward-00352",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Phường Phương Liệt",
+      "name_key": "phuong liet",
+      "official_code": "00352",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 1, STT 24",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 24",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-25cbc9631c07a5f32c97",
+      "legacy_id": "new-ward-00166",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Phường Cầu Giấy",
+      "name_key": "cau giay",
+      "official_code": "00166",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 1, STT 25",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 25",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-cff681afc9ae4f37429d",
+      "legacy_id": "new-ward-00160",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Phường Nghĩa Đô",
+      "name_key": "nghia do",
+      "official_code": "00160",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 1, STT 26",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 26",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-79d695908708af886712",
+      "legacy_id": "new-ward-00175",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Phường Yên Hòa",
+      "name_key": "yen hoa",
+      "official_code": "00175",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 2, STT 27",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 27",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-4a937d84551d54bf6dd4",
+      "legacy_id": "new-ward-00103",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Phường Tây Hồ",
+      "name_key": "tay ho",
+      "official_code": "00103",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 2, STT 28",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 28",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-edd5336473d897325765",
+      "legacy_id": "new-ward-00091",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Phường Phú Thượng",
+      "name_key": "phu thuong",
+      "official_code": "00091",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 2, STT 29",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 29",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-ca81c74853851fa96bb6",
+      "legacy_id": "new-ward-00613",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Phường Tây Tựu",
+      "name_key": "tay tuu",
+      "official_code": "00613",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 2, STT 30",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 30",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-e8dcfd99b5210918fe88",
+      "legacy_id": "new-ward-00619",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Phường Phú Diễn",
+      "name_key": "phu dien",
+      "official_code": "00619",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 2, STT 31",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 31",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-8cb33f1e30f8ba19fc16",
+      "legacy_id": "new-ward-00611",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Phường Xuân Đỉnh",
+      "name_key": "xuan dinh",
+      "official_code": "00611",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 2, STT 32",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 32",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-c71a7d4eee9d525249b6",
+      "legacy_id": "new-ward-00602",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Phường Đông Ngạc",
+      "name_key": "dong ngac",
+      "official_code": "00602",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 2, STT 33",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 33",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-7b5457c8666766f26253",
+      "legacy_id": "new-ward-00598",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Phường Thượng Cát",
+      "name_key": "thuong cat",
+      "official_code": "00598",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 2, STT 34",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 34",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-68965b2d4e0be8fd03d5",
+      "legacy_id": "new-ward-00592",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Phường Từ Liêm",
+      "name_key": "tu liem",
+      "official_code": "00592",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 2, STT 35",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 35",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-a9943c5c99149e5b8958",
+      "legacy_id": "new-ward-00622",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Phường Xuân Phương",
+      "name_key": "xuan phuong",
+      "official_code": "00622",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 2, STT 36",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 36",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-e478a9511df8a6ffa9bd",
+      "legacy_id": "new-ward-00634",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Phường Tây Mỗ",
+      "name_key": "tay mo",
+      "official_code": "00634",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 2, STT 37",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 37",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-c1bfa91202d7c11d5b2d",
+      "legacy_id": "new-ward-00637",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Phường Đại Mỗ",
+      "name_key": "dai mo",
+      "official_code": "00637",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 2, STT 38",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 38",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-4f34a039b52d31fea2e8",
+      "legacy_id": "new-ward-00145",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Phường Long Biên",
+      "name_key": "long bien",
+      "official_code": "00145",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 2, STT 39",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 39",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-8a74d9dc5ad54a0715f0",
+      "legacy_id": "new-ward-00118",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Phường Bồ Đề",
+      "name_key": "bo de",
+      "official_code": "00118",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 2, STT 40",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 40",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-8a44b4b20751a2ea2f9c",
+      "legacy_id": "new-ward-00127",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Phường Việt Hưng",
+      "name_key": "viet hung",
+      "official_code": "00127",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 2, STT 41",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 41",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-ec3dde8da8125142e8dc",
+      "legacy_id": "new-ward-00136",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Phường Phúc Lợi",
+      "name_key": "phuc loi",
+      "official_code": "00136",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 2, STT 42",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 42",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-7818ba31584fb48e4de3",
+      "legacy_id": "new-ward-09556",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Phường Hà Đông",
+      "name_key": "ha dong",
+      "official_code": "09556",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 2, STT 43",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 43",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-6f730d4c62ac69639d12",
+      "legacy_id": "new-ward-09886",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Phường Dương Nội",
+      "name_key": "duong noi",
+      "official_code": "09886",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 2, STT 44",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 44",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-69d61fe62f04c87eb558",
+      "legacy_id": "new-ward-09562",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Phường Yên Nghĩa",
+      "name_key": "yen nghia",
+      "official_code": "09562",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 2, STT 45",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 45",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-6007737fbc215d5efbb4",
+      "legacy_id": "new-ward-09568",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Phường Phú Lương",
+      "name_key": "phu luong",
+      "official_code": "09568",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 2, STT 46",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 46",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-d4527945c175ff5d517c",
+      "legacy_id": "new-ward-09552",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Phường Kiến Hưng",
+      "name_key": "kien hung",
+      "official_code": "09552",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 2, STT 47",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 47",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-18bb2cb429994cca23fc",
+      "legacy_id": "new-ward-00640",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Xã Thanh Trì",
+      "name_key": "thanh tri",
+      "official_code": "00640",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 2, STT 48",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 52",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-596e694c536f0628dc9b",
+      "legacy_id": "new-ward-00664",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Xã Đại Thanh",
+      "name_key": "dai thanh",
+      "official_code": "00664",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 2, STT 49",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 53",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-2041cb816f527dfdbf24",
+      "legacy_id": "new-ward-00685",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Xã Nam Phù",
+      "name_key": "nam phu",
+      "official_code": "00685",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 2, STT 50",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 54",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-28b62e810ef4a4a4d3be",
+      "legacy_id": "new-ward-00679",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Xã Ngọc Hồi",
+      "name_key": "ngoc hoi",
+      "official_code": "00679",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 2, STT 51",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 55",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-1f76be335bb74a15c398",
+      "legacy_id": "new-ward-00643",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Phường Thanh Liệt",
+      "name_key": "thanh liet",
+      "official_code": "00643",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 2, STT 52",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 48",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-e62048438fedbbbd6ca8",
+      "legacy_id": "new-ward-10231",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Xã Thượng Phúc",
+      "name_key": "thuong phuc",
+      "official_code": "10231",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 2, STT 53",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 56",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-67488bc41b8829d87b3c",
+      "legacy_id": "new-ward-10183",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Xã Thường Tín",
+      "name_key": "thuong tin",
+      "official_code": "10183",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 2, STT 54",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 57",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-855174f0d9a394e702d9",
+      "legacy_id": "new-ward-10237",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Xã Chương Dương",
+      "name_key": "chuong duong",
+      "official_code": "10237",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 2, STT 55",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 58",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-aafb46b477b3e093ff52",
+      "legacy_id": "new-ward-10210",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Xã Hồng Vân",
+      "name_key": "hong van",
+      "official_code": "10210",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 2, STT 56",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 59",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-2cb682580245f17f1622",
+      "legacy_id": "new-ward-10273",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Xã Phú Xuyên",
+      "name_key": "phu xuyen",
+      "official_code": "10273",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 3, STT 57",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 60",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-0c5b8a499e1522074a91",
+      "legacy_id": "new-ward-10279",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Xã Phượng Dực",
+      "name_key": "phuong duc",
+      "official_code": "10279",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 3, STT 58",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 61",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-d9b1ba8c0e2834fa27aa",
+      "legacy_id": "new-ward-10330",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Xã Chuyên Mỹ",
+      "name_key": "chuyen my",
+      "official_code": "10330",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 3, STT 59",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 62",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-2cd78ea84149566ed170",
+      "legacy_id": "new-ward-10342",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Xã Đại Xuyên",
+      "name_key": "dai xuyen",
+      "official_code": "10342",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 3, STT 60",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 63",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-0c92de2ad11b6b6094e9",
+      "legacy_id": "new-ward-10114",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Xã Thanh Oai",
+      "name_key": "thanh oai",
+      "official_code": "10114",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 3, STT 61",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 64",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-3b17f358bbdd85ce066d",
+      "legacy_id": "new-ward-10126",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Xã Bình Minh",
+      "name_key": "binh minh",
+      "official_code": "10126",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 3, STT 62",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 65",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-be131675e6167da7ce26",
+      "legacy_id": "new-ward-10144",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Xã Tam Hưng",
+      "name_key": "tam hung",
+      "official_code": "10144",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 3, STT 63",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 66",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-434643d02ead0941426d",
+      "legacy_id": "new-ward-10180",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Xã Dân Hòa",
+      "name_key": "dan hoa",
+      "official_code": "10180",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 3, STT 64",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 67",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-f38fadd601f4caaee360",
+      "legacy_id": "new-ward-10354",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Xã Vân Đình",
+      "name_key": "van dinh",
+      "official_code": "10354",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 3, STT 65",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 68",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-36286785d938d8992f7c",
+      "legacy_id": "new-ward-10369",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Xã Ứng Thiên",
+      "name_key": "ung thien",
+      "official_code": "10369",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 3, STT 66",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 69",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-14d4be37d978981c6a37",
+      "legacy_id": "new-ward-10417",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Xã Hòa Xá",
+      "name_key": "hoa xa",
+      "official_code": "10417",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 3, STT 67",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 70",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-49e028c5a7a04c384b3c",
+      "legacy_id": "new-ward-10402",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Xã Ứng Hòa",
+      "name_key": "ung hoa",
+      "official_code": "10402",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 3, STT 68",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 71",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-0adf465f5dac9d672280",
+      "legacy_id": "new-ward-10441",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Xã Mỹ Đức",
+      "name_key": "my duc",
+      "official_code": "10441",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 3, STT 69",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 72",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-075766e9741ad361b8a9",
+      "legacy_id": "new-ward-10465",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Xã Hồng Sơn",
+      "name_key": "hong son",
+      "official_code": "10465",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 3, STT 70",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 73",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-83c597f1cc6cf4b63057",
+      "legacy_id": "new-ward-10459",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Xã Phúc Sơn",
+      "name_key": "phuc son",
+      "official_code": "10459",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 3, STT 71",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 74",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-d478f54094f3c566ee50",
+      "legacy_id": "new-ward-10489",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Xã Hương Sơn",
+      "name_key": "huong son",
+      "official_code": "10489",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 3, STT 72",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 75",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-928875ef8bfb0e6689a3",
+      "legacy_id": "new-ward-10015",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Phường Chương Mỹ",
+      "name_key": "chuong my",
+      "official_code": "10015",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 3, STT 73",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 49",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-5556894c5f61f615c08e",
+      "legacy_id": "new-ward-10030",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Xã Phú Nghĩa",
+      "name_key": "phu nghia",
+      "official_code": "10030",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 3, STT 74",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 76",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-05c82b590ff7c17a77ce",
+      "legacy_id": "new-ward-10045",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Xã Xuân Mai",
+      "name_key": "xuan mai",
+      "official_code": "10045",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 3, STT 75",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 77",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-3e701f22851a0ee53565",
+      "legacy_id": "new-ward-10081",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Xã Trần Phú",
+      "name_key": "tran phu",
+      "official_code": "10081",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 3, STT 76",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 78",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-cffb6f6cbe6cf5bfa466",
+      "legacy_id": "new-ward-10096",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Xã Hòa Phú",
+      "name_key": "hoa phu",
+      "official_code": "10096",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 3, STT 77",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 79",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-b775a27a267790571ad7",
+      "legacy_id": "new-ward-10072",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Xã Quảng Bị",
+      "name_key": "quang bi",
+      "official_code": "10072",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 3, STT 78",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 80",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-152bac99cca94e886f82",
+      "legacy_id": "new-ward-09661",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Xã Minh Châu",
+      "name_key": "minh chau",
+      "official_code": "09661",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 3, STT 79",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 81",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-a000be9b5a8422d788a1",
+      "legacy_id": "new-ward-09619",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Xã Quảng Oai",
+      "name_key": "quang oai",
+      "official_code": "09619",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 3, STT 80",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 82",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-67227a89e9842629b17c",
+      "legacy_id": "new-ward-09664",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Xã Vật Lại",
+      "name_key": "vat lai",
+      "official_code": "09664",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 3, STT 81",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 83",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-dd81e0eea278305468b4",
+      "legacy_id": "new-ward-09634",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Xã Cổ Đô",
+      "name_key": "co do",
+      "official_code": "09634",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 3, STT 82",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 84",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-3f6f6835d942eb200659",
+      "legacy_id": "new-ward-09676",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Xã Bất Bạt",
+      "name_key": "bat bat",
+      "official_code": "09676",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 3, STT 83",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 85",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-30d232f5d827a99ae5a7",
+      "legacy_id": "new-ward-09694",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Xã Suối Hai",
+      "name_key": "suoi hai",
+      "official_code": "09694",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 3, STT 84",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 86",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-21b89985dfa4b9de09b9",
+      "legacy_id": "new-ward-09700",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Xã Ba Vì",
+      "name_key": "ba vi",
+      "official_code": "09700",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 3, STT 85",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 87",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-a69eb673e70f8c4b92de",
+      "legacy_id": "new-ward-09706",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Xã Yên Bài",
+      "name_key": "yen bai",
+      "official_code": "09706",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 3, STT 86",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 88",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-e0b7375aa5fe10c945d5",
+      "legacy_id": "new-ward-09574",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Phường Sơn Tây",
+      "name_key": "son tay",
+      "official_code": "09574",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 4, STT 87",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 50",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-8ca26c358b15e2612f2b",
+      "legacy_id": "new-ward-09604",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Phường Tùng Thiện",
+      "name_key": "tung thien",
+      "official_code": "09604",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 4, STT 88",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 51",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-5a01c4d8065ce428dea4",
+      "legacy_id": "new-ward-09616",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Xã Đoài Phương",
+      "name_key": "doai phuong",
+      "official_code": "09616",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 4, STT 89",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 89",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-2adee17c14bad193fedb",
+      "legacy_id": "new-ward-09715",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Xã Phúc Thọ",
+      "name_key": "phuc tho",
+      "official_code": "09715",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 4, STT 90",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 90",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-f3bf08c12601ab2b7015",
+      "legacy_id": "new-ward-09739",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Xã Phúc Lộc",
+      "name_key": "phuc loc",
+      "official_code": "09739",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 4, STT 91",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 91",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-efe5cbfa46894bd4205d",
+      "legacy_id": "new-ward-09772",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Xã Hát Môn",
+      "name_key": "hat mon",
+      "official_code": "09772",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 4, STT 92",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 92",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-e3407da4a609fa547c46",
+      "legacy_id": "new-ward-09955",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Xã Thạch Thất",
+      "name_key": "thach that",
+      "official_code": "09955",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 4, STT 93",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 93",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-1193272a13e655a21802",
+      "legacy_id": "new-ward-09982",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Xã Hạ Bằng",
+      "name_key": "ha bang",
+      "official_code": "09982",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 4, STT 94",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 94",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-a4afab631271585ff90d",
+      "legacy_id": "new-ward-10003",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Xã Tây Phương",
+      "name_key": "tay phuong",
+      "official_code": "10003",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 4, STT 95",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 95",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-03d328378642da7b442e",
+      "legacy_id": "new-ward-09988",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Xã Hòa Lạc",
+      "name_key": "hoa lac",
+      "official_code": "09988",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 4, STT 96",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 96",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-afbf8a0df4dd12eebc2c",
+      "legacy_id": "new-ward-04930",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Xã Yên Xuân",
+      "name_key": "yen xuan",
+      "official_code": "04930",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 4, STT 97",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 97",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-45898b2d21114b507b4e",
+      "legacy_id": "new-ward-09895",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Xã Quốc Oai",
+      "name_key": "quoc oai",
+      "official_code": "09895",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 4, STT 98",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 98",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-b26428b67c27baf915c3",
+      "legacy_id": "new-ward-09931",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Xã Hưng Đạo",
+      "name_key": "hung dao",
+      "official_code": "09931",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 4, STT 99",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 99",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-45d17c6588ef700de0b5",
+      "legacy_id": "new-ward-09910",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Xã Kiều Phú",
+      "name_key": "kieu phu",
+      "official_code": "09910",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 4, STT 100",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 100",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-3b137ecd561ec8607e8c",
+      "legacy_id": "new-ward-09952",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Xã Phú Cát",
+      "name_key": "phu cat",
+      "official_code": "09952",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 4, STT 101",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 101",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-c202770ae2a26e78ecd8",
+      "legacy_id": "new-ward-09832",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Xã Hoài Đức",
+      "name_key": "hoai duc",
+      "official_code": "09832",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 4, STT 102",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 102",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-430c829d160fc0ef652a",
+      "legacy_id": "new-ward-09856",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Xã Dương Hòa",
+      "name_key": "duong hoa",
+      "official_code": "09856",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 4, STT 103",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 103",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-8bd5e802a8f7f89f1f13",
+      "legacy_id": "new-ward-09871",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Xã Sơn Đồng",
+      "name_key": "son dong",
+      "official_code": "09871",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 4, STT 104",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 104",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-bab1c992f528b2e89485",
+      "legacy_id": "new-ward-09877",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Xã An Khánh",
+      "name_key": "an khanh",
+      "official_code": "09877",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 4, STT 105",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 105",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-87292fce4dc3c6467b51",
+      "legacy_id": "new-ward-09784",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Xã Đan Phượng",
+      "name_key": "dan phuong",
+      "official_code": "09784",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 4, STT 106",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 106",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-acb95ab727235d9f3bc0",
+      "legacy_id": "new-ward-09817",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Xã Ô Diên",
+      "name_key": "o dien",
+      "official_code": "09817",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 4, STT 107",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 107",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-5a1a3e2ea1d00db586f3",
+      "legacy_id": "new-ward-09787",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Xã Liên Minh",
+      "name_key": "lien minh",
+      "official_code": "09787",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 4, STT 108",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 108",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-238b6b79ee61444526b1",
+      "legacy_id": "new-ward-00565",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Xã Gia Lâm",
+      "name_key": "gia lam",
+      "official_code": "00565",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 4, STT 109",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 109",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-1610b0ccae6095cbfc38",
+      "legacy_id": "new-ward-00562",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Xã Thuận An",
+      "name_key": "thuan an",
+      "official_code": "00562",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 4, STT 110",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 110",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-21ffb1ed1af725bc09f8",
+      "legacy_id": "new-ward-00577",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Xã Bát Tràng",
+      "name_key": "bat trang",
+      "official_code": "00577",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 4, STT 111",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 111",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-c2e6fe423b98f4744509",
+      "legacy_id": "new-ward-00541",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Xã Phù Đổng",
+      "name_key": "phu dong",
+      "official_code": "00541",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 4, STT 112",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 112",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-1b5a966b27958731c3f6",
+      "legacy_id": "new-ward-00475",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Xã Thư Lâm",
+      "name_key": "thu lam",
+      "official_code": "00475",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 4, STT 113",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 113",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-570c69baecd87e7b34ad",
+      "legacy_id": "new-ward-00454",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Xã Đông Anh",
+      "name_key": "dong anh",
+      "official_code": "00454",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 4, STT 114",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 114",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-faa3a2c8c2bf88d3dab0",
+      "legacy_id": "new-ward-00466",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Xã Phúc Thịnh",
+      "name_key": "phuc thinh",
+      "official_code": "00466",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 4, STT 115",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 115",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-b73bd81a82f62f93d42d",
+      "legacy_id": "new-ward-00493",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Xã Thiên Lộc",
+      "name_key": "thien loc",
+      "official_code": "00493",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 4, STT 116",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 116",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-8cdc08d033e65e4373a6",
+      "legacy_id": "new-ward-00508",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Xã Vĩnh Thanh",
+      "name_key": "vinh thanh",
+      "official_code": "00508",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 5, STT 117",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 117",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-13d4222763a6e6810d07",
+      "legacy_id": "new-ward-09022",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Xã Mê Linh",
+      "name_key": "me linh",
+      "official_code": "09022",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 5, STT 118",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 118",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-c068d057d91b4866a0c3",
+      "legacy_id": "new-ward-08980",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Xã Yên Lãng",
+      "name_key": "yen lang",
+      "official_code": "08980",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 5, STT 119",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 119",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-c7686b922c496ef4fc9d",
+      "legacy_id": "new-ward-08995",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Xã Tiến Thắng",
+      "name_key": "tien thang",
+      "official_code": "08995",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 5, STT 120",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 120",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-dbd2dbccf2a9cca77569",
+      "legacy_id": "new-ward-08974",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Xã Quang Minh",
+      "name_key": "quang minh",
+      "official_code": "08974",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 5, STT 121",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 121",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-dae8943745d8a75ea095",
+      "legacy_id": "new-ward-00376",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Xã Sóc Sơn",
+      "name_key": "soc son",
+      "official_code": "00376",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 5, STT 122",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 122",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-7df2fd114a9e78c64049",
+      "legacy_id": "new-ward-00430",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Xã Đa Phúc",
+      "name_key": "da phuc",
+      "official_code": "00430",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 5, STT 123",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 123",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-91deb8d38146f8d9638d",
+      "legacy_id": "new-ward-00433",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Xã Nội Bài",
+      "name_key": "noi bai",
+      "official_code": "00433",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 5, STT 124",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 124",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-8c3e95bddc01e8ec298e",
+      "legacy_id": "new-ward-00385",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Xã Trung Giã",
+      "name_key": "trung gia",
+      "official_code": "00385",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 5, STT 125",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 125",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    },
+    {
+      "code_claim": null,
+      "code_status": "OFFICIAL_VERIFIED",
+      "epoch_id": "2025-07-01",
+      "id": "admin-unit-39927e8c9b3281b4c190",
+      "legacy_id": "new-ward-00382",
+      "level": "ward",
+      "mapping_status": "UNRESOLVED",
+      "name": "Xã Kim Anh",
+      "name_key": "kim anh",
+      "official_code": "00382",
+      "parent_id": null,
+      "province_context": "01",
+      "source_refs": [
+        {
+          "locator": "Phụ lục I, trang 5, STT 126",
+          "source_id": "nso1027"
+        },
+        {
+          "locator": "Điều 1 khoản 126",
+          "source_id": "nq1656"
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "verification_status": "OFFICIAL_VERIFIED"
+    }
+  ]
+}

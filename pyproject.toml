@@ -21,9 +21,35 @@ dependencies = [
 dev = [
     "pytest>=8.0",
     "ruff>=0.6.0",
+    "mypy>=1.15",
 ]
 ml = [
     "scikit-learn>=1.5",
+]
+ml-boost = [
+    "scikit-learn>=1.5",
+    "xgboost>=2.1",
+    "lightgbm>=4.0",
+    "catboost>=1.2",
+]
+ml-dl = [
+    "scikit-learn>=1.5",
+    "torch>=2.4",
+]
+ml-full = [
+    "scikit-learn>=1.5",
+    "xgboost>=2.1",
+    "lightgbm>=4.0",
+    "catboost>=1.2",
+    "torch>=2.4",
+]
+geo = [
+    "osmium>=4.3",
+]
+admin-reference = [
+    "openpyxl>=3.1",
+    "xlrd>=2.0",
+    "pypdf>=6.0",
 ]
 
 [tool.setuptools.packages.find]

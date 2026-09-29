@@ -1,215 +1,46 @@
-# Hanoi Apartment AVM
+# Dự đoán giá căn hộ Việt Nam
 
-Research foundation for an asking-price Automated Valuation Model (AVM) for Hanoi apartments, built from self-collected web data.
+Repo xây dựng bộ dữ liệu căn hộ từ tin rao Batdongsan, nối hồ sơ dự án và đặc trưng vị trí, sau đó kiểm tra chất lượng và thử nghiệm mô hình dự đoán giá. Phần crawl đang tạm dừng để chuẩn hóa dữ liệu đã lưu. Đọc [trạng thái hiện tại](docs/CURRENT_STATUS.md) trước khi dùng số liệu hoặc chạy tiếp pipeline.
 
-## Scope and current phase
+## Dữ liệu hiện có
 
-Version 1 is intended to predict a listing's asking price. It is not a transaction-price model and does not claim to estimate fair market value.
+Bản đóng băng `batdongsan-national-avm-v1.6-b47ddfba278e` gồm **10.507 tin riêng**, tạo thành **10.558 dòng căn hộ/ứng viên căn hộ**: 4.345 sạch, 1.307 dùng có điều kiện, 4.906 cách ly. Trong đó 10.091 dòng nối được metadata dự án; 7.925/7.925 dòng có tọa độ hợp lệ đã được bổ sung GEO từ OSM `vietnam-260916`. Parser dự án `v0.3.3` đã chạy trên 1.094 HTML; còn 69 mã dự án trong tập ứng viên chưa có hồ sơ. Những con số này chỉ áp dụng cho đúng bản đóng băng trên, không cộng thêm các lượt crawl chưa có manifest hợp nhất.
 
-The project is currently in the bounded acquisition, semantic data-quality,
-and first-baseline phase. A versioned Mogi parser and a small canonical dataset
-builder exist for diagnostics; production crawling, entity resolution, and NLP
-remain intentionally deferred.
+Kết quả mô hình hiện là **thử nghiệm chẩn đoán**, chưa phải kết quả đánh giá cuối. Cổng đánh giá theo thời gian còn bị chặn bởi 528 dòng thiếu bằng chứng thời điểm crawl trực tiếp; danh tính căn hộ và xung đột vị trí cũng cần review. Mẫu số, artifact, mức hoàn thành và thứ tự xử lý nằm trong [trạng thái hiện tại](docs/CURRENT_STATUS.md).
 
-The planned high-level pipeline is:
+## Cấu trúc repo
 
-```text
-acquisition → raw snapshots → parsing → data quality → entity resolution → canonical dataset → features → ML
-```
+| Đường dẫn | Vai trò |
+| --- | --- |
+| `src/avm/acquisition/` | Thu thập và checkpoint nguồn |
+| `src/avm/parsing/` | Parse HTML tin rao và dự án |
+| `src/avm/quality/` | Kiểm tra, phân loại và review dữ liệu |
+| `src/avm/geo/` | Bổ sung đặc trưng vị trí |
+| `src/avm/modeling/` | EDA, chia tập và mô hình |
+| `scripts/` | Lệnh chạy từng bước |
+| `data/` | Snapshot, dữ liệu xử lý và báo cáo chất lượng |
+| `reports/` | Kết quả EDA và thử nghiệm mô hình |
+| `docs/` | [Mục lục tài liệu](docs/README.md) |
+| `tests/` | Kiểm thử code |
 
-Collected raw data and other generated files must never be committed to Git. The `data/` tree contains only tracked directory placeholders at this stage.
+## Bắt đầu
 
-## Development setup
-
-Create and activate a virtual environment:
+Yêu cầu Python và dependency khai báo trong [`pyproject.toml`](pyproject.toml). Sau khi cài môi trường phù hợp, kiểm tra code:
 
 ```powershell
-py -3.12 -m venv .venv
-.\.venv\Scripts\Activate.ps1
+python -m pytest -q
+ruff check src scripts tests
 ```
 
-On macOS or Linux, activate it with:
+Không chạy crawl hoặc dựng lại artifact chỉ để đọc repo. Quy trình tái lập bản đóng băng, thứ tự chạy và điều kiện qua cổng được ghi trong [trạng thái hiện tại](docs/CURRENT_STATUS.md#8-lệnh-tái-lập-bản-đóng-băng-này). Nếu cần hiểu ranh giới dữ liệu và định danh, đọc [kiến trúc repo](docs/architecture/repo_architecture.md); nếu làm việc với HTML dự án, đọc [hợp đồng ingestion dự án](docs/architecture/batdongsan_project_ingestion.md).
 
-```bash
-python3.12 -m venv .venv
-source .venv/bin/activate
-```
+## Quy ước số liệu
 
-Install the package and minimal development tools in editable mode:
+- **Tin riêng** là mã tin duy nhất; **dòng căn hộ** là đơn vị sau bước tách/chuẩn hóa và có thể nhiều hơn số tin.
+- **Sạch**, **dùng có điều kiện**, **cách ly** là phân loại chất lượng; không suy ra tất cả dòng sạch đã đủ đặc trưng để huấn luyện.
+- **Đã viết code**, **đã replay**, **đã đóng băng** và **đã kiểm định** là bốn mức khác nhau. Chỉ báo cáo số liệu khi dẫn được manifest/report đúng phiên bản.
+- OSM `vietnam-260916` mô tả bản đồ tại thời điểm snapshot, không phải vị trí công trình trong lịch sử.
 
-```bash
-python -m pip install --upgrade pip
-python -m pip install -e ".[dev]"
+## Tài liệu
 
-# Add the optional lightweight baseline-model dependency when needed:
-python -m pip install -e ".[dev,ml]"
-```
-
-Run the offline acquisition smoke pipeline:
-
-```bash
-python scripts/smoke_crawl.py --source fixture
-```
-
-Run the Batdongsan adapter against its sanitized offline fixtures with the
-same bounded frame used for a future manual smoke:
-
-```bash
-python scripts/smoke_crawl.py --source batdongsan --max-pages 1 --max-details 5
-```
-
-The fixture pipeline records discovery and snapshot metadata in
-`data/metadata/acquisition.duckdb`, stores gzip-compressed raw bytes under
-`data/raw/`, and reads the payload back to verify replay. These generated files
-are local-only and ignored by Git. Batdongsan live mode is currently disabled
-pending the source-access review in
-`docs/research/source_access_batdongsan.md`.
-
-Run the selected Mogi adapter entirely offline:
-
-```bash
-python scripts/smoke_crawl.py --source mogi --max-pages 1 --max-details 5
-```
-
-After reviewing `docs/research/source_access_mogi.md`, a deliberately bounded
-live smoke must be invoked explicitly. It is sequential, disables retries, and
-enforces a minimum three-second delay:
-
-```bash
-python scripts/smoke_crawl.py --source mogi --live --max-pages 1 --max-details 5 --delay-seconds 5
-```
-
-Mogi access is used only for the owner-approved, non-commercial research
-scope documented in `docs/research/source_access_mogi.md`. Do not bypass
-robots, CAPTCHA, rate limits, or access controls.
-
-Run the bounded card-first MVP collection (20 category pages, at most 300
-unique IDs, no detail requests during category collection):
-
-```bash
-python scripts/collect_mogi_cards_mvp.py --source mogi --max-pages 20 --max-unique-listings 300 --delay-seconds 5
-```
-
-The command then validates a stratified 30-card sample, reusing existing detail
-snapshots first and making no more than 10 new detail requests. It writes
-ignored local artifacts under `data/interim/` and `reports/`. It must remain a
-manual invocation; it does not authorize 500–1,000-listing collection.
-
-Run one bounded acquisition audit manually with the conservative defaults
-(one discovery page, at most 20 details, five-second delay):
-
-```bash
-python scripts/run_acquisition_audit.py --source mogi
-```
-
-The absolute audit caps are explicit and never increased silently:
-
-```bash
-python scripts/run_acquisition_audit.py --source mogi --max-pages 2 --max-details 30 --delay-seconds 5
-```
-
-Inspect linked run history and observation-only metrics:
-
-```bash
-python scripts/report_acquisition_audit.py --source mogi
-```
-
-For an offline demonstration, add `--offline-fixture` to the audit command.
-Read `docs/architecture/acquisition_audit.md` before scheduling repeated live
-runs. A disappearance is not a transaction signal, and a changed payload hash
-does not identify which content changed.
-
-Replay the latest valid, non-fixture Mogi snapshot for each listing into a
-versioned interim Parquet, JSON quality report, and manual-review CSV:
-
-```bash
-python scripts/build_mogi_semantic_audit.py --source mogi --max-listings 200 --audit-sample-size 75
-```
-
-Compare a parser replay with a prior report without making network requests:
-
-```bash
-python scripts/build_mogi_semantic_audit.py --source mogi --baseline-report reports/<prior-report>.json
-```
-
-The frozen MVP parser is `mogi-v1.2.0`. It preserves raw fields and distinguishes
-exact total, unit, from, range, negotiable, missing, and ambiguous price
-semantics. Manual labels in the
-CSV are intentionally blank. Generated data under `data/` and `reports/` stays
-local and ignored by Git. Read `docs/architecture/semantic_parsing.md` and the
-current Mogi access gate before any live run; parser readiness does not permit
-collection beyond the documented bounded MVP frame.
-
-Listing-card parsing is separate from detail parsing. Read
-`docs/research/mogi_listing_card_analysis.md` and the latest
-`docs/research/mogi_category_smoke_20260914.md` before planning further
-collection.
-
-Build the conservative canonical v0.1 dataset from the latest local card,
-quality, and semantic-detail artifacts. This does not access the network:
-
-```bash
-python scripts/build_canonical_dataset.py
-```
-
-The command writes `data/processed/canonical_v0_1.parquet`, a full audit view,
-metadata, and an EDA/quality report. Run the first diagnostic baselines with a
-fixed district-stratified MVP split:
-
-```bash
-python scripts/run_baselines.py
-```
-
-The target is total Hanoi apartment asking price. B0/B1 medians are computed
-from training rows only. The split is not temporal validation, and the current
-dataset is not yet a production or fair-market-value dataset. See
-`docs/architecture/canonical_baseline.md` for the inclusion rules and model
-limitations.
-
-Build the v0.2 project/spatial enrichment from local detail snapshots first.
-The command is offline unless `--live` is supplied; live mode is bounded to at
-most 80 new sequential detail requests and must remain within the documented
-non-commercial Mogi access gate:
-
-```bash
-python scripts/enrich_mogi_details.py --max-details 80
-python scripts/enrich_mogi_details.py --live --max-details 80 --delay-seconds 5
-```
-
-This preserves `canonical_v0_1.parquet` and writes
-`canonical_v0_2.parquet`, metadata, and an enrichment report. Project mapping
-is conservative, does not use asking price, and coordinates are read only from
-embedded Mogi HTML; no geocoding or external maps API is used.
-
-Run the comparable feature ablation on the same persisted v0.1 split:
-
-```bash
-python scripts/run_feature_ablation.py
-```
-
-The ablation compares the district-median baseline with core, project, spatial,
-and combined models. It is a diagnostic holdout, not temporal validation, and
-does not establish transaction-price or fair-market-value accuracy. See
-`docs/architecture/project_spatial_enrichment.md` for the decisions and
-limitations.
-
-Replay the existing detail snapshots to audit non-target attributes and build
-canonical v0.3. This command is offline and does not crawl:
-
-```bash
-python scripts/build_mogi_detail_features.py --manual-sample-size 40
-python scripts/run_feature_ablation.py
-```
-
-The detail audit writes a separate feature Parquet, a sanitized manual-review
-CSV, `canonical_v0_3.parquet`, metadata, and a coverage report. Only audit-
-gated detail groups are added to the v0.3 ablation; low-coverage fields remain
-available for review but are not forced into the model. See
-`docs/architecture/detail_features.md`.
-
-Run the test suite and lint checks:
-
-```bash
-pytest
-ruff check .
-```
+[docs/README.md](docs/README.md) là mục lục theo ba nhóm: trạng thái và vận hành, hợp đồng kiến trúc, nghiên cứu nguồn. Tài liệu nghiên cứu theo ngày là bằng chứng lịch sử; số liệu hiện hành lấy từ [docs/CURRENT_STATUS.md](docs/CURRENT_STATUS.md) và artifact được dẫn trong đó.

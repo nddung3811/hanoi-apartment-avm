@@ -1,0 +1,19 @@
+{
+  "schema_version": "vn-admin-official-source-attestation-v1",
+  "source_id": "nso_conversion_2025",
+  "document_id": "NSO-BangChuyendoiDVHCmoi_cu-final",
+  "title": "Bảng chuyển đổi đơn vị hành chính mới - cũ",
+  "issuing_authority": "Cục Thống kê",
+  "landing_page_url": "https://danhmuchanhchinh.nso.gov.vn/Doi_Chieu_Moi.aspx",
+  "url": "https://danhmuchanhchinh.nso.gov.vn/TAPTIN/BangChuyendoi%C4%90VHCmoi_cu_final.xlsx",
+  "local_raw_path": "data/external/hanoi_administrative/nso_conversion_official_20260924.xlsx",
+  "sha256": "213966723785859dedd7c88965d6f12f8c3c508c91796e003804cf60a1054fc2",
+  "size_bytes": 1146952,
+  "retrieved_on": "2026-09-24",
+  "sheet": "Tổng hợp_không merge",
+  "hanoi_rows_expected": 795,
+  "mirror_source_id": "community_conversion",
+  "scope": "VN",
+  "effective_date": "2025-07-01",
+  "verification_note": "Downloaded from the Cục Thống kê page; bytes match the previously pinned community mirror. Source provenance does not resolve internal row conflicts or geographic splits."
+}

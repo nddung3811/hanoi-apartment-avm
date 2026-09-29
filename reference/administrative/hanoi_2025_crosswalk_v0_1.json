@@ -1,0 +1,96 @@
+{
+  "schema_version": "hanoi-administrative-crosswalk-v1",
+  "dataset_version": "hanoi-2025-07-01-official-curated-v0.1",
+  "coverage_status": "CURATED_PARTIAL_NOT_PRODUCTION",
+  "province_code": "01",
+  "effective_from": "2025-07-01",
+  "sources": {
+    "nq1656": {
+      "document_id": "1656/NQ-UBTVQH15",
+      "authority": "Ủy ban Thường vụ Quốc hội",
+      "kind": "OFFICIAL",
+      "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-quyet-so-1656-nq-ubtvqh15-sap-xep-cac-dvhc-cap-xa-cua-thanh-pho-ha-noi-nam-2025-119250616192433872.htm",
+      "signed_pdf_url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/6/1656-nq.signed.pdf",
+      "signed_pdf_sha256": "4cca6fde6488c505246df1bcef91fb0d4c2834ffde582102007ef6003a48fade",
+      "contains_codes": false,
+      "accessed_on": "2026-09-23"
+    },
+    "qd19": {
+      "document_id": "19/2025/QĐ-TTg",
+      "authority": "Thủ tướng Chính phủ",
+      "kind": "OFFICIAL",
+      "url": "https://vanban.chinhphu.vn/?docid=214409&pageid=27160",
+      "signed_pdf_url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/7/19ttg.signed.pdf",
+      "signed_pdf_sha256": "2fd391335947affbfb86fa2b9438f0fdca90694e80887e205266542c3236aea1",
+      "contains_codes": true,
+      "accessed_on": "2026-09-23"
+    },
+    "nso_current": {
+      "document_id": "NSO-DiaBan1-2025-07-01",
+      "authority": "Cục Thống kê",
+      "kind": "OFFICIAL",
+      "url": "https://danhmuchanhchinh.nso.gov.vn/DiaBan1.aspx",
+      "contains_codes": true,
+      "accessed_on": "2026-09-23"
+    },
+    "nso_history": {
+      "document_id": "NSO-Tinh_tk_new-2024-2025",
+      "authority": "Cục Thống kê",
+      "kind": "OFFICIAL",
+      "url": "https://danhmuchanhchinh.nso.gov.vn/Tinh_tk_new.aspx",
+      "contains_codes": true,
+      "accessed_on": "2026-09-23"
+    }
+  },
+  "old_units": [
+    {"id": "old-province-01", "name": "Thành phố Hà Nội", "name_key": "ha noi", "level": "province", "code": "01", "code_status": "OFFICIAL_VERIFIED", "district_name": null, "mapping_status": "UNIQUE", "candidate_target_ids": ["new-province-01"], "source_ref": {"source_id": "nso_history", "locator": "Bảng 2024 PX: Thành phố Hà Nội, mã 01"}},
+    {"id": "old-ward-001", "name": "Phường Hàng Bạc", "name_key": "hang bac", "level": "ward", "code": null, "code_status": "UNVERIFIED", "district_name": null, "mapping_status": "UNIQUE", "candidate_target_ids": ["new-ward-00070"], "source_ref": {"source_id": "nq1656", "locator": "Điều 1 khoản 1"}},
+    {"id": "old-ward-002", "name": "Phường Hàng Bồ", "name_key": "hang bo", "level": "ward", "code": null, "code_status": "UNVERIFIED", "district_name": null, "mapping_status": "UNIQUE", "candidate_target_ids": ["new-ward-00070"], "source_ref": {"source_id": "nq1656", "locator": "Điều 1 khoản 1"}},
+    {"id": "old-ward-003", "name": "Phường Hàng Buồm", "name_key": "hang buom", "level": "ward", "code": null, "code_status": "UNVERIFIED", "district_name": null, "mapping_status": "UNIQUE", "candidate_target_ids": ["new-ward-00070"], "source_ref": {"source_id": "nq1656", "locator": "Điều 1 khoản 1"}},
+    {"id": "old-ward-004", "name": "Phường Hàng Đào", "name_key": "hang dao", "level": "ward", "code": null, "code_status": "UNVERIFIED", "district_name": null, "mapping_status": "UNIQUE", "candidate_target_ids": ["new-ward-00070"], "source_ref": {"source_id": "nq1656", "locator": "Điều 1 khoản 1"}},
+    {"id": "old-ward-005", "name": "Phường Hàng Gai", "name_key": "hang gai", "level": "ward", "code": null, "code_status": "UNVERIFIED", "district_name": null, "mapping_status": "UNIQUE", "candidate_target_ids": ["new-ward-00070"], "source_ref": {"source_id": "nq1656", "locator": "Điều 1 khoản 1"}},
+    {"id": "old-ward-006", "name": "Phường Hàng Mã", "name_key": "hang ma", "level": "ward", "code": null, "code_status": "UNVERIFIED", "district_name": null, "mapping_status": "UNIQUE", "candidate_target_ids": ["new-ward-00070"], "source_ref": {"source_id": "nq1656", "locator": "Điều 1 khoản 1"}},
+    {"id": "old-ward-007", "name": "Phường Lý Thái Tổ", "name_key": "ly thai to", "level": "ward", "code": null, "code_status": "UNVERIFIED", "district_name": null, "mapping_status": "UNIQUE", "candidate_target_ids": ["new-ward-00070"], "source_ref": {"source_id": "nq1656", "locator": "Điều 1 khoản 1"}},
+    {"id": "old-ward-008", "name": "Phường Hàng Bài", "name_key": "hang bai", "level": "ward", "code": null, "code_status": "UNVERIFIED", "district_name": null, "mapping_status": "UNIQUE", "candidate_target_ids": ["new-ward-00082"], "source_ref": {"source_id": "nq1656", "locator": "Điều 1 khoản 2"}},
+    {"id": "old-ward-009", "name": "Phường Phan Chu Trinh", "name_key": "phan chu trinh", "level": "ward", "code": null, "code_status": "UNVERIFIED", "district_name": null, "mapping_status": "UNIQUE", "candidate_target_ids": ["new-ward-00082"], "source_ref": {"source_id": "nq1656", "locator": "Điều 1 khoản 2"}},
+    {"id": "old-ward-010", "name": "Phường Trần Hưng Đạo", "name_key": "tran hung dao", "level": "ward", "code": null, "code_status": "UNVERIFIED", "district_name": null, "mapping_status": "UNIQUE", "candidate_target_ids": ["new-ward-00082"], "source_ref": {"source_id": "nq1656", "locator": "Điều 1 khoản 2"}},
+    {"id": "old-ward-011", "name": "Phường Quán Thánh", "name_key": "quan thanh", "level": "ward", "code": null, "code_status": "UNVERIFIED", "district_name": null, "mapping_status": "UNIQUE", "candidate_target_ids": ["new-ward-00004"], "source_ref": {"source_id": "nq1656", "locator": "Điều 1 khoản 3"}},
+    {"id": "old-ward-012", "name": "Phường Trúc Bạch", "name_key": "truc bach", "level": "ward", "code": null, "code_status": "UNVERIFIED", "district_name": null, "mapping_status": "UNIQUE", "candidate_target_ids": ["new-ward-00004"], "source_ref": {"source_id": "nq1656", "locator": "Điều 1 khoản 3"}},
+    {"id": "old-ward-013", "name": "Phường Khâm Thiên", "name_key": "kham thien", "level": "ward", "code": null, "code_status": "UNVERIFIED", "district_name": null, "mapping_status": "UNIQUE", "candidate_target_ids": ["new-ward-00226"], "source_ref": {"source_id": "nq1656", "locator": "Điều 1 khoản 11"}},
+    {"id": "old-ward-014", "name": "Phường Thổ Quan", "name_key": "tho quan", "level": "ward", "code": null, "code_status": "UNVERIFIED", "district_name": null, "mapping_status": "UNIQUE", "candidate_target_ids": ["new-ward-00226"], "source_ref": {"source_id": "nq1656", "locator": "Điều 1 khoản 11"}},
+    {"id": "old-ward-015", "name": "Phường Văn Chương", "name_key": "van chuong", "level": "ward", "code": null, "code_status": "UNVERIFIED", "district_name": null, "mapping_status": "UNIQUE", "candidate_target_ids": ["new-ward-00226"], "source_ref": {"source_id": "nq1656", "locator": "Điều 1 khoản 11"}},
+    {"id": "old-ward-016", "name": "Phường Cửa Nam", "name_key": "cua nam", "level": "ward", "code": null, "code_status": "UNVERIFIED", "district_name": null, "mapping_status": "AMBIGUOUS_SPLIT", "candidate_target_ids": ["new-ward-00070", "new-ward-00082", "new-ward-00004", "new-ward-00226"], "source_ref": {"source_id": "nq1656", "locator": "Điều 1 khoản 1, 2, 3, 11"}}
+  ],
+  "current_units": [
+    {"id": "new-province-01", "name": "Thành phố Hà Nội", "name_key": "ha noi", "level": "province", "code": "01", "parent_province_code": null, "source_ref": {"source_id": "qd19", "locator": "Phụ lục I: Thành phố Hà Nội, mã 01"}},
+    {"id": "new-ward-00070", "name": "Phường Hoàn Kiếm", "name_key": "hoan kiem", "level": "ward", "code": "00070", "parent_province_code": "01", "source_ref": {"source_id": "nso_current", "locator": "Hà Nội: Phường Hoàn Kiếm, mã 00070"}},
+    {"id": "new-ward-00082", "name": "Phường Cửa Nam", "name_key": "cua nam", "level": "ward", "code": "00082", "parent_province_code": "01", "source_ref": {"source_id": "nso_current", "locator": "Hà Nội: Phường Cửa Nam, mã 00082"}},
+    {"id": "new-ward-00004", "name": "Phường Ba Đình", "name_key": "ba dinh", "level": "ward", "code": "00004", "parent_province_code": "01", "source_ref": {"source_id": "nso_current", "locator": "Hà Nội: Phường Ba Đình, mã 00004"}},
+    {"id": "new-ward-00226", "name": "Phường Văn Miếu - Quốc Tử Giám", "name_key": "van mieu quoc tu giam", "level": "ward", "code": "00226", "parent_province_code": "01", "source_ref": {"source_id": "nso_current", "locator": "Hà Nội: Phường Văn Miếu - Quốc Tử Giám, mã 00226"}}
+  ],
+  "completeness_assertions": [
+    {"old_id": "old-ward-016", "expected_target_ids": ["new-ward-00070", "new-ward-00082", "new-ward-00004", "new-ward-00226"], "source_ref": {"source_id": "nq1656", "locator": "Điều 1 khoản 1, 2, 3, 11"}, "verification_status": "OFFICIAL_TEXT_VERIFIED"}
+  ],
+  "relations": [
+    {"old_id": "old-province-01", "new_id": "new-province-01", "relation_type": "UNCHANGED", "effective_from": "2025-07-01", "source_ref": {"source_id": "qd19", "locator": "Phụ lục I: Thành phố Hà Nội, mã 01; đối chiếu NSO 2024"}, "verification_status": "OFFICIAL_TEXT_VERIFIED"},
+    {"old_id": "old-ward-001", "new_id": "new-ward-00070", "relation_type": "FULL", "effective_from": "2025-07-01", "source_ref": {"source_id": "nq1656", "locator": "Điều 1 khoản 1"}, "verification_status": "OFFICIAL_TEXT_VERIFIED"},
+    {"old_id": "old-ward-002", "new_id": "new-ward-00070", "relation_type": "FULL", "effective_from": "2025-07-01", "source_ref": {"source_id": "nq1656", "locator": "Điều 1 khoản 1"}, "verification_status": "OFFICIAL_TEXT_VERIFIED"},
+    {"old_id": "old-ward-003", "new_id": "new-ward-00070", "relation_type": "FULL", "effective_from": "2025-07-01", "source_ref": {"source_id": "nq1656", "locator": "Điều 1 khoản 1"}, "verification_status": "OFFICIAL_TEXT_VERIFIED"},
+    {"old_id": "old-ward-004", "new_id": "new-ward-00070", "relation_type": "FULL", "effective_from": "2025-07-01", "source_ref": {"source_id": "nq1656", "locator": "Điều 1 khoản 1"}, "verification_status": "OFFICIAL_TEXT_VERIFIED"},
+    {"old_id": "old-ward-005", "new_id": "new-ward-00070", "relation_type": "FULL", "effective_from": "2025-07-01", "source_ref": {"source_id": "nq1656", "locator": "Điều 1 khoản 1"}, "verification_status": "OFFICIAL_TEXT_VERIFIED"},
+    {"old_id": "old-ward-006", "new_id": "new-ward-00070", "relation_type": "FULL", "effective_from": "2025-07-01", "source_ref": {"source_id": "nq1656", "locator": "Điều 1 khoản 1"}, "verification_status": "OFFICIAL_TEXT_VERIFIED"},
+    {"old_id": "old-ward-007", "new_id": "new-ward-00070", "relation_type": "FULL", "effective_from": "2025-07-01", "source_ref": {"source_id": "nq1656", "locator": "Điều 1 khoản 1"}, "verification_status": "OFFICIAL_TEXT_VERIFIED"},
+    {"old_id": "old-ward-008", "new_id": "new-ward-00082", "relation_type": "FULL", "effective_from": "2025-07-01", "source_ref": {"source_id": "nq1656", "locator": "Điều 1 khoản 2"}, "verification_status": "OFFICIAL_TEXT_VERIFIED"},
+    {"old_id": "old-ward-009", "new_id": "new-ward-00082", "relation_type": "FULL", "effective_from": "2025-07-01", "source_ref": {"source_id": "nq1656", "locator": "Điều 1 khoản 2"}, "verification_status": "OFFICIAL_TEXT_VERIFIED"},
+    {"old_id": "old-ward-010", "new_id": "new-ward-00082", "relation_type": "FULL", "effective_from": "2025-07-01", "source_ref": {"source_id": "nq1656", "locator": "Điều 1 khoản 2"}, "verification_status": "OFFICIAL_TEXT_VERIFIED"},
+    {"old_id": "old-ward-011", "new_id": "new-ward-00004", "relation_type": "FULL", "effective_from": "2025-07-01", "source_ref": {"source_id": "nq1656", "locator": "Điều 1 khoản 3"}, "verification_status": "OFFICIAL_TEXT_VERIFIED"},
+    {"old_id": "old-ward-012", "new_id": "new-ward-00004", "relation_type": "FULL", "effective_from": "2025-07-01", "source_ref": {"source_id": "nq1656", "locator": "Điều 1 khoản 3"}, "verification_status": "OFFICIAL_TEXT_VERIFIED"},
+    {"old_id": "old-ward-013", "new_id": "new-ward-00226", "relation_type": "FULL", "effective_from": "2025-07-01", "source_ref": {"source_id": "nq1656", "locator": "Điều 1 khoản 11"}, "verification_status": "OFFICIAL_TEXT_VERIFIED"},
+    {"old_id": "old-ward-014", "new_id": "new-ward-00226", "relation_type": "FULL", "effective_from": "2025-07-01", "source_ref": {"source_id": "nq1656", "locator": "Điều 1 khoản 11"}, "verification_status": "OFFICIAL_TEXT_VERIFIED"},
+    {"old_id": "old-ward-015", "new_id": "new-ward-00226", "relation_type": "FULL", "effective_from": "2025-07-01", "source_ref": {"source_id": "nq1656", "locator": "Điều 1 khoản 11"}, "verification_status": "OFFICIAL_TEXT_VERIFIED"},
+    {"old_id": "old-ward-016", "new_id": "new-ward-00070", "relation_type": "PARTIAL", "effective_from": "2025-07-01", "source_ref": {"source_id": "nq1656", "locator": "Điều 1 khoản 1"}, "verification_status": "OFFICIAL_TEXT_VERIFIED"},
+    {"old_id": "old-ward-016", "new_id": "new-ward-00082", "relation_type": "PARTIAL", "effective_from": "2025-07-01", "source_ref": {"source_id": "nq1656", "locator": "Điều 1 khoản 2"}, "verification_status": "OFFICIAL_TEXT_VERIFIED"},
+    {"old_id": "old-ward-016", "new_id": "new-ward-00004", "relation_type": "PARTIAL", "effective_from": "2025-07-01", "source_ref": {"source_id": "nq1656", "locator": "Điều 1 khoản 3"}, "verification_status": "OFFICIAL_TEXT_VERIFIED"},
+    {"old_id": "old-ward-016", "new_id": "new-ward-00226", "relation_type": "PARTIAL", "effective_from": "2025-07-01", "source_ref": {"source_id": "nq1656", "locator": "Điều 1 khoản 11"}, "verification_status": "OFFICIAL_TEXT_VERIFIED"}
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "artifact_sha256": {
+    "derived/coverage_v1.json": "7fbd07c8c6b8071dc1e3b8ab9552a3df928af95a93174ce38c43542966937564",
+    "relations/vn-01_2025_01_01_to_2025_07_01.json": "a02207addd60919cae5461c62f5550c2268e9f2b25ed6a3bc0d82884593f74e1",
+    "sources/historical_province_scope_names_v1.json": "cf62c86fd6087b178a2f4d467f3bb7ed8b75a96d10f715d0ff6598ff7cc59c37",
+    "sources/registry_v1.json": "e75ba91ef7853632830a70c11f70848b294f551d19b23bbd9df7f0ce0502e245",
+    "units/vn-01_2024_09_01.json": "90bedb5e1a800bd9a50238151046f916a91019332e4c83cc0f0226aaf12b33d6",
+    "units/vn-01_2025_01_01.json": "a0508d50c61007eb8205f6186234e8c01a445e54120d71f40c4f0a0dab2febdb",
+    "units/vn-01_2025_07_01.json": "b36f227e8d0f0346c92c3234d65c61f9251619ce1a0ff7d12f4a892772d0a592"
+  },
+  "dataset_version": "hanoi-2025-07-01-candidate-v0.2-temporal-v1",
+  "normalized_input_sha256": "67ea820bb84ca638333db3ff1999b6e7ebca0ea4d071af87f144d3428b3be17a",
+  "schema_version": "vn-admin-reference-manifest-v1",
+  "source_registry_version": "hanoi-pinned-v0.2-lift-v1"
+}
