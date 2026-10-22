@@ -4,6 +4,8 @@
 > [CURRENT_STATUS.md](../CURRENT_STATUS.md); các mốc số liệu theo ngày bên dưới
 > được giữ làm lịch sử.
 
+**Cập nhật hợp đồng:** 02/10/2026. Review parser/replay ở [báo cáo parser](../research/batdongsan_project_parser_review.md); thứ tự triển khai ở [PLAN.md](../PLAN.md). Các chẩn đoán có ngày ở cuối tài liệu là bằng chứng cũ, không phải trạng thái collection hiện hành.
+
 Tài liệu này định nghĩa một luồng riêng để xây **project registry** từ dữ liệu
 project của Batdongsan và từ project evidence đã có trong listing/detail
 snapshot. Luồng này phục vụ canonicalization, project metadata và enrichment;
@@ -507,17 +509,15 @@ Các record `candidate`, `conflicting` hoặc `unresolved` vẫn được giữ 
 artifacts riêng để review, không bị xóa khỏi raw hoặc biến thành giá trị chuẩn
 không có provenance.
 
-## Giới hạn hiện tại
+## Giới hạn của hợp đồng
 
-Repo đã có interface `ProjectMetadata`, parser/evidence cho một số project
-field trong các snapshot listing/detail, discovery offline và runner replay
-project snapshot. Access gate hiện tại cho phép live project stream có điều
-kiện; repo đã có bounded runner với dry-run mặc định và `--live` opt-in. Smoke
-ngày 2026-09-22 đã xác nhận safe-stop trên challenge (`BLOCKED`) nhưng chưa tạo
-được project snapshot thành công. Chưa có bằng chứng rằng Batdongsan đã được
-crawl project đầy đủ hoặc metadata đã được xác minh toàn quốc; source records
-vẫn phải qua canonicalization, conflict review và quality gate trước khi join
-modeling/GEO.
+Repo có project snapshot, parser/evidence, discovery và runner replay; phiên bản,
+corpus đã kiểm toán và trạng thái collection nằm trong CURRENT_STATUS và báo cáo
+parser. Bounded runner có dry-run và live opt-in theo source-access policy.
+Không suy ra coverage toàn bộ dự án của nguồn từ coverage của corpus đã lưu.
+Source records vẫn phải qua conflict/scope review và audit tích hợp trước khi
+chọn candidate AVM; availability theo từng fact chưa được chứng minh chỉ bằng
+fetch time. Các lần BLOCKED/pilot dưới đây là lịch sử vận hành ngày 22/09/2026.
 
 ## Bounded access diagnosis - 2026-09-22
 

@@ -23,7 +23,7 @@ from bs4 import BeautifulSoup, NavigableString, Tag
 
 from avm.parsing.project_field_extraction import extract_project_fields
 
-PARSER_VERSION = "batdongsan-project-v0.3.3"
+PARSER_VERSION = "batdongsan-project-v0.4.34"
 SOURCE = "batdongsan"
 
 _PROJECT_PATH_RE = re.compile(r"-pj(?P<id>\d+)(?:\.html)?/?$", re.IGNORECASE)
@@ -276,8 +276,16 @@ def parse_project_detail(html: str, source_url: str) -> dict:
 
     scale, scale_evidence = _scale(soup)
     if scale:
-        evidence["scale"] = {"value": scale, "source": scale_evidence}
+        public_scale = {
+            key: value for key, value in scale.items() if not key.startswith("_")
+        }
+        evidence["scale"] = {
+            "value": public_scale,
+            "source": scale_evidence,
+        }
         source_fields["scale"] = scale_evidence
+    else:
+        public_scale = scale
 
     fact_description = _project_fact_description(soup) or description
     extracted, extracted_claims, extraction_status, extraction_reasons = (
@@ -285,6 +293,7 @@ def parse_project_detail(html: str, source_url: str) -> dict:
             location=location if isinstance(location, str) else None,
             scale=scale,
             description=fact_description if isinstance(fact_description, str) else None,
+            project_name=title if isinstance(title, str) else None,
             status=status if isinstance(status, str) else None,
         )
     )
@@ -365,7 +374,7 @@ def parse_project_detail(html: str, source_url: str) -> dict:
             "description": description,
             "status": status,
             "status_claim_review_status": "unverified",
-            "scale": scale,
+            "scale": public_scale,
             "amenities": amenities,
             "source_fields": source_fields,
             "developer_claim_raw": developer,
@@ -667,7 +676,9 @@ def _location_text(node: Tag | str) -> str | None:
     return cleaned
 
 
-def _safe_feature_text(node: Tag) -> str | None:
+def _safe_feature_text(
+    node: Tag, *, preserve_block_boundaries: bool = False
+) -> str | None:
     clone = deepcopy(node)
     for selector in _FEATURE_REMOVE_SELECTORS:
         for unwanted in clone.select(selector):
@@ -680,7 +691,11 @@ def _safe_feature_text(node: Tag) -> str | None:
     safe_lines = [
         safe for line in lines if (safe := _safe_feature_line(line)) is not None
     ]
-    result = _clean_text(" ".join(safe_lines))
+    result = (
+        "\n".join(safe_lines)
+        if preserve_block_boundaries
+        else _clean_text(" ".join(safe_lines))
+    )
     return None if result and _contains_sensitive_feature_text(result) else result
 
 
@@ -700,7 +715,7 @@ def _project_fact_description(soup: BeautifulSoup) -> str | None:
             "du an"
         ):
             table.decompose()
-    return _safe_feature_text(clone)
+    return _safe_feature_text(clone, preserve_block_boundaries=True)
 
 
 def _safe_feature_string(value: str) -> str | None:
@@ -839,8 +854,12 @@ def _scale(soup: BeautifulSoup) -> tuple[dict[str, str] | None, str]:
             key = "raw"
         elif "so toa" in folded or "so block" in folded or "so thap" in folded:
             key = "number_of_towers"
+        elif "so can ho" in folded:
+            key = "number_of_units"
+            scale.setdefault("_number_of_units_label", label)
         elif "so can" in folded:
             key = "number_of_units"
+            scale.setdefault("_number_of_units_label", label)
         elif "so tang" in folded:
             key = "number_of_floors"
         elif "dien tich khu dat" in folded:

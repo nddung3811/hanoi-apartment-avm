@@ -55,7 +55,7 @@ OUTLIER_PATH = ROOT / "data/quality/batdongsan_price_outlier_audit_2967.json"
 REPLAY_PATH = ROOT / "data/quality/batdongsan_replay_2967.json"
 
 NORMALIZER_PATH = ROOT / "experiments/scraping/normalize_batdongsan_units.py"
-NORMALIZER_VERSION = "batdongsan-unit-normalization-quality-v0.1.2"
+NORMALIZER_VERSION = "batdongsan-unit-normalization-quality-v0.1.17"
 
 
 def _load(path: Path) -> dict[str, Any]:
@@ -83,7 +83,7 @@ def _jsonable(value: Any) -> Any:
         return _jsonable(asdict(value))
     if isinstance(value, dict):
         return {str(key): _jsonable(item) for key, item in value.items()}
-    if isinstance(value, (tuple, list)):
+    if isinstance(value, tuple | list):
         return [_jsonable(item) for item in value]
     return value
 
@@ -113,22 +113,49 @@ def _city_by_listing_id(checkpoint: dict[str, Any]) -> dict[str, str]:
 
 
 def _build_two_layer(
-    records: list[dict[str, Any]], normalizer: Any
+    records: list[dict[str, Any]],
+    normalizer: Any,
+    semantic_decisions: dict[str, dict[str, Any]] | None = None,
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     listings: list[dict[str, Any]] = []
     observations: list[dict[str, Any]] = []
     for record in records:
         listing_id = str(record["listing_id"])
         normalized = normalizer.normalize_record(record, ROOT / "data/raw/detail_html")
-        classification = normalized["normalized_classification"]
+        decision = (semantic_decisions or {}).get(listing_id)
+        decision_label = decision.get("final_classification") if decision else None
+        if decision_label == "single_unit":
+            classification = "single_unit_reviewed"
+            units: list[dict[str, Any]] = []
+        elif decision_label in {"multi_unit", "inventory_catalog"}:
+            units, extraction_status = normalizer.extract_explicit_units(
+                record, ROOT / "data/raw/detail_html"
+            )
+            classification = (
+                "multi_unit_extractable" if units else "multi_unit_unextractable"
+            )
+            if extraction_status != "primary_dom":
+                normalized["warnings"] = list(normalized.get("warnings") or []) + [
+                    extraction_status
+                ]
+        elif decision_label == "insufficient_evidence":
+            classification = "uncertain"
+            units = []
+        elif decision is not None:
+            raise ValueError(
+                "Unsupported semantic classification for "
+                f"{listing_id}: {decision_label}"
+            )
+        else:
+            classification = normalized["normalized_classification"]
+            units = normalized["extracted_units"]
         semantics = (
             "single_unit"
-            if classification == "single_unit_clean"
+            if classification in {"single_unit_clean", "single_unit_reviewed"}
             else "multi_unit"
             if classification.startswith("multi_unit")
             else "uncertain"
         )
-        units = normalized["extracted_units"]
         status = (
             "not_needed"
             if semantics == "single_unit"
@@ -136,11 +163,14 @@ def _build_two_layer(
             if units
             else "unextractable"
         )
+        unit_eligibilities = {
+            str(unit.get("eligibility") or "quarantine") for unit in units
+        }
         eligibility = (
             "clean"
-            if semantics == "single_unit" or units
+            if semantics == "single_unit" or "clean" in unit_eligibilities
             else "proxy"
-            if semantics == "multi_unit"
+            if semantics == "multi_unit" or "proxy" in unit_eligibilities
             else "quarantine"
         )
         source = (
@@ -152,6 +182,25 @@ def _build_two_layer(
             if semantics == "multi_unit"
             else "uncertain_form_proxy"
         )
+        semantic_rule = normalized.get("semantic_rule")
+        if decision is not None and not semantic_rule:
+            semantic_rule = (
+                f"semantic_classification:{decision['classification_source']}"
+            )
+        review_fields = (
+            {
+                "semantic_review_label": decision_label,
+                "semantic_review_source": decision.get("classification_source"),
+                "semantic_review_confidence": decision.get(
+                    "classification_confidence"
+                ),
+                "semantic_review_evidence_codes": list(
+                    decision.get("evidence_codes") or []
+                ),
+            }
+            if decision is not None
+            else {}
+        )
         listings.append(
             {
                 "listing_id": listing_id,
@@ -161,22 +210,27 @@ def _build_two_layer(
                 "observation_source": source,
                 "avm_eligibility": eligibility,
                 "normalized_classification": classification,
+                "semantic_rule": semantic_rule,
                 "extracted_units": units,
                 "warnings": list(record.get("parser_warnings", [])),
+                **review_fields,
             }
         )
         if units:
             for index, unit in enumerate(units, start=1):
+                unit_eligibility = str(unit.get("eligibility") or "quarantine")
                 observations.append(
                     {
                         "observation_id": f"{listing_id}:extracted_unit:{index}",
                         "listing_id": listing_id,
                         "observation_type": "extracted_unit",
                         "observation_source": "primary_snapshot_explicit_tuple",
-                        "eligibility": "clean",
+                        "semantic_rule": semantic_rule,
+                        "eligibility": unit_eligibility,
                         "price_vnd": unit["price_vnd"],
                         "area_m2": unit["area_m2"],
                         "unit_tuple": unit,
+                        **review_fields,
                     }
                 )
         else:
@@ -186,10 +240,12 @@ def _build_two_layer(
                     "listing_id": listing_id,
                     "observation_type": source,
                     "observation_source": "listing_primary_fields",
+                    "semantic_rule": semantic_rule,
                     "eligibility": eligibility,
                     "price_vnd": record.get("asking_price_vnd"),
                     "area_m2": record.get("area_m2"),
                     "unit_tuple": None,
+                    **review_fields,
                 }
             )
     return listings, observations
@@ -341,8 +397,8 @@ def _primary_price_fields(
     area = observation.get("area_m2")
     derived = (
         float(price) / float(area)
-        if isinstance(price, (int, float))
-        and isinstance(area, (int, float))
+        if isinstance(price, int | float)
+        and isinstance(area, int | float)
         and area > 0
         else None
     )
@@ -470,23 +526,23 @@ def _build_quality_layers(
             }
         )
     eligible_by_listing = {listing_id: False for listing_id in raw_by_id}
+    observation_eligibilities: dict[str, set[str]] = defaultdict(set)
     for observation in observation_quality:
+        listing_id = str(observation["listing_id"])
+        observation_eligibilities[listing_id].add(observation["eligibility"])
         if observation["eligible_for_price_model"]:
-            eligible_by_listing[str(observation["listing_id"])] = True
+            eligible_by_listing[listing_id] = True
     for row in listing_quality:
-        row["eligible_for_price_model"] = eligible_by_listing[str(row["listing_id"])]
-        listing_observations = [
-            observation
-            for observation in observation_quality
-            if str(observation["listing_id"]) == str(row["listing_id"])
-        ]
+        listing_id = str(row["listing_id"])
+        row["eligible_for_price_model"] = eligible_by_listing[listing_id]
+        statuses = observation_eligibilities[listing_id]
         if row["coordinate_quality"] != "valid":
             row["avm_eligibility"] = "quarantine"
             row["eligibility_reason"] = "coordinate_not_valid"
-        elif any(item["eligibility"] == "clean" for item in listing_observations):
+        elif "clean" in statuses:
             row["avm_eligibility"] = "clean"
             row["eligibility_reason"] = None
-        elif any(item["eligibility"] == "proxy" for item in listing_observations):
+        elif "proxy" in statuses:
             row["avm_eligibility"] = "proxy"
             row["eligibility_reason"] = "observation_not_clean"
         else:
@@ -556,7 +612,7 @@ def _outlier_audit(
     for observation in baseline_observations:
         price = observation.get("price_vnd")
         area = observation.get("area_m2")
-        if not isinstance(price, (int, float)) or not isinstance(area, (int, float)):
+        if not isinstance(price, int | float) or not isinstance(area, int | float):
             continue
         if area <= 0 or price / area <= EXTREME_PRICE_PER_M2_VND:
             continue

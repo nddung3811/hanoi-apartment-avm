@@ -121,6 +121,97 @@ def test_displayed_unit_price_and_non_unit_area_are_quality_signals() -> None:
     assert result["eligible_for_price_model"] is False
 
 
+def test_explicit_land_listing_is_not_eligible_as_an_apartment_observation() -> None:
+    observation = {
+        "observation_type": "confirmed_unit",
+        "eligibility": "clean",
+        "price_vnd": 20_850_000_000,
+        "area_m2": 3208.0,
+    }
+    result = price_quality(
+        observation=observation,
+        raw={
+            "title": "Bán 3.208m2 đất (TMDV) trung tâm P. Ninh Hòa",
+            "area_m2": 3208.0,
+        },
+        price_semantics="exact_total",
+        derived_price_per_m2=6_499_376.56,
+    )
+    assert result == {
+        "price_quality": "misparsed",
+        "price_outlier_reason": "land_listing_area_is_not_apartment_area",
+        "eligible_for_price_model": False,
+    }
+
+
+def test_two_apartments_with_a_combined_area_are_not_one_unit() -> None:
+    observation = {
+        "observation_type": "extracted_unit",
+        "eligibility": "clean",
+        "price_vnd": 80_000_000_000,
+        "area_m2": 545.0,
+        "unit_tuple": {"evidence": "Tổng diện tích: 545m². Giá bán: 80 tỷ all in."},
+    }
+    result = price_quality(
+        observation=observation,
+        raw={
+            "area_m2": 220.0,
+            "description": (
+                "Siêu phẩm 2 căn hộ 3PN và 4PN liền kề: Tổng diện tích: "
+                "545m². Giá bán: 80 tỷ all in."
+            ),
+        },
+        price_semantics="explicit_unit_tuple",
+        derived_price_per_m2=146_788_990.83,
+    )
+    assert result == {
+        "price_quality": "misparsed",
+        "price_outlier_reason": "combined_apartment_area_is_not_single_unit_area",
+        "eligible_for_price_model": False,
+    }
+
+
+def test_apartment_title_is_not_quarantined_for_project_land_copy() -> None:
+    observation = {
+        "observation_type": "confirmed_unit",
+        "eligibility": "clean",
+        "price_vnd": 5_000_000_000,
+        "area_m2": 60.0,
+    }
+    result = price_quality(
+        observation=observation,
+        raw={"title": "Bán căn hộ 2PN tại dự án trên quỹ đất ven sông"},
+        price_semantics="exact_total",
+        derived_price_per_m2=83_333_333.33,
+    )
+    assert result["price_quality"] == "valid"
+    assert result["eligible_for_price_model"] is True
+
+
+def test_project_with_generic_quy_dat_title_is_not_classified_as_a_land_listing() -> (
+    None
+):
+    observation = {
+        "observation_type": "confirmed_unit",
+        "eligibility": "clean",
+        "price_vnd": 8_410_000_000,
+        "area_m2": 73.13,
+    }
+    result = price_quality(
+        observation=observation,
+        raw={
+            "title": (
+                "Chính thức mở bán tòa thương mại tại IA 25 Ciputra - "
+                "Quỹ đất Bộ Công An, chỉ hiếm có 350 căn"
+            )
+        },
+        price_semantics="exact_total",
+        derived_price_per_m2=115_000_000,
+    )
+    assert result["price_quality"] == "valid"
+    assert result["eligible_for_price_model"] is True
+
+
 def test_clean_gate_rejects_invalid_coordinate_even_with_usable_target() -> None:
     result = classify_avm_eligibility(
         base_eligibility="clean",

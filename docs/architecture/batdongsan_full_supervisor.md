@@ -39,6 +39,21 @@ every partition is exhausted. The checkpoint remains authoritative during
 batch turnover and a partial run with blocked partitions; derived artifacts
 may be older until an explicit offline materialization or final completion.
 
+## Tối ưu ghi checkpoint (29/09/2026)
+
+Worker listing vẫn ghi toàn bộ checkpoint theo cách nguyên tử sau mỗi lần thử
+tải tin, nên khi tiến trình dừng đột ngột sẽ không âm thầm bỏ qua ID đã xử lý.
+JSON của checkpoint được ghi gọn hơn. Kết quả lọc thông tin liên hệ khỏi URL
+được tái sử dụng trong cùng worker; mỗi lần ghi vẫn kiểm tra metadata. Khi DOM
+đang chuyển trang, crawler đọc lại trên cùng tab tối đa hai lần, không gửi thêm
+request danh mục. Bộ kiểm tra trang hợp lệ vẫn quyết định có dùng DOM đó hay
+không.
+
+Đo offline trên checkpoint 10.700 ID: thời gian lọc metadata lặp giảm từ
+khoảng 3,6 giây xuống 0,37 giây; kích thước JSON giảm từ 46,7 MB xuống
+39,3 MB. Đây là số đo xử lý local, chưa phải tốc độ tải trang thực tế hoặc
+bằng chứng đã thu thêm listing.
+
 Listing URLs are normalized before navigation or persistence: contact-like
 phone/email values are removed from the path, and query/fragment data is
 discarded while the `-pr<ID>` listing identifier is retained. Existing URL and

@@ -653,6 +653,66 @@ def test_category_helper_uses_final_response_without_page_action() -> None:
     ]
 
 
+def test_category_content_retries_only_same_page_navigation_race() -> None:
+    class FakePage:
+        def __init__(self) -> None:
+            self.reads = 0
+            self.waits = []
+
+        def content(self) -> str:
+            self.reads += 1
+            if self.reads < 3:
+                raise RuntimeError(
+                    "Page.content: Unable to retrieve content because the page "
+                    "is navigating and changing the content."
+                )
+            return "<html>ready</html>"
+
+        def title(self) -> str:
+            return "Ready"
+
+        def wait_for_timeout(self, ms: int) -> None:
+            self.waits.append(ms)
+
+    page = FakePage()
+    assert pilot._stable_category_document(page) == ("<html>ready</html>", "Ready")
+    assert page.reads == 3
+    assert page.waits == [500, 500]
+
+
+def test_category_content_does_not_retry_unrelated_error() -> None:
+    class FakePage:
+        def content(self) -> str:
+            raise RuntimeError("browser closed")
+
+        def wait_for_timeout(self, ms: int) -> None:
+            raise AssertionError("unrelated error must not wait")
+
+    with pytest.raises(RuntimeError, match="browser closed"):
+        pilot._stable_category_document(FakePage())
+
+
+def test_category_content_navigation_retry_is_bounded() -> None:
+    class FakePage:
+        def __init__(self) -> None:
+            self.reads = 0
+            self.waits = 0
+
+        def content(self) -> str:
+            self.reads += 1
+            raise RuntimeError("page is navigating and changing the content")
+
+        def wait_for_timeout(self, ms: int) -> None:
+            assert ms == 500
+            self.waits += 1
+
+    page = FakePage()
+    with pytest.raises(RuntimeError, match="navigating and changing"):
+        pilot._stable_category_document(page)
+    assert page.reads == 3
+    assert page.waits == 2
+
+
 def test_category_helper_can_disable_resources_without_changing_default() -> None:
     calls: list[dict] = []
 

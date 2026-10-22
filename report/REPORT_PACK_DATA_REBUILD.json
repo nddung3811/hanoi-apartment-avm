@@ -1,0 +1,685 @@
+{
+  "schema": "avm.report-pack.data-rebuild.v1",
+  "status": "STATIC_REVIEW_PASS",
+  "development_n": 7972,
+  "historical_test_n": 1242,
+  "no_model_change": true,
+  "no_post_test_tuning": true,
+  "validation_receipt": {
+    "path": "data_review_validation_receipt.json",
+    "sha256": "fddf21480c81646108646984c9202b24e5ad387a82bf99805ce3f62953673fb1"
+  },
+  "source_evidence": {
+    "path": "data/deep_eda_v1/evidence_manifest.json",
+    "sha256": "67bbd334ed5ccb9a8736ff21417d668f7fbc4a605a16a6e3fd547f3cf515cc38"
+  },
+  "base_feature_inventory": {
+    "path": "base_feature_inventory.csv",
+    "sha256": "7109fa29dea28f747a18389ea30b2939e254cfaaa871ebf5b3b5f2820353ab45",
+    "N": 34
+  },
+  "comparable_feature_inventory": {
+    "path": "comparable_feature_inventory.csv",
+    "sha256": "c742aa36200e592844d136b17b7c2a026209f1e9f8333702ecea285de137003b",
+    "N": 18
+  },
+  "figures": {
+    "path": "data/deep_eda_v1/figure_manifest.csv",
+    "sha256": "a9fd33311d565b369b526852095778eb0cb13c1f46d7ebb7c2bb139f45552fdf",
+    "new_figures_n": 36
+  },
+  "questions": {
+    "path": "eda_question_manifest.csv",
+    "sha256": "ce972c8e347f355bdda6046fce3234a4694cae3862ef4002681bc570e2618af9",
+    "N": 37
+  },
+  "pdf_compiled": false,
+  "report_review": "report_review_data_rebuild.md",
+  "NOT_VERIFIED": [
+    "Historical raw JSON file is permission-protected; current parser schema + downstream artifacts checked",
+    "Producer-level root cause/trace of extracted-unit mismatch",
+    "Full raw reparse/GEO replay was not run"
+  ],
+  "asset_pins": [
+    {
+      "path": "base_feature_inventory.csv",
+      "sha256": "7109fa29dea28f747a18389ea30b2939e254cfaaa871ebf5b3b5f2820353ab45",
+      "bytes": 17060
+    },
+    {
+      "path": "comparable_feature_inventory.csv",
+      "sha256": "c742aa36200e592844d136b17b7c2a026209f1e9f8333702ecea285de137003b",
+      "bytes": 14834
+    },
+    {
+      "path": "data_pipeline_inventory.csv",
+      "sha256": "fcb6dc495f4a16c37cbca8959c66815dbb979df7c6a8ded29be86c02a2ad893c",
+      "bytes": 4343
+    },
+    {
+      "path": "eda_findings.md",
+      "sha256": "777775cf4c6268ce255075e941a78b462ebce96e319013e0e756a2aa5a245f44",
+      "bytes": 2284
+    },
+    {
+      "path": "eda_question_manifest.csv",
+      "sha256": "ce972c8e347f355bdda6046fce3234a4694cae3862ef4002681bc570e2618af9",
+      "bytes": 14144
+    },
+    {
+      "path": "eda_summary_statistics.csv",
+      "sha256": "c869130d8b717c8e995467e6c8178990bca0f8b168fffd27c04e66d9605f82e8",
+      "bytes": 9443
+    },
+    {
+      "path": "feature_lineage.csv",
+      "sha256": "3f413c6d74eadf6eea82f37c6248db602af1586caf993b6444819da778d8a497",
+      "bytes": 20753
+    },
+    {
+      "path": "preprocessing_contract.csv",
+      "sha256": "b81b233824747fca57ea404c7ddf57b23513f832c094bbbe08f5a403f90e325e",
+      "bytes": 2331
+    },
+    {
+      "path": "preprocessing_missing_contract.csv",
+      "sha256": "d64f0ad737960d1db30388dd3bf9fee39a11c4d958c4b0519ba517d780d79ef3",
+      "bytes": 34019
+    },
+    {
+      "path": "raw_listing_schema.csv",
+      "sha256": "c9b8e0dffcfd52afeec064015a65fa24f85d6af720c9a22701b7a3ec3108614d",
+      "bytes": 6855
+    },
+    {
+      "path": "data/deep_eda_v1/area_bathrooms.csv",
+      "sha256": "5268605b2ad015a2bd31dd0b7c41d658efb1d84394faf306a89a9b8aea8dd621",
+      "bytes": 239839
+    },
+    {
+      "path": "data/deep_eda_v1/area_bathrooms_group_statistics.csv",
+      "sha256": "3e80706563aa3b531b4a7befb700afe4eba22e3b2b9f73dedfb826a4ea212044",
+      "bytes": 86
+    },
+    {
+      "path": "data/deep_eda_v1/area_bedrooms.csv",
+      "sha256": "bbd4e842b8cb104042c747c3eda467386dd877cded84d23bdc41dc0aedaf02af",
+      "bytes": 253217
+    },
+    {
+      "path": "data/deep_eda_v1/area_bedrooms_group_statistics.csv",
+      "sha256": "ea189babb44f9b5266f35c22bd2cf67cd0aa312943713fc777e8a63eefa3886a",
+      "bytes": 86
+    },
+    {
+      "path": "data/deep_eda_v1/area_ppsqm.csv",
+      "sha256": "17cb04d00b5e78573653fae82fc0d16fdb258174966cc8e5a19c84b64c00cdc3",
+      "bytes": 379221
+    },
+    {
+      "path": "data/deep_eda_v1/area_ppsqm_binned_median.csv",
+      "sha256": "7c2b7c014373b39a56ca09bdcb615186de7769cb009afd6973e1d057a7d0b98a",
+      "bytes": 281
+    },
+    {
+      "path": "data/deep_eda_v1/area_price.csv",
+      "sha256": "6f20f8ab725e0fe24c0d69e4cf72458bdc312e4b52165895bc512f627404227c",
+      "bytes": 285289
+    },
+    {
+      "path": "data/deep_eda_v1/area_price_binned_median.csv",
+      "sha256": "1ca9e1ee4641899f58f05c226a1152c1a38f525e883c75f02391e098e83430a4",
+      "bytes": 157
+    },
+    {
+      "path": "data/deep_eda_v1/cluster_structure.csv",
+      "sha256": "59a10f5fd8b4e91ac3a0110472dbecfb9543c0adf0b7a7e77c29b241b30d233c",
+      "bytes": 201377
+    },
+    {
+      "path": "data/deep_eda_v1/comparable_dispersion.csv",
+      "sha256": "0b6c1d996d0b0dc7809bb7ac2d11bd2393feb7ff70806da8f4b1ae43ac821fba",
+      "bytes": 484572
+    },
+    {
+      "path": "data/deep_eda_v1/comparable_support.csv",
+      "sha256": "c7b748c515cad85ae0dc4a033d75864408ccabc51c4ebf360ddb0be8ed91280f",
+      "bytes": 2174481
+    },
+    {
+      "path": "data/deep_eda_v1/core_distributions.csv",
+      "sha256": "d8f72bd02a03d9cdf7efb5cc0354bebdf410c09902f68039df0b9be1d00ecce5",
+      "bytes": 415157
+    },
+    {
+      "path": "data/deep_eda_v1/co_missingness.csv",
+      "sha256": "e81145f1da05c9f889ba8a1fb12e554e23eab3cb3eabc291971db91ca1814aa6",
+      "bytes": 1043
+    },
+    {
+      "path": "data/deep_eda_v1/development_oof_logical_features.csv",
+      "sha256": "24501903de09e49f3b8c828a6487f751e0167e91c070f1433d2458962ec9d6f6",
+      "bytes": 8874086
+    },
+    {
+      "path": "data/deep_eda_v1/development_test_parity.csv",
+      "sha256": "e5375c2cab1f80be7288577eb3caf61fdd1760409f5a801aa586eee5c6d21739",
+      "bytes": 1533
+    },
+    {
+      "path": "data/deep_eda_v1/evidence_manifest.json",
+      "sha256": "67bbd334ed5ccb9a8736ff21417d668f7fbc4a605a16a6e3fd547f3cf515cc38",
+      "bytes": 7171
+    },
+    {
+      "path": "data/deep_eda_v1/figure_manifest.csv",
+      "sha256": "a9fd33311d565b369b526852095778eb0cb13c1f46d7ebb7c2bb139f45552fdf",
+      "bytes": 21749
+    },
+    {
+      "path": "data/deep_eda_v1/final_development_record_schema.csv",
+      "sha256": "e8198d3e032c404525ee111daf756fbd61c6a254d060c7a38baa586f919b1e38",
+      "bytes": 15892
+    },
+    {
+      "path": "data/deep_eda_v1/fold_matrix_dimensions.csv",
+      "sha256": "a58d5d453ce931a61f911d642e71451fa5a1164094f709223946353ec28b7f9c",
+      "bytes": 202
+    },
+    {
+      "path": "data/deep_eda_v1/fold_model_input.csv",
+      "sha256": "249203596990279954739424e57ee6b68d0eb842a002e6b5fc3b9001c1f24bc9",
+      "bytes": 602
+    },
+    {
+      "path": "data/deep_eda_v1/geo_association_within_city.csv",
+      "sha256": "c6768338e26c5ff071a5f89e168fbe145b3a9aed9f884c7bc69b7a3c346fc739",
+      "bytes": 6929
+    },
+    {
+      "path": "data/deep_eda_v1/geo_distance_airport_m.csv",
+      "sha256": "8863b640ddc4506995230b0ffc08ced7427624ae9cd2339ce52210b23d89fecc",
+      "bytes": 464616
+    },
+    {
+      "path": "data/deep_eda_v1/geo_distance_airport_m_binned_median.csv",
+      "sha256": "4b3f48393b135a7d048c3263b2399b1743e734134ab09cb461ddd5d4497265c0",
+      "bytes": 424
+    },
+    {
+      "path": "data/deep_eda_v1/geo_distance_major_road_m.csv",
+      "sha256": "81028f8e277f90be7b0682dfdfdab5144cc8fcceba10482112c3aae7596cf139",
+      "bytes": 464294
+    },
+    {
+      "path": "data/deep_eda_v1/geo_distance_major_road_m_binned_median.csv",
+      "sha256": "c564f0a556c813f916dced996308bd58a2a414fbbf280199898f291d98af4ccb",
+      "bytes": 421
+    },
+    {
+      "path": "data/deep_eda_v1/geo_distance_primary_center_m.csv",
+      "sha256": "440eb04d2eaf5091ae59866ce97269137341b2fe4a524fea474cc586793a100a",
+      "bytes": 464615
+    },
+    {
+      "path": "data/deep_eda_v1/geo_distance_primary_center_m_binned_median.csv",
+      "sha256": "baaeba07f577b461743197c1e2c0048418e4f913a00c5bb8afedd514726f4ed2",
+      "bytes": 396
+    },
+    {
+      "path": "data/deep_eda_v1/geo_malls_3km.csv",
+      "sha256": "3549f0a79674d27b0a7814c9e8b0b2ae795eca240c3a0c3a68ab491d0cf0cfa1",
+      "bytes": 355393
+    },
+    {
+      "path": "data/deep_eda_v1/geo_malls_3km_binned_median.csv",
+      "sha256": "66966f983ae4e0e6ba5aaa67f49985b5f5de9483e7ac52677a3d3e0646d164a3",
+      "bytes": 163
+    },
+    {
+      "path": "data/deep_eda_v1/geo_poi_density_1km.csv",
+      "sha256": "5ed544074f4c75722150f3fe269a616a0016961eecdf2c84367b5cf48ecc381d",
+      "bytes": 458116
+    },
+    {
+      "path": "data/deep_eda_v1/geo_poi_density_1km_binned_median.csv",
+      "sha256": "cd9c731d9eaae9231aeef2e4ecb5d1124fb8d92ec2258ee4b84dd04d4a0c8adb",
+      "bytes": 410
+    },
+    {
+      "path": "data/deep_eda_v1/geo_relationships.csv",
+      "sha256": "8c7af59e2c1fba5904d31e554995c707f5b8cf047261ad5e7fe7febb9d70cf2a",
+      "bytes": 1052052
+    },
+    {
+      "path": "data/deep_eda_v1/geo_road_density_1km.csv",
+      "sha256": "bc52dd60401288de4f99f39900082189c44fac38fdef6b994a304385e03045bf",
+      "bytes": 450622
+    },
+    {
+      "path": "data/deep_eda_v1/geo_road_density_1km_binned_median.csv",
+      "sha256": "5508aa3ca56bb652aedeab9975c1b4db04764f16a686a7c869eb2680703aabf4",
+      "bytes": 345
+    },
+    {
+      "path": "data/deep_eda_v1/key_findings.json",
+      "sha256": "5c6bc28de6c5edc00275f6415bd838f021112ff04d2c2e83ecdbaf02f8ff2a36",
+      "bytes": 1266
+    },
+    {
+      "path": "data/deep_eda_v1/listing_unit_structure.csv",
+      "sha256": "b3a894dff9765bb04d3b202e0206905e3db6b753b1283f47222e251cbf50f977",
+      "bytes": 140472
+    },
+    {
+      "path": "data/deep_eda_v1/missing_by_city.csv",
+      "sha256": "d95a46806e76a7a1a68c090ba7039a0356c0c4bbcc0d8857de8110ff706ced70",
+      "bytes": 4028
+    },
+    {
+      "path": "data/deep_eda_v1/missing_by_feature_group.csv",
+      "sha256": "95c7dafb59e34c321ba20a5dc3239976521c6e6cd58ed6c049cf5c4f4dfdbd65",
+      "bytes": 449
+    },
+    {
+      "path": "data/deep_eda_v1/missing_pattern.csv",
+      "sha256": "7f4e69f6d095fa55f5d3522f6efad5ecf85bc123c83fe720539debb567585c39",
+      "bytes": 8499
+    },
+    {
+      "path": "data/deep_eda_v1/missing_states_all_fields.csv",
+      "sha256": "7f4e69f6d095fa55f5d3522f6efad5ecf85bc123c83fe720539debb567585c39",
+      "bytes": 8499
+    },
+    {
+      "path": "data/deep_eda_v1/multi_unit_source_example.csv",
+      "sha256": "c74e4a214b92ab386bedad930268452fed0f5cf7430f532d1f5d3bb296e47eb4",
+      "bytes": 694
+    },
+    {
+      "path": "data/deep_eda_v1/numeric_association.csv",
+      "sha256": "e6a9a2988f48dedffff89c3e35d576094befcea009790806c1549879b6721ff1",
+      "bytes": 5500
+    },
+    {
+      "path": "data/deep_eda_v1/observation_subtype_by_origin.csv",
+      "sha256": "7aff6065a32ee9722ecede7c9a196414249a986bd84c500c0518c39dcfbd0202",
+      "bytes": 170
+    },
+    {
+      "path": "data/deep_eda_v1/observation_subtype_composition.csv",
+      "sha256": "110df1b918cf4b5fbd3a42b8aa789f3ad898974f746178bf20ad2396e3b8439b",
+      "bytes": 176
+    },
+    {
+      "path": "data/deep_eda_v1/ppsqm_bathrooms.csv",
+      "sha256": "48a6563edf7f41897595ec48d676bc90c05d7fa47c03ff1444e4e6c3cf65c40d",
+      "bytes": 315476
+    },
+    {
+      "path": "data/deep_eda_v1/ppsqm_bathrooms_group_statistics.csv",
+      "sha256": "039c2817235912fee350c11ea73c9f2648a3ad5205c456d85bff801123491957",
+      "bytes": 110
+    },
+    {
+      "path": "data/deep_eda_v1/ppsqm_bedrooms.csv",
+      "sha256": "d0020568dbc65654c692556652e2b6288c35ea78b4ee55c55cb93f94bb264c5f",
+      "bytes": 332958
+    },
+    {
+      "path": "data/deep_eda_v1/ppsqm_bedrooms_group_statistics.csv",
+      "sha256": "2fe38501a5852aa7ac96df72b47853011e9f6b075aea39fa3826f3d8f22db585",
+      "bytes": 138
+    },
+    {
+      "path": "data/deep_eda_v1/ppsqm_city.csv",
+      "sha256": "0af31bcb8fd95ac77f8131f58afc61efe95ec4fa448ed556cb37470d078bcb4c",
+      "bytes": 356278
+    },
+    {
+      "path": "data/deep_eda_v1/ppsqm_city_group_statistics.csv",
+      "sha256": "3c658d88c90a423245256702a106dfc26e202d659390f0e55ced58706c7dda03",
+      "bytes": 331
+    },
+    {
+      "path": "data/deep_eda_v1/ppsqm_district.csv",
+      "sha256": "40d59b5ad54d9e89f59275233514092f472bd73f19cefe81e65bd4ad86238e1d",
+      "bytes": 270083
+    },
+    {
+      "path": "data/deep_eda_v1/ppsqm_district_group_statistics.csv",
+      "sha256": "422136af30f0473f52559b82e6ea339e80ae823f937af6e8c524be7e69b9d0b9",
+      "bytes": 565
+    },
+    {
+      "path": "data/deep_eda_v1/ppsqm_project.csv",
+      "sha256": "cd6b43926c5b10067ebba5b5ab50d3690619f4f349efbf88304f3bdde5872c67",
+      "bytes": 59789
+    },
+    {
+      "path": "data/deep_eda_v1/preexisting_robust_signal.csv",
+      "sha256": "0ad472fe6516d60bdc46d0eeed87fd98d71cc1e3892c2522f2f4996ae05fc068",
+      "bytes": 530366
+    },
+    {
+      "path": "data/deep_eda_v1/previous_report_validation_receipt.json",
+      "sha256": "ed784461c208832deff3119416436d126d8d93048f94752695d1e51d1ff1caf3",
+      "bytes": 1750
+    },
+    {
+      "path": "data/deep_eda_v1/price_area_band.csv",
+      "sha256": "670ce5aa8ad8136f396e1771363fd1fba6964514e2fd321e5ca40ba2773573f5",
+      "bytes": 346995
+    },
+    {
+      "path": "data/deep_eda_v1/price_area_band_group_statistics.csv",
+      "sha256": "8d7e7c70a6fe994207eb0d7a25b7543fa375f232a227bc009bf8bd6bbec1e2dc",
+      "bytes": 122
+    },
+    {
+      "path": "data/deep_eda_v1/price_bathrooms.csv",
+      "sha256": "a607298d6f3a2a6a5b8705c3e636403c42b9e9fab626d1c7cc7a98cd43bed5da",
+      "bytes": 235194
+    },
+    {
+      "path": "data/deep_eda_v1/price_bathrooms_group_statistics.csv",
+      "sha256": "f0fa2e0688c93972826f6ef7e6f5fe0e34015031ce4838e73581312f3678b2b5",
+      "bytes": 84
+    },
+    {
+      "path": "data/deep_eda_v1/price_bedrooms.csv",
+      "sha256": "7b6c89c6fcaa5d230424b4fa10f5a1d7c3040d42340657c881d7f44c3faedb48",
+      "bytes": 248317
+    },
+    {
+      "path": "data/deep_eda_v1/price_bedrooms_group_statistics.csv",
+      "sha256": "1a77ce349891b4793a1eeb9e94ad689c29a970d543a1459f664d09bb9973e4a0",
+      "bytes": 86
+    },
+    {
+      "path": "data/deep_eda_v1/project_cluster_summary.json",
+      "sha256": "6dea16f3bc3cec000e8d03b154612e8656d75e223ae8ecb51939ee35b508adda",
+      "bytes": 404
+    },
+    {
+      "path": "data/deep_eda_v1/project_statistics.csv",
+      "sha256": "548493defe3ecaf3a8996baed1b69d5e7a972cfdab3be6a0357f74d4b871f457",
+      "bytes": 150387
+    },
+    {
+      "path": "data/deep_eda_v1/project_support.csv",
+      "sha256": "548493defe3ecaf3a8996baed1b69d5e7a972cfdab3be6a0357f74d4b871f457",
+      "bytes": 150387
+    },
+    {
+      "path": "data/deep_eda_v1/property_cluster_statistics.csv",
+      "sha256": "59a10f5fd8b4e91ac3a0110472dbecfb9543c0adf0b7a7e77c29b241b30d233c",
+      "bytes": 201377
+    },
+    {
+      "path": "data/deep_eda_v1/quality_before_after.csv",
+      "sha256": "f40086f12dfd02b229f3c61e6b6b2a7b99fcecf2a8b99fe91ec86c8a2404b8ac",
+      "bytes": 1112378
+    },
+    {
+      "path": "data/deep_eda_v1/quality_waterfall.csv",
+      "sha256": "b7afae325f8d502c3b77a7f02eefd04a3f58e6fd0d710f9793f26218eed156d9",
+      "bytes": 1003
+    },
+    {
+      "path": "data/deep_eda_v1/raw_to_features.csv",
+      "sha256": "8a6a8efdddb3f8345091a1f138ba4afaae0ae926e92a3c4bc6526aa9a65e8f96",
+      "bytes": 767
+    },
+    {
+      "path": "data/deep_eda_v1/reference_analysis.csv",
+      "sha256": "6d1915c1d3b426961f53372c42e082db71cf688a5b48fa65dec44155fd5d2b6c",
+      "bytes": 902420
+    },
+    {
+      "path": "data/deep_eda_v1/reference_fallback_error.csv",
+      "sha256": "38a9dae203bd2d8721a88e6c11f902c343418d9659c8ddc204c8714c8fa9381e",
+      "bytes": 400
+    },
+    {
+      "path": "data/deep_eda_v1/reference_oof_diagnostics.csv",
+      "sha256": "6d1915c1d3b426961f53372c42e082db71cf688a5b48fa65dec44155fd5d2b6c",
+      "bytes": 902420
+    },
+    {
+      "path": "data/deep_eda_v1/reference_support_error.csv",
+      "sha256": "70146f51720e6768f0f65042bd91ed5e2012d98011125685ec7dd6d7a61d4315",
+      "bytes": 281
+    },
+    {
+      "path": "data/deep_eda_v1/reference_support_fallback_cross.csv",
+      "sha256": "bd89671db461e1ff7e12a8c5954c03c53b6a46e9bd425fccdc12dbd7c4294542",
+      "bytes": 916
+    },
+    {
+      "path": "data/deep_eda_v1/saved_preprocessor_readonly_audit.json",
+      "sha256": "2a09f9f6fc16b0057eed416faa242f8bf5d696b10055e6fa7e87fb395aaeaa75",
+      "bytes": 10531
+    },
+    {
+      "path": "data/deep_eda_v1/spearman_ranked.csv",
+      "sha256": "0d62aa4f84887c3246c15f7a21e5da26fa23aa15fb16d5ba73fdcbabce0c9053",
+      "bytes": 14668
+    },
+    {
+      "path": "data/deep_eda_v1/structural_relationships.csv",
+      "sha256": "294a69921277e9aeae5336b63d9a6597c4a87aedc9d3edc82f103636ff92e47d",
+      "bytes": 444804
+    },
+    {
+      "path": "data/deep_eda_v1/subject_comparable_profile.csv",
+      "sha256": "3c5bd9adc5a36faeb44f8a5a95913aaf65ac7712297b8fc1c25e79a43da7e0a6",
+      "bytes": 2215846
+    },
+    {
+      "path": "data/deep_eda_v1/table_missing_treatment.csv",
+      "sha256": "9c9d4e9bdad4f673a6ad7cd9595197340369784e63e54282024e911451b3e4ed",
+      "bytes": 816
+    },
+    {
+      "path": "data/deep_eda_v1/table_numeric_summary.csv",
+      "sha256": "c2ab33ab94c0291c9804acd8b0b8db193c0b0ff3ed755c0965c02ff176a71dc3",
+      "bytes": 330
+    },
+    {
+      "path": "data/deep_eda_v1/table_quality_actions.csv",
+      "sha256": "e2fb11337fe9ef22a449689e85df685d1c6723ae9642a2d617ea8a086b1e9444",
+      "bytes": 1383
+    },
+    {
+      "path": "data/deep_eda_v1/train_test_city_composition.csv",
+      "sha256": "95a4e6ca2e0ac285433250e2997c318b28606861b5f40ff922964ad37bc0419a",
+      "bytes": 1473
+    },
+    {
+      "path": "data/deep_eda_v1/train_test_descriptive_parity.csv",
+      "sha256": "e5375c2cab1f80be7288577eb3caf61fdd1760409f5a801aa586eee5c6d21739",
+      "bytes": 1533
+    },
+    {
+      "path": "figures/deep_eda_v1/area_bathrooms.png",
+      "sha256": "b33968cdd6afd61f12801985e614650f1e63f6b1455f18607bc022097361553d",
+      "bytes": 54637
+    },
+    {
+      "path": "figures/deep_eda_v1/area_bedrooms.png",
+      "sha256": "e5a05a16e2d410401af77a4f9691662436c4b36eeba3af8ca761e39c7e524616",
+      "bytes": 52448
+    },
+    {
+      "path": "figures/deep_eda_v1/area_ppsqm.png",
+      "sha256": "6881b10bc275179c309a85cd032211a235b1ff266406f65178dec3ed7c5ab9a0",
+      "bytes": 136787
+    },
+    {
+      "path": "figures/deep_eda_v1/area_price.png",
+      "sha256": "6ff15bc2b2d0929edd65414c6b694a91a274828e8844b5ce5b886935c783b521",
+      "bytes": 119030
+    },
+    {
+      "path": "figures/deep_eda_v1/cluster_structure.png",
+      "sha256": "5a1acf1d3f3474ffd8566b4c3a71ef357bace186e06ed987711f8c297199b09e",
+      "bytes": 40275
+    },
+    {
+      "path": "figures/deep_eda_v1/comparable_dispersion.png",
+      "sha256": "cc302773fd2cef66da49ccec49a640ed09433d23acac676106da5fde0393978e",
+      "bytes": 46165
+    },
+    {
+      "path": "figures/deep_eda_v1/comparable_support.png",
+      "sha256": "75aaa422c18dd8cefb6204053255b66b584336c6c2467a4bbaa744265d694e1a",
+      "bytes": 101326
+    },
+    {
+      "path": "figures/deep_eda_v1/core_distributions.png",
+      "sha256": "e807ac2eb09772d86e2487d63e34bc995e04b23c95553d3a43b0e31e9ef89c79",
+      "bytes": 88271
+    },
+    {
+      "path": "figures/deep_eda_v1/development_test_parity.png",
+      "sha256": "3fa99414eb076ec407260e89780ba092cbe07bd0b784031fd8e8b5552ea2e7aa",
+      "bytes": 81983
+    },
+    {
+      "path": "figures/deep_eda_v1/fold_model_input.png",
+      "sha256": "d1bc10ae9b05ae9308dbe1c2a5662dbba3d15d4cb12ef11ebffcd4287089453a",
+      "bytes": 116861
+    },
+    {
+      "path": "figures/deep_eda_v1/geo_distance_airport_m.png",
+      "sha256": "05e583eb5009a0ee7f5f631fa0d33537786a023d31f8ddc1d09aec0d7ac1fc0b",
+      "bytes": 85015
+    },
+    {
+      "path": "figures/deep_eda_v1/geo_distance_major_road_m.png",
+      "sha256": "8886665c25f85ab63cbfd4a1d4dce966fbb53650f3118c7a5a62699e9a3b9e4a",
+      "bytes": 77324
+    },
+    {
+      "path": "figures/deep_eda_v1/geo_distance_primary_center_m.png",
+      "sha256": "825ba56e844143e3fd90768410097741ea5eddeeeae83432691aa897dc7a9d94",
+      "bytes": 85322
+    },
+    {
+      "path": "figures/deep_eda_v1/geo_malls_3km.png",
+      "sha256": "0df79ba10871003452376f83f0ce2c715e9d0985a5fa0cb89d1341e874850178",
+      "bytes": 101512
+    },
+    {
+      "path": "figures/deep_eda_v1/geo_poi_density_1km.png",
+      "sha256": "885938c460b981e5b251d8ab47e6d706db657446d9b2a5aac6be44cf0aa333af",
+      "bytes": 85913
+    },
+    {
+      "path": "figures/deep_eda_v1/geo_relationships.png",
+      "sha256": "4d5bed2a277d5168f314fc43241e509f436b467e45fce3bebc983e96fc7ba938",
+      "bytes": 529494
+    },
+    {
+      "path": "figures/deep_eda_v1/geo_road_density_1km.png",
+      "sha256": "251e4b5aa95592efb198e1d51e0793f0bc39391d8977c5866861e18ab07fc633",
+      "bytes": 115204
+    },
+    {
+      "path": "figures/deep_eda_v1/missing_by_city.png",
+      "sha256": "3525720ff7704827faad67e9bb144ffee2da5e1f63ad8bf19fc3127ee2420087",
+      "bytes": 93522
+    },
+    {
+      "path": "figures/deep_eda_v1/missing_pattern.png",
+      "sha256": "38b82914618f6f8f5ff6e410541c9bfa399f9bb58dba2e3b40e70d0e4354f367",
+      "bytes": 202886
+    },
+    {
+      "path": "figures/deep_eda_v1/numeric_association.png",
+      "sha256": "b460c8d174c57fcc109344189a086ed42af523e60391630fad7dd007b5bdaca2",
+      "bytes": 234489
+    },
+    {
+      "path": "figures/deep_eda_v1/ppsqm_bathrooms.png",
+      "sha256": "3221c08aed58daa7806a579a15bc663eb98f68f730812401012c07986a24692d",
+      "bytes": 46392
+    },
+    {
+      "path": "figures/deep_eda_v1/ppsqm_bedrooms.png",
+      "sha256": "4fdab61d82110da0feaf8fa0bab9770a81062934da925cac96c64b9339a070f4",
+      "bytes": 46264
+    },
+    {
+      "path": "figures/deep_eda_v1/ppsqm_city.png",
+      "sha256": "eb3ccdcf995e6a73a8c1f65f0812b572baeb1ec5d3de890c50ebc0c51fe7b21a",
+      "bytes": 95856
+    },
+    {
+      "path": "figures/deep_eda_v1/ppsqm_district.png",
+      "sha256": "de8e87bcf9e516068756a7bd44584a1ea5538b3e6415951596bd05daa19cdb11",
+      "bytes": 143373
+    },
+    {
+      "path": "figures/deep_eda_v1/ppsqm_project.png",
+      "sha256": "51124d0a03476069e34517bd8b7907edd082b8e1aaf8d22c6c7a9501661f1163",
+      "bytes": 101464
+    },
+    {
+      "path": "figures/deep_eda_v1/preexisting_robust_signal.png",
+      "sha256": "b222c1e71cadd0299509873c5ea9d1eb3b2ef59b81a96ccd09f3432a46332fe5",
+      "bytes": 109704
+    },
+    {
+      "path": "figures/deep_eda_v1/price_area_band.png",
+      "sha256": "d37cfec8b96b41393fd9d1fb96adf96277b3ed92a3320ffb465e3ef720a02f2d",
+      "bytes": 53307
+    },
+    {
+      "path": "figures/deep_eda_v1/price_bathrooms.png",
+      "sha256": "efe508ea0213773be9ed8b992131a0bade9579c764a8cfd0b56f9151ed30c297",
+      "bytes": 44923
+    },
+    {
+      "path": "figures/deep_eda_v1/price_bedrooms.png",
+      "sha256": "fe2f1ce8a11bd2fae503e8e2f0508a93e5f467533734c65da0d3031f60b8e792",
+      "bytes": 45068
+    },
+    {
+      "path": "figures/deep_eda_v1/project_support.png",
+      "sha256": "00fa493b932054415f6d083413527330ea1f1d6ea49f32745b88a2b198e32441",
+      "bytes": 38716
+    },
+    {
+      "path": "figures/deep_eda_v1/quality_before_after.png",
+      "sha256": "59c2c53e86148f84a7385af446f9e4a4fbb4e4e6a3f5f45f4c048e9b9accba68",
+      "bytes": 63231
+    },
+    {
+      "path": "figures/deep_eda_v1/quality_waterfall.png",
+      "sha256": "67d5c49e7138c1ad39d9298a780a2407317b51ec3e8e707d3c9ef584f00dde28",
+      "bytes": 72979
+    },
+    {
+      "path": "figures/deep_eda_v1/raw_to_features.png",
+      "sha256": "91ab0b2e993c3bd24a4260010d4e3c86cba2d85f8a310541bae81be77444881f",
+      "bytes": 117594
+    },
+    {
+      "path": "figures/deep_eda_v1/reference_analysis.png",
+      "sha256": "057c51c21399b8455177bc3452250c97a973303315604f39b5abe5d1cdc5e79e",
+      "bytes": 146466
+    },
+    {
+      "path": "figures/deep_eda_v1/structural_relationships.png",
+      "sha256": "ec75ef3f795752736d9216b6c9bd5c57607cb77219e0f279794f82d2e9754dc3",
+      "bytes": 86213
+    },
+    {
+      "path": "figures/deep_eda_v1/subject_comparable_profile.png",
+      "sha256": "35b627803fae5178d9a2669e8af47662032157e561fa84d59adcc022c28b89db",
+      "bytes": 123672
+    }
+  ]
+}

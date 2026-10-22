@@ -1,0 +1,10 @@
+Trường nguồn,Vấn đề,Xử lý,Biến sau chuẩn hóa,Biến mô hình,Fit theo fold?,Verified
+Giá nguồn,"tỷ/triệu, đơn giá, khoảng giá",Chuẩn hóa về VND; giữ ngữ nghĩa; chỉ sửa theo bằng chứng duy nhất,asking_price_vnd,Nhãn log giá; không đưa vào X,Không học theo fold; target chỉ làm tham chiếu trong fit,PARTIAL: upstream numeric semantics verified; producer trace for extracted-unit mismatch NOT VERIFIED
+Diện tích,m²/range/cách đo,Yêu cầu hữu hạn >0; giữ cách đo; không tự đổi thông thủy/tim tường,area_m2,area_log và giá theo diện tích/tham chiếu,Log cố định; scaler fit-only,YES
+Phòng ngủ/phòng tắm,"thiếu, tin nhiều căn",Dùng số của căn; phòng tắm extracted_unit không suy từ tin chung,bedrooms/bathrooms,Giá trị số + báo thiếu,Trung vị và scaler fit-only,YES
+Dự án,"alias, thiếu, ít căn",ID từ explicit_project_href; chưa xác nhận không tự nối theo tên,project_id,project_id; project_cluster_count_log1p,Ngưỡng 5 cluster trong fit; encoder fit-only,YES
+Thành phố/quận,thiếu,Giữ giá trị chuẩn hóa; thiếu → UNKNOWN,city/district,one-hot; district_missing,Encoder fit-only,YES
+Tọa độ,không hợp lệ/chưa có ánh xạ,Kiểm tra vị trí và nối sidecar theo ID; tọa độ không là cột trực tiếp trong bộ 34,latitude/longitude + geo values,15 biến khoảng cách/tiện ích,GEO độc lập target; median/scaler fit-only,YES
+Thuộc tính tin,không được sử dụng trong contract hiện hành,Khóa bảy trường về None ngay tại adapter,None → UNKNOWN,Bảy trường phân loại một mức UNKNOWN,Không tự khai thác lại dữ liệu; encoder fit-only,YES
+Giá/diện tích các căn tham chiếu,rò rỉ giá căn cần dự báo,Đại diện mỗi cluster; cấp dự án/quận/thành phố/toàn tập,reference_ppsqm; support; fallback,3 số + 1 loại tham chiếu,Nested cho train; outer-fit cho query,YES
+Các căn V6 chọn,thiếu rooms/support không đều,Chọn tối đa 5 cluster; trọng số theo khoảng cách + tier; không đổi membership,price/area/bed/bath của selected donors,18 đặc trưng bổ sung,Nested/outer-fit; imputer/scaler/encoder fit-only,YES

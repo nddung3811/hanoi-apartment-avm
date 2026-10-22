@@ -1,0 +1,23 @@
+\begingroup\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{lrrrrrr}
+\caption{Metrics phần trăm của cả hai bộ; OOF N=7.842, tập test N=1.229.}\label{tab:v2-both-relative}\\
+\toprule Mô hình / bộ & Đánh giá & MAPE & MdAPE & P90 & P95 & Within20\\ \midrule
+\endfirsthead
+\toprule Mô hình / bộ & Đánh giá & MAPE & MdAPE & P90 & P95 & Within20\\ \midrule\endhead
+LightGBM/34 & OOF & 10,146 & 6,397 & 22,600 & 31,329 & 87,694 \\
+LightGBM/34 & Tập test & 9,342 & 6,177 & 19,261 & 25,620 & 90,806 \\
+LightGBM/52 & OOF & 10,349 & 6,632 & 23,203 & 31,791 & 86,776 \\
+LightGBM/52 & Tập test & 9,275 & 6,096 & 19,720 & 24,507 & 90,561 \\
+XGBoost/34 & OOF & 10,357 & 6,540 & 22,895 & 31,618 & 86,917 \\
+XGBoost/34 & Tập test & 9,603 & 6,609 & 19,598 & 25,230 & 90,643 \\
+XGBoost/52 & OOF & 10,366 & 6,597 & 23,288 & 32,140 & 87,082 \\
+XGBoost/52 & Tập test & 9,361 & 6,308 & 19,854 & 26,462 & 90,155 \\
+CatBoost/34 & OOF & 10,502 & 6,777 & 22,652 & 31,229 & 86,980 \\
+CatBoost/34 & Tập test & 9,694 & 6,614 & 19,235 & 25,824 & 90,643 \\
+CatBoost/52 & OOF & 10,521 & 6,774 & 23,087 & 31,439 & 86,929 \\
+CatBoost/52 & Tập test & 9,624 & 6,534 & 19,297 & 26,263 & 90,480 \\
+ExtraTrees/34 & OOF & 9,828 & 5,851 & 22,318 & 31,095 & 88,001 \\
+ExtraTrees/34 & Tập test & 9,132 & 5,795 & 19,206 & 24,642 & 90,724 \\
+ExtraTrees/52 & OOF & 9,925 & 6,050 & 22,354 & 31,410 & 88,154 \\
+ExtraTrees/52 & Tập test & 9,048 & 5,873 & 19,245 & 25,378 & 90,399 \\
+\bottomrule\end{longtable}\endgroup

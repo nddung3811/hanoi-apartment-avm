@@ -14,6 +14,13 @@ from avm.modeling.offline_experiment import (
     run_offline_experiment,
     sha256_file,
 )
+from avm.timestamp_evidence import VERIFIED_TIMESTAMP_PROVENANCE
+
+TRUSTED_TIME_PROVENANCE = {
+    "crawler_acquisition_time",
+    "operator_supplied",
+    VERIFIED_TIMESTAMP_PROVENANCE,
+}
 
 
 def main() -> int:
@@ -48,8 +55,7 @@ def main() -> int:
         rows = tuple(
             row
             for row in rows
-            if row.observed_at_provenance
-            in {"crawler_acquisition_time", "operator_supplied"}
+            if row.observed_at_provenance in TRUSTED_TIME_PROVENANCE
         )
     if not rows:
         parser.error("No observations remain after city/timestamp filters")

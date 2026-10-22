@@ -1,0 +1,13 @@
+\begingroup\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{p{0.22\textwidth}p{0.3\textwidth}p{0.38\textwidth}}
+\caption{Xử lý thiếu theo từng nhóm biến.}\label{tab:data-missing-treatment}\\
+\toprule Nhóm & Biểu diễn thiếu & Xử lý đã áp dụng \\ \midrule
+\endfirsthead
+\toprule Nhóm & Biểu diễn thiếu & Xử lý đã áp dụng \\ \midrule\endhead
+Số phòng và GEO & Thiếu số; giá trị 0 hợp lệ được giữ riêng & Điền trung vị, chuẩn hóa và thêm cột báo thiếu; tham số học từ phần huấn luyện \\
+Biến tham chiếu/tương đồng & Không đủ số liệu thì giữ thiếu; số hỗ trợ có thể bằng 0 & Cùng cách xử lý số; giá tham chiếu chỉ tạo từ phần huấn luyện \\
+Thành phố, quận và cấp tham chiếu & Thiếu thì biểu diễn là chưa xác định & Mã hóa nhị phân theo phần huấn luyện; giá trị mới có các cột bằng 0 \\
+Dự án & Thiếu thì chưa xác định; dưới 5 nhóm tài sản thì gộp nhóm dự án ít dữ liệu & Số hỗ trợ và danh sách loại chỉ lấy từ phần huấn luyện \\
+Bảy thuộc tính tin & Chưa có thông tin dùng nhất quán & Giữ trong danh sách đặc trưng; chưa cung cấp thông tin phân biệt giữa các căn \\
+Biến hoàn toàn thiếu trong phần huấn luyện & Không có trung vị & Giữ cột, điền 0 và bật cột báo thiếu \\
+\bottomrule\end{longtable}\endgroup

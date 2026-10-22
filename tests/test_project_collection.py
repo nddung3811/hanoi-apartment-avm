@@ -68,6 +68,7 @@ def _collect(
     skip_fetch_errors: bool = False,
     defer_replay: bool = False,
     include_project_ids: set[str] | None = None,
+    recheck_invalid: bool = False,
 ) -> dict:
     kwargs = dict(paths)
     kwargs.update(
@@ -79,6 +80,7 @@ def _collect(
             "skip_fetch_errors": skip_fetch_errors,
             "defer_replay": defer_replay,
             "include_project_ids": include_project_ids,
+            "recheck_invalid": recheck_invalid,
         }
     )
     if sleep is not None:
@@ -562,6 +564,36 @@ def test_invalid_project_is_quarantined_on_next_batch(tmp_path: Path) -> None:
     assert second["successful_total"] == 1
     assert second["stop_reason"] == "invalid_pending_review"
     assert calls == [_candidate_url("101"), _candidate_url("202")]
+
+
+def test_invalid_project_can_be_rechecked_once(tmp_path: Path) -> None:
+    candidates_path = tmp_path / "candidates.json"
+    _write_candidates(candidates_path, ["101"])
+    paths = _paths(tmp_path)
+    invalid = FakeResponse(
+        b"<html><h1>Shell only</h1></html>",
+        status=200,
+        url=_candidate_url("101"),
+    )
+    first = _collect(candidates_path, paths, fetch=lambda _: invalid)
+    assert first["stop_reason"] == "invalid_response"
+
+    valid = FakeResponse(
+        b"<html><title>Demo</title><body><h1>Demo</h1>"
+        b"<div data-field='location'>Hanoi</div></body></html>",
+        status=200,
+        url=_candidate_url("101"),
+    )
+    second = _collect(
+        candidates_path,
+        paths,
+        fetch=lambda _: valid,
+        max_details=1,
+        include_project_ids={"101"},
+        recheck_invalid=True,
+    )
+    assert second["successful_total"] == 1
+    assert second["invalid_pending_review"] == 0
 
 
 def test_load_candidates_rejects_invalid_project_urls_and_ids(tmp_path: Path) -> None:

@@ -1,0 +1,42 @@
+\chapter{Giải thích mô hình bằng SHAP}\label{ch:shap}
+\section{Mô hình, mẫu giải thích và thang giá}
+SHAP giải thích mô hình ExtraTrees trên tập A, bộ 34 đặc trưng \citep{shap}. Mỗi dòng mẫu được giải thích bằng mô hình của fold không học dòng đó. Mẫu ngẫu nhiên được chọn bằng quy tắc tái lập gồm 200 dòng mỗi fold, tổng 1.000/7.842 dòng, tương đương 12,75\%. Phần SHAP này chỉ phân tích tập phát triển. Dự báo tái lập đã được kiểm tra trên đủ 7.842 bản ghi OOF; đẳng thức tổng đóng góp SHAP được kiểm tra chính xác trên mẫu 1.000 bản ghi, không phải toàn tập.
+
+
+\begin{equation}
+\log(\widehat{y}_i)=b_i+\sum_j\phi_{ij}.
+\end{equation}
+$b_i$ là giá trị nền của mô hình fold; $\phi_{ij}$ là đóng góp SHAP trên log giá. Không trình bày chúng như số tiền VND trực tiếp. Với tổng một nhóm biến, $\exp(\sum\phi)$ là hệ số nhân trong phép phân rã dự báo, không phải tác động nhân quả.
+\section{Vai trò giá tham chiếu, cấu trúc và vị trí}
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.98\linewidth,height=.46\textheight,keepaspectratio]{figures/reviewed_v2/shap_global.png}
+\caption{Trung bình trị tuyệt đối SHAP sau khi gộp cột mã hóa về đặc trưng logic, mẫu OOF N=1.000. Tỷ trọng nhóm là tổng trung bình trị tuyệt đối SHAP của các đặc trưng logic, không phải tỷ lệ phương sai được giải thích.}\label{fig:v2-shap_global}
+\end{figure}
+
+Giá tham chiếu chiếm 70,30\% tổng trung bình trị tuyệt đối SHAP của các đặc trưng logic; cấu trúc căn 17,00\%; GEO/vị trí 12,04\%; phân loại khác 0,66\%. Biến giá tham chiếu tổng gồm log diện tích cộng log đơn giá tham chiếu nằm trong nhóm giá tham chiếu, không xếp vào nhóm “khác”.
+
+Tỷ trọng lớn của nhóm giá tham chiếu không đến từ việc giá của dòng đang dự báo tham gia vào phép tính tham chiếu; các giá tham chiếu trong phân tích OOF chỉ được tạo từ phần huấn luyện tương ứng.
+
+Mô hình hành xử chủ yếu như giá tham chiếu kèm điều chỉnh cấu trúc và vị trí. Các biến liên quan cùng chia đóng góp SHAP; không cộng tỷ trọng để suy ra đóng góp nhân quả của giá tham chiếu hay diện tích. Các thuộc tính tin chưa được khai thác trong mô hình có SHAP bằng 0 trong mẫu.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.98\linewidth,height=.46\textheight,keepaspectratio]{figures/reviewed_v2/shap_beeswarm.png}
+\caption{Chiều và độ phân tán SHAP của tám biến mạnh nhất trong mẫu. Màu chỉ giá trị biến; với biến phân loại, màu không có nghĩa thứ tự.}\label{fig:v2-shap_beeswarm}
+\end{figure}
+
+
+
+
+Đồ thị quan hệ SHAP với các biến số và phân bố đóng góp của nhóm giá tham chiếu nằm ở phụ lục.
+
+\section{Ví dụ cục bộ}
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.98\linewidth,height=.49\textheight,keepaspectratio]{figures/reviewed_v2/shap_local.png}
+\caption{Bốn ví dụ chọn từ mẫu bằng tiêu chí đã lưu: APE thấp, điển hình, APE lớn nhất và sai số tiền lớn nhất. Màu đỏ nâng log giá, xanh hạ log giá; cùng một quy tắc chọn được áp dụng cho cả bốn trường hợp.}\label{fig:v2-shap_local}
+\end{figure}
+
+Giá nguồn, dự báo, APE và giá trị nền của từng ví dụ nằm ở phụ lục. Hình cộng các đóng góp còn lại vào một thanh, không bỏ chúng khỏi đẳng thức. Ví dụ sai số lớn chỉ phản ánh hành vi mô hình trong mẫu, không đại diện chắc chắn cho toàn bộ phần đuôi.
+
+SHAP mô tả cách mô hình sử dụng đầu vào để tạo dự báo, không xác định nguyên nhân hình thành giá trên thị trường. Mẫu 1.000 dòng đủ cho tóm tắt hành vi chung và ví dụ; chưa có kiểm tra độ ổn định của xếp hạng bằng các mẫu khác.

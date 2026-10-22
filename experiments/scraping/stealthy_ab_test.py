@@ -4,10 +4,8 @@ from __future__ import annotations
 
 import json
 import re
-from pathlib import Path
 
 from scrapling.fetchers import StealthyFetcher
-
 
 CATEGORY_URL = "https://batdongsan.com.vn/ban-can-ho-chung-cu-tp-ha-noi"
 CHROME_PATH = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
@@ -58,7 +56,8 @@ def run(label: str, **fetch_kwargs) -> dict:
         "http_status": page.status,
         "challenge_present": challenge,
         "cf_mitigated": headers.get("cf-mitigated"),
-        "normal_listing_dom_reached": bool(state.get("listing_anchors")) and not challenge,
+        "normal_listing_dom_reached": bool(state.get("listing_anchors"))
+        and not challenge,
         "listing_anchors": state.get("listing_anchors", 0),
     }
 

@@ -1,0 +1,8 @@
+{
+  "status": "STATIC_LAYOUT_REPAIR_PASS_PDF_NOT_COMPILED",
+  "current_receipt": "data/layout_review_v2/validation_receipt.json",
+  "current_receipt_sha256": "02a39b1ef3897954ed88a5ae826ca3b7e177a9fc864dd5b65ee6fcc4a304d076",
+  "previous_data_receipt": "data_review_validation_receipt.json",
+  "pdf_compiled": false,
+  "engine": "XeLaTeX + natbib; no Biber"
+}

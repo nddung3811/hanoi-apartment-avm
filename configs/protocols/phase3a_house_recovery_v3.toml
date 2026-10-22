@@ -1,0 +1,35 @@
+schema_version = "avm.phase3a-single-field-protocol.v1"
+experiment_id = "phase3a_house_source_recovery_v3"
+status = "FROZEN_BEFORE_CANDIDATE_FIT"
+
+[anchor]
+id = "corrected_t00_20261010"
+path = "configs/anchors/corrected_t00_20261010.toml"
+
+[feature]
+logical_field = "listing_house_orientation"
+structured_path = "listing_house_orientation"
+parsed_path = "features.listing_entrance_orientation"
+approved_path = "f1_values.listing_entrance_orientation"
+corrected_path = "f1_values.listing_entrance_orientation"
+canonical_values = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"]
+missing_value = "UNKNOWN"
+normalization = false
+merge_categories = false
+rare_threshold = false
+onehot_handle_unknown = "ignore"
+
+[scope]
+train_rows = 4072
+folds = 5
+group_key = "property_cluster_id"
+unchanged_logical_slots = 33
+validation_targets_opened = false
+test_targets_opened = false
+query_source_opened = false
+
+[analysis]
+bootstrap_resamples = 2000
+bootstrap_seed = 42
+bootstrap_cluster = "property_cluster_id"
+analyzer = "avm.diagnostics.phase3a_single_feature_analysis.analyze_single_feature_oof"

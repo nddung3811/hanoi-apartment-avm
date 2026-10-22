@@ -1,5 +1,7 @@
 # National geospatial enrichment
 
+**Loại:** hợp đồng module GEO cập nhật tại chỗ. Phạm vi enrichment/coordinate hiện hành ở [CURRENT_STATUS.md](../CURRENT_STATUS.md); công việc review ở [PLAN.md](../PLAN.md). Số đo fixture/extract bên dưới chỉ mô tả artifact tương ứng.
+
 `avm.geo` is an offline-first batch enrichment module. It accepts rows with
 `latitude`, `longitude`, optional `province`/`city`, and optional
 `listing_date`, then returns flat normalized features plus feature status and
@@ -70,8 +72,8 @@ deduplicated by `osm_id` where available.
 
 ## Project metadata
 
-`ProjectMetadata` is a future national registry interface. No project metadata
-is scraped in this workstream. `project_age_at_listing` is an integer day
+`ProjectMetadata` is the GEO interface for supplied project facts. Project
+ingestion is a separate stream described in [project ingestion](batdongsan_project_ingestion.md), not a network operation of this GEO module. `project_age_at_listing` is an integer day
 delta from the listing date to handover date/year; it never uses the current
 year.
 

@@ -13,7 +13,9 @@ from pathlib import Path
 from typing import Any
 
 from avm.geo.cache import normalize_coordinate
+from avm.geo.geometry import haversine_m
 from avm.geo.pipeline import FEATURE_FIELDS
+from avm.quality import CITY_BOUNDS, coordinate_is_in_city
 from avm.timestamp_evidence import (
     VERIFIED_TIMESTAMP_PROVENANCE,
     evaluate_timestamp_evidence,
@@ -21,11 +23,15 @@ from avm.timestamp_evidence import (
     timestamp_evidence_summary,
 )
 
-VERSION = "batdongsan-national-avm-v1.6"
+VERSION = "batdongsan-national-avm-v1.14"
 ROOT = Path(__file__).resolve().parents[2]
 MATCH_TITLE_JACCARD = 0.85
 REVIEW_TITLE_JACCARD = 0.45
 STOPWORDS = {"ban", "can", "ho", "gia", "ty", "m2", "chinh", "chu", "gap"}
+ADMINISTRATIVE_CITY_ALIASES = {
+    "ho chi minh city": {"ho chi minh", "binh duong", "ba ria vung tau"},
+    "hai phong": {"hai phong", "hai duong"},
+}
 
 
 def _fold(value: object) -> str:
@@ -42,6 +48,31 @@ def _tokens(value: object) -> set[str]:
 def _similarity(left: object, right: object) -> float:
     a, b = _tokens(left), _tokens(right)
     return len(a & b) / len(a | b) if a and b else 0.0
+
+
+def _project_location_supports_city(city: object, project: dict[str, Any]) -> bool:
+    """Match a listing city to project prose, including known 2025 mergers."""
+
+    city_key = _fold(city)
+    location = _fold(f"{project.get('location') or ''} {project.get('address') or ''}")
+    if not city_key or not location:
+        return False
+    accepted = ADMINISTRATIVE_CITY_ALIASES.get(city_key, {city_key})
+    return any(alias in location for alias in accepted)
+
+
+def _unit_configuration_bedrooms(unit_tuple: object) -> int | None:
+    """Read bedroom count only when an extracted tuple states it explicitly."""
+
+    if not isinstance(unit_tuple, dict):
+        return None
+    configuration = _fold(unit_tuple.get("configuration"))
+    if not configuration:
+        return None
+    if "studio" in configuration:
+        return 0
+    match = re.search(r"(?<!\d)(\d{1,2})\s*(?:pn|phong ngu)\b", configuration)
+    return int(match.group(1)) if match else None
 
 
 def _load(path: Path) -> dict[str, Any]:
@@ -82,6 +113,7 @@ def build_dataset(
     quality_observation_path: Path,
     candidates_path: Path,
     project_records_path: Path,
+    project_coordinates_path: Path | None = None,
     output_dir: Path,
     observed_at: str | None = None,
     geo_cache_path: Path | None = None,
@@ -103,6 +135,8 @@ def build_dataset(
         "project_candidates": candidates_path,
         "project_records": project_records_path,
     }
+    if project_coordinates_path is not None:
+        inputs["project_coordinates"] = project_coordinates_path
     if identity_review_path is not None:
         inputs["identity_review"] = identity_review_path
     if timestamp_evidence_path is not None:
@@ -162,6 +196,18 @@ def build_dataset(
         str(row["source_project_id"]): row
         for row in payloads["project_records"].get("detail_records", [])
     }
+    project_points: dict[str, dict[str, Any]] = {}
+    if project_coordinates_path is not None:
+        coordinates = payloads["project_coordinates"]
+        if coordinates.get("schema_version") != "batdongsan-project-map-points-v1":
+            raise ValueError("Unexpected project coordinate artifact schema")
+        if coordinates.get("project_records_sha256") != contents["project_records"][1]:
+            raise ValueError("Project coordinates do not match frozen project records")
+        project_points = {
+            str(item["source_project_id"]): item
+            for item in coordinates["records"]
+            if item.get("status") == "map_point_vietnam_plausible"
+        }
     registry: dict[str, dict[str, Any]] = {}
     rows: list[dict[str, Any]] = []
     raw_frozen: dict[str, dict[str, Any]] = {}
@@ -201,6 +247,7 @@ def build_dataset(
             next(iter(candidate_ids)) if len(candidate_ids) == 1 else None
         )
         project_id = f"batdongsan:pj{source_project_id}" if source_project_id else None
+        project_detail = details.get(source_project_id)
         if project_id:
             entry = registry.setdefault(
                 project_id,
@@ -239,6 +286,15 @@ def build_dataset(
         target_quality = (
             "clean" if obs.get("target_status") == "usable_clean" else "unresolved"
         )
+        observation_type = obs.get("observation_type")
+        unit_tuple = obs.get("unit_tuple")
+        is_extracted_unit = observation_type == "extracted_unit"
+        bedrooms = (
+            _unit_configuration_bedrooms(unit_tuple)
+            if is_extracted_unit
+            else raw.get("bedrooms")
+        )
+        bathrooms = None if is_extracted_unit else raw.get("bathrooms")
         rows.append(
             {
                 "observation_id": str(obs["observation_id"]),
@@ -265,10 +321,35 @@ def build_dataset(
                     obs.get("identity_eligibility", original_eligibility)
                 ),
                 "target_quality": target_quality,
+                "quality_reason": obs.get("eligibility_reason"),
+                "semantic_rule": obs.get("semantic_rule"),
+                "semantic_review_label": obs.get("semantic_review_label"),
+                "semantic_review_source": obs.get("semantic_review_source"),
+                "semantic_review_confidence": obs.get(
+                    "semantic_review_confidence"
+                ),
+                "semantic_review_evidence_codes": obs.get(
+                    "semantic_review_evidence_codes"
+                ),
+                "price_quality": obs.get("price_quality"),
+                "price_outlier_reason": obs.get("price_outlier_reason"),
+                "coordinate_quarantine_reason": obs.get(
+                    "coordinate_quarantine_reason"
+                ),
+                "observation_type": observation_type,
+                "unit_tuple": unit_tuple,
                 "asking_price_vnd": obs.get("price_vnd"),
                 "area_m2": obs.get("area_m2"),
-                "bedrooms": raw.get("bedrooms"),
-                "bathrooms": raw.get("bathrooms"),
+                "bedrooms": bedrooms,
+                "bathrooms": bathrooms,
+                "listing_full_location": raw.get("full_location"),
+                "listing_building_tower": raw.get("building_tower"),
+                "listing_floor": raw.get("floor"),
+                "listing_furniture": raw.get("furniture"),
+                "listing_legal_status": raw.get("legal_status"),
+                "listing_balcony_orientation": raw.get("balcony_orientation"),
+                "listing_house_orientation": raw.get("house_orientation"),
+                "listing_posting_date": raw.get("posting_date"),
                 "project_name_raw": project_name,
                 "project_name_key": project_key or None,
                 "project_id": project_id,
@@ -276,14 +357,49 @@ def build_dataset(
                 if project_id
                 else "unresolved",
                 "project_match_confidence": 1.0 if project_id else 0.0,
-                "project_metadata": details.get(source_project_id),
+                "project_metadata": project_detail,
+                "project_address": project_detail.get("address")
+                if project_detail
+                else None,
+                "project_status": project_detail.get("status")
+                if project_detail
+                else None,
+                "project_num_towers": project_detail.get("num_towers")
+                if project_detail
+                else None,
+                "project_num_floors": project_detail.get("num_floors")
+                if project_detail
+                else None,
+                "project_total_units": project_detail.get("total_units")
+                if project_detail
+                else None,
+                "project_land_area": project_detail.get("land_area")
+                if project_detail
+                else None,
+                "project_construction_start_year": project_detail.get(
+                    "construction_start_year"
+                )
+                if project_detail
+                else None,
+                "project_completion_year": project_detail.get("completion_year")
+                if project_detail
+                else None,
+                "project_handover_year": project_detail.get("handover_year")
+                if project_detail
+                else None,
                 "geo_point_id": point.geo_point_id if point else None,
                 "geo_status": "cache_or_enrichment_pending"
                 if point
                 else "coordinate_quarantined",
+                "geo_coordinate_source": "listing_valid" if point else None,
+                "coordinate_resolution_status": (
+                    "listing_valid" if point else "unresolved"
+                ),
                 "coordinate_quality": obs.get("coordinate_quality"),
                 "latitude": obs.get("latitude"),
                 "longitude": obs.get("longitude"),
+                "listing_latitude": obs.get("latitude"),
+                "listing_longitude": obs.get("longitude"),
                 "property_cluster_id": f"bds:listing:{listing_id}",
                 "property_cluster_confidence": 0.5,
                 "identity_status": "singleton_unverified",
@@ -300,6 +416,73 @@ def build_dataset(
                 },
             }
         )
+
+    point_cities: dict[tuple[float, float], set[str]] = defaultdict(set)
+    point_projects: dict[tuple[float, float], set[str]] = defaultdict(set)
+    for project_id, entry in registry.items():
+        source_id = project_id.removeprefix("batdongsan:pj")
+        candidate = project_points.get(source_id)
+        if candidate is not None:
+            key = (round(candidate["latitude"], 6), round(candidate["longitude"], 6))
+            point_cities[key].update(entry["cities"])
+            point_projects[key].add(project_id)
+    valid_listing_points: dict[str, list[tuple[float, float]]] = defaultdict(list)
+    for row in rows:
+        if row["project_id"] and row["coordinate_quality"] == "valid":
+            valid_listing_points[row["project_id"]].append(
+                (float(row["latitude"]), float(row["longitude"]))
+            )
+    for row in rows:
+        if row["geo_point_id"] is not None or row["project_id"] is None:
+            continue
+        source_id = row["project_id"].removeprefix("batdongsan:pj")
+        project = details.get(source_id)
+        candidate = project_points.get(source_id)
+        entry = registry[row["project_id"]]
+        if project is None or candidate is None:
+            continue
+        latitude, longitude = candidate["latitude"], candidate["longitude"]
+        key = (round(latitude, 6), round(longitude, 6))
+        if len(point_projects[key]) > 1 and len(point_cities[key]) > 1:
+            row["coordinate_resolution_status"] = "project_map_point_cross_city"
+            continue
+        support = valid_listing_points[row["project_id"]]
+        if len(support) >= 3 and min(
+            haversine_m(latitude, longitude, item[0], item[1]) for item in support
+        ) > 2000:
+            row["coordinate_resolution_status"] = "project_map_point_disagrees"
+            continue
+        city = str(row.get("city") or "")
+        if city in CITY_BOUNDS:
+            coordinate_matches = coordinate_is_in_city(city, latitude, longitude)
+        else:
+            coordinate_matches = True
+        location_matches = _project_location_supports_city(city, project)
+        if not coordinate_matches or not location_matches:
+            row["coordinate_resolution_status"] = "project_city_mismatch"
+            continue
+        point = normalize_coordinate(latitude, longitude)
+        if point is None:
+            continue
+        row["latitude"] = latitude
+        row["longitude"] = longitude
+        row["geo_point_id"] = point.geo_point_id
+        row["geo_status"] = "cache_or_enrichment_pending"
+        row["geo_coordinate_source"] = "project_html_map_proxy"
+        row["coordinate_resolution_status"] = "project_map_proxy"
+        row["project_coordinate_evidence"] = {
+            "source_project_id": source_id,
+            "snapshot_path": candidate["snapshot_path"],
+            "snapshot_sha256": candidate["snapshot_sha256"],
+            "evidence_path": candidate["evidence_path"],
+        }
+        if (
+            row["quality_reason"] == "coordinate_not_valid"
+            and row["identity_eligibility"] == "clean"
+            and row["target_quality"] == "clean"
+            and row["price_quality"] == "valid"
+        ):
+            row["avm_eligibility"] = "proxy"
 
     edges = _identity_edges(rows)
     if identity_review_path is not None:
@@ -415,6 +598,18 @@ def build_dataset(
             row["project_metadata"] is not None for row in rows
         ),
         "geo_points_eligible": sum(row["geo_point_id"] is not None for row in rows),
+        "project_map_proxy_rows": sum(
+            row["coordinate_resolution_status"] == "project_map_proxy"
+            for row in rows
+        ),
+        "project_map_proxy_avm_rows": sum(
+            row["coordinate_resolution_status"] == "project_map_proxy"
+            and row["avm_eligibility"] == "proxy"
+            for row in rows
+        ),
+        "coordinate_resolution_status_counts": dict(
+            Counter(row["coordinate_resolution_status"] for row in rows)
+        ),
         "geo_cache_hits": geo_hits,
         "geo_cache_fingerprint": geo_cache_fingerprint,
         "identity_candidate_edges": len(edges),
@@ -430,7 +625,12 @@ def build_dataset(
         ),
         "timestamp_evidence": timestamp_summary,
         "limitations": [
-            "Property clusters are provisional until manual edge review.",
+            (
+                "Identity edge review is complete; POSSIBLE listing IDs remain "
+                "excluded from training and evaluation."
+                if not pending_ids
+                else "Property clusters are provisional until manual edge review."
+            ),
             "Project facts are current source claims and unavailable in "
             "historical backtests.",
             (

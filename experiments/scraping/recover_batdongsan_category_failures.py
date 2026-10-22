@@ -46,10 +46,11 @@ def recover(checkpoint_path: Path = CHECKPOINT, *, dry_run: bool = False) -> dic
             "previous_status": "FAILED",
             "category_attempts": state.get("category_attempts", 0),
             "category_valid": state.get("category_valid", 0),
-            "next_page": payload.get("next_page_by_partition", {}).get(
-                partition_id, 1
+            "next_page": payload.get("next_page_by_partition", {}).get(partition_id, 1),
+            "reason": (
+                "requeue after previous category "
+                "runtime exception; fresh session"
             ),
-            "reason": "requeue after previous category runtime exception; fresh session",
         }
         state.setdefault("recovery_history", []).append(entry)
         state["status"] = "PENDING"

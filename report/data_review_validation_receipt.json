@@ -1,0 +1,44 @@
+{
+  "status": "PASS",
+  "errors": [],
+  "checklist": {
+    "CAN_REVIEWER_TRACE_RAW_FIELD_TO_MODEL_FEATURE": "YES",
+    "MISSING_HANDLING_FULLY_DOCUMENTED": "YES",
+    "NUMERIC_PREPROCESSING_DOCUMENTED": "YES",
+    "CATEGORICAL_PREPROCESSING_DOCUMENTED": "YES",
+    "ALL_34_BASE_FEATURES_DOCUMENTED": "YES",
+    "ALL_18_COMPARABLE_FEATURES_DOCUMENTED": "YES",
+    "FEATURE_LINEAGE_COMPLETE": "YES",
+    "PROJECT_EDA_COMPLETE": "YES",
+    "LOCATION_EDA_COMPLETE": "YES",
+    "BOXPLOT_ANALYSIS_COMPLETE": "YES",
+    "OUTLIER_ANALYSIS_COMPLETE": "YES",
+    "MISSINGNESS_ANALYSIS_COMPLETE": "YES",
+    "REFERENCE_EDA_COMPLETE": "YES",
+    "COMPARABLE_EDA_COMPLETE": "YES",
+    "DUPLICATE_CLUSTER_EDA_COMPLETE": "YES",
+    "DATA_QUALITY_WATERFALL_COMPLETE": "YES",
+    "FINAL_MODEL_INPUT_EXPLAINED": "YES",
+    "NO_MODEL_CHANGE": "YES",
+    "NO_POST_TEST_TUNING": "YES"
+  },
+  "scope": {
+    "development": 7972,
+    "test": 1242,
+    "base_features": 34,
+    "new_features": 18
+  },
+  "data_figures_main": 17,
+  "data_tables_main": 6,
+  "new_eda_figures": 36,
+  "figures_printed_total": 56,
+  "independent_checks": "No import/execution of report builder; recomputed frozen membership/targets/quantiles/OOF reference metrics; model/source pin checks",
+  "not_verified": [
+    "Historical raw JSON file is permission-protected; current parser schema + downstream artifacts checked",
+    "Producer-level root cause/trace of extracted-unit mismatch",
+    "Full raw reparse/GEO replay was not run"
+  ],
+  "pdf_compiled": false,
+  "PDF_VISUAL_REVIEW": "NOT_PERFORMED_NO_COMPILER",
+  "protected_original_modeling_artifacts": 18
+}

@@ -1,5 +1,7 @@
 # Mogi category snapshot smoke
 
+**Loại:** bằng chứng lịch sử; phạm vi đo cố định ngày 14/09/2026. Quyền truy cập hiện hành xem [source-access gate](source_access_mogi.md), không suy ra từ kết luận tại thời điểm smoke.
+
 ## Scope and access result
 
 This is a two-request, offline-replayable analysis of category HTML captured on
@@ -121,3 +123,13 @@ detail snapshots, but a listing is not a snapshot. Each category fetch is a
 `CATEGORY` snapshot; each detail fetch remains a `DETAIL` snapshot. Raw bodies
 are outside DuckDB and are immutable/content-addressed, so parsers can replay
 the exact category state later without recollection.
+
+<a id="card-parser-contract"></a>
+
+## Hợp đồng card parser được giữ lại
+
+Phần này hợp nhất hợp đồng còn hữu ích của phân tích trước smoke. Kết luận cũ “chưa lưu category HTML” đã được thay thế bởi hai snapshot thật trong báo cáo này; bảng N/A và kế hoạch lấy mẫu ban đầu không còn là trạng thái hiện hành.
+
+`src/avm/parsing/mogi_cards.py` có `MogiListingCardParser` độc lập với detail parser. Mỗi card giữ source, discovery snapshot ID nếu có, discovery URL, page/cursor, rank, crawl timestamp, listing ID/URL và parser version. Optional fields gồm title, giá/diện tích raw và chuẩn hóa, bedrooms/bathrooms, location, project field tường minh, published text, thumbnail và promoted flag; thiếu hoặc malformed giữ null. Parser không fuzzy-match project từ title, không suy identity và không tự theo pagination link.
+
+Discovery/card và detail là hai loại observation riêng nối bằng `source_listing_id`; một detail snapshot không thay lịch sử discovery, một lần thấy lại listing không phải một căn mới. Detail vẫn cần cho tọa độ, project identity, pháp lý, tầng, hướng, nội thất và ngữ nghĩa căn cụ thể. Coverage fixture không phải coverage nguồn; request-count estimates không phải quyền chạy acquisition.

@@ -1,0 +1,35 @@
+\chapter{Kết quả đánh giá mô hình}\label{ch:results}
+\section{Kết quả OOF và đối chứng giá tham chiếu}
+Trong phạm vi cấu hình đã thử, kết quả OOF tốt nhất của mỗi họ đều dùng tập A và bộ 34. ExtraTrees có MAPE OOF thấp nhất, 9,83\%, nên được dùng làm mô hình đại diện. Bộ 52 được đánh giá song song để đo thông tin tăng thêm từ các căn tương đồng. Cấu hình dùng 320 cây, tối thiểu ba dòng mỗi lá và 80\% cột tại mỗi bước chia. 
+\input{tables/reviewed_v2/oof_results}
+ExtraTrees đạt MdAPE 5,85\%; 88,00\% dự báo trong sai số 20\%. RMSE 3,286 tỷ cao hơn MAE 636,62 triệu do các căn giá cao. LightGBM có RMSE OOF thấp hơn, 2,983 tỷ; vì vậy ExtraTrees không tốt nhất ở mọi chỉ số. MAPE là tiêu chí chính để chọn mô hình.
+\paragraph{Giá trị tăng thêm so với giá tham chiếu.}
+Phương án đối chứng lấy diện tích căn nhân đơn giá tham chiếu, chưa có điều chỉnh từ mô hình. Cả hai phương án được chấm trên cùng 7.842 bản ghi và giá nguồn.
+
+\input{tables/personal_final_v5/reference_baseline}
+
+ExtraTrees giảm MAPE từ 10,93\% xuống 9,83\%, tương đương 1,10 điểm phần trăm. MdAPE giảm từ 6,51\% xuống 5,85\%; tỷ lệ trong sai số 20\% tăng từ 86,51\% lên 88,00\%. RMSE tăng từ 2,873 lên 3,286 tỷ đồng; phần điều chỉnh của mô hình không cải thiện mọi chỉ số. Khoảng bất định của phép so ghép cặp nằm ở Bảng~\ref{tab:mentor-paired-ci} trong phụ lục.
+
+\Needspace{10\baselineskip}
+\section{Hai biểu diễn 34 và 52 đặc trưng}
+\input{tables/reviewed_v2/family_34_52_comparison}
+
+Cả hai bộ được đánh giá như hai biểu diễn đầu vào. Thêm 18 biến có giá trị tăng thêm khác nhau theo họ và tập. ExtraTrees là mô hình đại diện để phân tích sâu cả hai bộ; mô hình chính là ExtraTrees-34, được chọn theo MAPE OOF. Trên tập A, bộ 34 có MAPE OOF thấp hơn bộ 52 khi lấy cấu hình tốt nhất của từng bộ đặc trưng ở cả bốn họ. Trên tập B, 52 tốt hơn ở XGBoost/CatBoost; 34 tốt hơn ở LightGBM/ExtraTrees. Không kết luận các biến tương đồng luôn có hại.
+
+Trên các cặp cùng mô hình và tham số, chênh MAPE trung bình của bộ 52 so với bộ 34 là +0,040 điểm phần trăm ở tập A và -0,004 điểm ở tập B.
+
+Kết quả trên toàn tập B kém hơn tập A ở cấu hình tốt nhất của từng họ. Tuy nhiên, trên cùng các bản ghi của A, huấn luyện với dữ liệu mở rộng có thể cho kết quả khác. Hai phép so có tập đánh giá khác nhau; chi tiết đối chiếu cùng bản ghi nằm ở phụ lục.
+\section{Ảnh hưởng của thành phần dữ liệu}
+\input{tables/reviewed_v2/same_id}
+Chênh toàn tập 10,2106\%→9,8275\% gồm thay đổi thành phần. Trên 7.842 ID giữ lại, nhãn không đổi; dự báo trước rà soát đạt 9,8396\%, sau rà soát đạt 9,8275\%, chênh −0,0121 điểm. MAE tăng 628,36→636,62 triệu, RMSE tăng 3,077→3,286 tỷ; R² giảm 0,8125→0,7861.
+
+130 bản ghi rời tập phát triển chính có MAPE trước rà soát 32,5891\%, nhưng chúng được tách bằng quy tắc dữ liệu nguồn đã chốt, không vì số sai này. So sánh sau đó chỉ giúp mô tả thành phần tập đánh giá. Các chỉ số không cải thiện đồng đều sau lần làm sạch thứ hai.
+\Needspace{14\baselineskip}
+\section{Kết quả trên tập test}
+\input{tables/reviewed_v2/replay_results}
+ExtraTrees-34 đạt MAPE 9,13\% và Within20 90,72\%. Trên cùng 1.229 bản ghi test, mô hình trước rà soát đạt MAPE 9,2223\%, sau rà soát đạt 9,1320\%.
+
+ExtraTrees-52 có OOF MAPE 9,93\%, so với 9,83\% ở bộ 34. MAPE trên tập test của bộ 52 là 9,05\%, bộ 34 là 9,13\%. Bộ 52 có MAPE thấp hơn trên tập test nhưng cao hơn trên OOF. Lợi ích của các biến tương đồng không đồng đều giữa hai tập đánh giá.
+
+\paragraph{Liên hệ với các thử nghiệm trước.}
+Các thử nghiệm trước không cho thấy lợi ích ổn định khi bỏ giá tham chiếu hoặc thêm tín hiệu căn tương đồng ở thiết kế ban đầu. Do khác phạm vi dữ liệu và cách xử lý, các giá trị lịch sử không được so trực tiếp với vòng đánh giá cuối. Chi tiết được giữ ở phụ lục.

@@ -1,0 +1,63 @@
+\chapter{Khám phá dữ liệu}\label{ch:eda}
+Phân tích dùng tập phát triển chính sau làm sạch, gồm 7.842 bản ghi trước điền thiếu. Chương này khảo sát dữ liệu quan sát: phân bố, khác biệt giữa thị trường, quan hệ diện tích--giá, độ phủ dự án và thông tin thiếu. Các phép đối chiếu với giá tham chiếu hoặc dự báo mô hình nằm ở Chương~\ref{ch:error}.
+\section{Phân bố giá, diện tích và đơn giá}
+Giá trung vị là 3,45 tỷ đồng, P95 là 15,00 tỷ. Diện tích trung vị là 66 m² và đơn giá trung vị là 55,34 triệu đồng/m². Biểu đồ trên thang log thể hiện cả vùng tập trung và phần đuôi. Các phân vị mô tả dữ liệu, không phải ngưỡng loại bản ghi.
+\input{tables/reviewed_v2/numeric_summary}
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth,height=.48\textheight,keepaspectratio]{figures/reviewed_v2/distributions.png}
+\caption{Phân bố giá, diện tích, đơn giá và giá tích lũy trên tập A. Trục log giữ toàn bộ giá trị dương.}\label{fig:v2-distributions}
+\end{figure}
+
+
+\section{Đơn giá theo thị trường}
+Biểu đồ hộp so sánh tám thành phố có nhiều bản ghi nhất trong các nhóm có ít nhất 30 bản ghi. Trong mỗi thành phố vẫn có khoảng đơn giá rộng; trung vị không thay thế được phân bố. Các thị trường khác nhau cả về dự án và phân khúc căn, nên phép so này chỉ mô tả thành phần dữ liệu, không đo tác động riêng của thành phố lên giá.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth,height=.36\textheight,keepaspectratio]{figures/reviewed_v2/location_boxes.png}
+\caption{Đơn giá theo tám thành phố có nhiều bản ghi nhất, chọn từ nhóm có ít nhất 30 bản ghi; N ghi ở từng nhóm. Hộp là khoảng tứ phân vị, đường giữa là trung vị, râu theo quy tắc 1,5 IQR. Trục log; ẩn điểm ngoài râu để dễ đọc, không loại khỏi phân tích.}\label{fig:research-city}
+\end{figure}
+
+\section{Diện tích và giá}
+Tương quan Spearman giữa diện tích và giá tổng là 0,740; giữa diện tích và đơn giá là 0,333. Giá tổng liên hệ với diện tích một phần do quan hệ giá tổng = diện tích × đơn giá. Quan hệ diện tích--đơn giá còn lẫn khác biệt dự án và phân khúc; không diễn giải thành mức tăng giá do diện tích.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth,height=.36\textheight,keepaspectratio]{figures/reviewed_v2/area_relationships.png}
+\caption{Diện tích với giá tổng và đơn giá trên 7.842 bản ghi. Mỗi ô hexbin biểu diễn số căn trong vùng; cả hai trục dùng thang log.}\label{fig:research-area}
+\end{figure}
+
+Cùng một khoảng diện tích vẫn có nhiều mức giá. Biểu đồ số phòng ở phụ lục bổ sung cách diện tích và giá phân bố theo phòng ngủ/phòng tắm; các nhóm ít bản ghi không dùng để suy rộng.
+\section{Cấu trúc giá theo cấp thị trường}
+Phép so dùng cùng 5.884 bản ghi có thành phố, quận và dự án xác định; mỗi nhóm có ít nhất năm bản ghi ở cả ba cấp. Với mỗi cấp, lấy trung vị log đơn giá của nhóm rồi đo độ lệch tuyệt đối từng căn. Trung vị độ lệch là 0,194 ở cấp thành phố, 0,148 ở cấp thành phố--quận và 0,050 ở cấp dự án.
+
+Nhóm dự án tập trung hơn trên cùng các căn đủ điều kiện. Biểu đồ vẫn giữ độ phân tán quanh trung vị thay vì chỉ so ba giá trị trung tâm. Các nhóm nhỏ không tham gia phép so; kết quả không đại diện toàn bộ dự án. Trung vị này được tính toàn nhóm chỉ để mô tả, không phải đặc trưng OOF và không chứng minh tác động nhân quả của dự án.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth,height=.36\textheight,keepaspectratio]{figures/personal_final_v4/hierarchical_dispersion.png}
+\caption{Phân bố độ lệch tuyệt đối quanh trung vị log đơn giá tại ba cấp, cùng N = 5.884. Hộp và râu theo quy tắc 1,5 IQR; ẩn điểm ngoài râu trong hình, giữ đủ dữ liệu trong tính toán.}\label{fig:personal-dispersion}
+\end{figure}
+
+\section{Độ phủ và mức thưa của dự án}
+Tập phát triển chính có 1.077 dự án: 317 chỉ có một bản ghi, 310 có 2--4 bản ghi; tổng cộng 627 dự án có dưới năm bản ghi. Số bản ghi không đồng nghĩa số tài sản độc lập vì một tài sản có thể được đăng lại.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth,height=.30\textheight,keepaspectratio]{figures/personal_final_v4/project_sparsity.png}
+\caption{Phân bố số bản ghi của 1.077 dự án theo sáu khoảng. Đây là số bản ghi quan sát, không phải số căn hỗ trợ giá tham chiếu trong từng phần huấn luyện.}\label{fig:research-sparsity}
+\end{figure}
+
+Dữ liệu dự án có đuôi dài: nhiều dự án ít căn, một số dự án tập trung nhiều bản ghi. Giá tham chiếu chỉ dựa vào cùng dự án sẽ không luôn sẵn có khi tách các tin liên quan hoặc gặp dự án mới. Cơ chế dự phòng được mô tả ở Chương~\ref{ch:features}; chất lượng của nó được đánh giá ở Chương~\ref{ch:error}.
+\section{Cấu trúc dữ liệu thiếu}
+Thiếu đầu vào được tách khỏi số 0. Không có tiện ích trong bán kính là 0, không phải thiếu vị trí. Bảy thuộc tính tầng, nội thất, pháp lý, hướng căn, hướng ban công, cách đo diện tích và tòa nhà chưa khai thác ổn định được ghi riêng, không coi là nguồn thiếu 100\%.
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth,height=.40\textheight,keepaspectratio]{figures/reviewed_v2/missingness.png}
+\caption{Thiếu các đầu vào đang sử dụng và mức cùng thiếu trên 7.842 bản ghi. Mười lăm biến GEO có cùng tập bản ghi thiếu; các thuộc tính chưa khai thác không nằm trong thanh tỷ lệ.}\label{fig:v2-missingness}
+\end{figure}
+\input{tables/personal_final_v2/missingness_routes}
+Thiếu số phòng tập trung ở cách tạo bản ghi: nhóm tách từ tin nhiều căn thiếu phòng ngủ 56,30\% và phòng tắm 100\%, trong khi nhóm xác định cấp căn là 6,77\% và 10,12\%. Với tin nhiều căn, số phòng tắm được giữ thiếu nếu không ghép được riêng cho từng căn; đây không phải bằng chứng rằng tin gốc không ghi phòng tắm.
+
+Thiếu còn khác theo địa bàn. Trong các thành phố có ít nhất 100 bản ghi, Đà Nẵng không có bản ghi thiếu GEO, Hà Nội thiếu 5,85\% và Quảng Ninh thiếu 14,10\%. Hình theo thành phố nằm ở phụ lục. Những khác biệt này gắn với nguồn và cách tạo bản ghi, chưa tách riêng được ảnh hưởng của nguồn và địa bàn.
+\section{Vị trí và thông tin GEO}
+Khoảng cách và mật độ tiện ích bổ sung mô tả vị trí ngoài tên địa bàn. Hình bổ sung ở phụ lục thể hiện quan hệ với đơn giá, kèm trung vị theo nhóm phân vị. Phép so toàn tập có thể lẫn khác biệt dự án và phân khúc, nên chưa kết luận mức đóng góp riêng của từng biến. Chương~\ref{ch:error} xét tiếp liên hệ sau khi đối chiếu giá tham chiếu ngoài fold.
+\section{Các phát hiện chính}
+Giá và đơn giá có đuôi dài; thang log giúp quan sát cả vùng phổ biến và căn giá cao. Thị trường thành phố khác nhau nhưng cũng có độ phân tán trong từng nhóm. Trên cùng 5.884 căn đủ điều kiện, nhóm dự án tập trung hơn nhóm địa bàn rộng.
+
+Có 627 dự án dưới năm bản ghi, nên cần đọc độ phủ cùng số tài sản độc lập và cơ chế dự phòng. Thông tin thiếu tập trung theo cách tạo bản ghi và địa bàn; số 0 và thuộc tính chưa khai thác không được gộp thành thiếu. Diện tích và vị trí có liên hệ quan sát với giá, nhưng các liên hệ này cần được kiểm tra tiếp trong thiết kế đánh giá có kiểm soát rò rỉ.

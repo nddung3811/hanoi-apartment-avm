@@ -1,5 +1,7 @@
 # Kiến trúc
 
+Quy chuẩn cập nhật ở [README gốc](../../README.md#quy-chuẩn-tạo-và-cập-nhật-tài-liệu). Các file ở đây sở hữu hợp đồng kỹ thuật, không giữ bảng tiến độ hoặc kết quả của mỗi phiên. Công việc và tiêu chí nghiệm thu ở [PLAN.md](../PLAN.md).
+
 ## Pipeline Batdongsan hiện hành
 
 | Tài liệu | Nội dung |
@@ -11,6 +13,8 @@
 | [GEO toàn quốc](national_geo_enrichment.md) | Enrichment từ OSM |
 | [Hợp đồng GEO](geo_v1_contract.md) | Cổng tọa độ và review thủ công |
 | [EDA và mô hình offline](offline_modeling_workbench.md) | Chia tập, baseline và đầu ra |
+| [Cohort snapshot A/B](snapshot_modeling_cohort.md) | Gate, split theo cụm căn và so mô hình thiếu thuộc tính |
+| [Hợp đồng đặc trưng](model_feature_contract.md) | Nguồn, missing và điều kiện dùng từng nhóm đặc trưng; phiên bản áp dụng ghi trong nội dung |
 
 ## Nhánh Mogi và thiết kế trước đây
 

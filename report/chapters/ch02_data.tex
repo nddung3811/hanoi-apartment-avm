@@ -1,0 +1,48 @@
+\chapter{Dữ liệu và quy trình tiền xử lý}\label{ch:data}
+\section{Nguồn dữ liệu và đơn vị bản ghi}
+Dữ liệu nguồn gồm 11.228 tin rao trên Batdongsan, tạo thành 11.495 bản ghi giá--diện tích. Một tin không luôn tương ứng với một căn: tin nhiều căn có thể tạo nhiều bản ghi. Mỗi bản ghi giữ mã căn quan sát, mã tin nguồn và mã nhóm bất động sản để truy nguyên và chia dữ liệu.
+
+Các bản ghi được đối chiếu với trang tin đã lưu. Sau làm sạch, tập phát triển A có 7.842 bản ghi; tập test có 1.229 bản ghi. Tập B gồm tập A và 977 bản ghi thuộc nhóm dữ liệu bổ sung.
+
+Giá cuối dùng đơn vị VND, diện tích dùng m². Giá chào là nhãn, không phải một cột đầu vào của căn cần dự báo. Mã tin và nhóm tài sản dùng để kiểm tra trùng/rò rỉ, không được mã hóa thành đặc trưng giá.
+
+Trang HTML là dữ liệu thô. Bản ghi đã trích xuất giữ riêng chuỗi giá, giá VND, diện tích m², nội dung mô tả, địa chỉ, thuộc tính căn và thông tin dùng để đối chiếu với tin gốc. Quy trình trích xuất chỉ lấy phần tin chính, tránh giá/diện tích của các thẻ gợi ý. Một số đã trích xuất chưa đồng nghĩa giá trị đó được nguồn xác nhận.
+
+Tập A có 5.936 bản ghi xác định ở cấp căn, 254 bản ghi tách từ tin nhiều căn và 1.652 bản ghi từ biểu mẫu. Đây là cách tạo bản ghi, không phải mức xác minh nguồn. Con số 254 thuộc tập A hiện tại; đợt rà nguồn 113 bản ghi ở Chương~\ref{ch:quality} thuộc nhóm dữ liệu bổ sung, không phải 113 bản ghi trong nhóm 254 này.
+
+\section{Tách căn và chuẩn hóa giá--diện tích}
+Bước trích xuất phân biệt tổng giá, giá trên mỗi mét vuông, giá thương lượng, giá khởi điểm và khoảng giá. Các trạng thái này được lưu trước khi xét điều kiện nhận dữ liệu. Số tiền theo tỷ hoặc triệu được chuyển về VND; một giá trị số lấy được từ văn bản chưa đủ chứng minh đó là tổng giá của căn.
+
+Một tin có thể chứa nhiều cặp giá--diện tích. Các cặp được tách thành bản ghi riêng, có dòng nguồn và bằng chứng ghép cùng căn. Ví dụ tin 43807537 có ba căn 50,61 m²/3,30 tỷ, 56 m²/3,35 tỷ và 121 m²/6,20 tỷ. Bằng chứng của từng căn đã được kiểm tra theo đoạn nguồn lưu; Bảng~\ref{tab:data-unit-example} ghi các cặp riêng. Lấy giá đầu tiên với diện tích thứ hai sẽ tạo một căn không có bằng chứng trong nguồn.
+\input{tables/data_multi_unit_example.tex}
+Số phòng ngủ của bản ghi tách từ tin nhiều căn chỉ được lấy khi cấu hình căn ghi rõ. Số phòng tắm của loại bản ghi này được giữ thiếu, thay vì lấy số chung của toàn tin. Diện tích thông thủy là phần sử dụng bên trong căn; tim tường tính theo cách đo bao gồm phần tường quy định. Hai diện tích không tương đương. Không tự quy đổi khi thiếu bằng chứng nguồn. Giá trị diện tích đang dùng được giữ theo nguồn sau kiểm tra hợp lệ; nhiều bản ghi chưa xác định đáng tin cậy cách đo. Mô hình hiện chưa có thông tin nhất quán để phân biệt hai cách đo diện tích. Sự không đồng nhất này có thể ảnh hưởng đơn giá và việc ghép căn tương đồng.
+
+Rà soát tin gốc xác nhận bốn giá bị trích sai. Các giá này được sửa theo cặp giá--diện tích của đúng căn trong nguồn.
+\section{Dự án, địa chỉ, vị trí và liên kết tài sản}
+Dự án được nối bằng bằng chứng liên kết dự án trên trang nguồn. Tên và tên khác được lưu để đối chiếu; tên gần giống nhau không đủ để tự gộp dự án. Thành phố và quận/huyện được giữ theo bản ghi đã chuẩn hóa. Báo cáo dùng địa danh đã chuẩn hóa trong dữ liệu; chưa chuyển toàn bộ địa chỉ sang hệ địa giới mới.
+
+Tọa độ và dữ liệu không gian được nối qua mã bản ghi/mã tin cùng thông tin nguồn. Tọa độ dự án hoặc tòa nhà chỉ được dùng khi nhận diện có căn cứ. Các biến không gian gồm khoảng cách tới sáu loại vị trí, số tiện ích trong bán kính, mật độ tiện ích, độ đa dạng tiện ích và mật độ đường. Không có tọa độ hợp lệ hoặc thiếu lớp dữ liệu thì giá trị GEO được giữ thiếu. Số tiện ích bằng 0 được giữ bằng 0.
+
+Độ đa dạng tiện ích dùng entropy chuẩn hóa; mật độ tiện ích là số điểm trên diện tích tìm kiếm, mật độ đường là độ dài trên diện tích. Các lớp dữ liệu OSM và danh sách điểm trung tâm được dùng thống nhất giữa các tập. GEO được bổ sung độc lập với giá, trước khi chia dữ liệu mô hình.
+
+Khoảng cách tới trung tâm chính là khoảng cách tới điểm gần nhất trong danh sách có nhãn trung tâm chính, không mặc định là trung tâm hành chính của thành phố ghi trên tin. Các khoảng cách tới đường, sân bay, hồ, sông và bờ biển cũng là khoảng cách không gian từ lớp đã lưu, không phải thời gian di chuyển. Đối chiếu quy trình vị trí xác nhận cùng cách bổ sung giữa các tập, chưa là kiểm định độc lập độ đúng của mọi tọa độ dự án.
+
+Liên kết tài sản phân biệt cặp đã xác nhận cùng căn, khác căn và chưa chắc chắn. Các cặp xác nhận cùng căn được nối thành nhóm. Tập phát triển chính có 7.694 mã tin và 7.619 nhóm tài sản; 57 nhóm có nhiều mã tin. Nhiều căn thuộc cùng tin chưa chứng minh tin đăng lại, nhưng các bản ghi cùng tin vẫn phải giữ chung khi chia fold.
+
+Có 42 tin chứa nhiều bản ghi; 40 tin có nhiều giá trị diện tích. Nhóm tài sản trong dữ liệu là đơn vị liên kết phục vụ chống rò rỉ, không đảm bảo mỗi nhóm là đúng một căn vật lý. Cả bộ tạo giá tham chiếu và bộ chọn căn tương đồng lấy một đại diện mỗi nhóm, tránh để một tin nhiều căn lặp lại quá nhiều trong danh sách tham chiếu.
+
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.98\linewidth,height=.46\textheight,keepaspectratio]{figures/reviewed_v2/support_structure.png}
+\caption{Số bản ghi mỗi dự án và mỗi nhóm tài sản trong tập A, N=7.842. Nhóm trùng được dùng để chia dữ liệu, không tự xóa theo histogram.}\label{fig:v2-support_structure}
+\end{figure}
+
+
+\section{Dữ liệu thiếu và hình dạng sau xử lý}
+Giá và diện tích bắt buộc hữu hạn, dương; nhãn không được điền bằng trung vị. Số phòng và GEO được phép thiếu. Trong tập cuối, 710 bản ghi thiếu phòng ngủ, 1.091 thiếu phòng tắm và 309 thiếu khoảng cách tới trung tâm.
+
+Bảy thuộc tính gồm tầng, nội thất, pháp lý, hướng căn, hướng ban công, cách đo diện tích và tòa nhà hiện chưa được sử dụng ổn định trong đầu vào mô hình. Chúng được biểu diễn như thông tin chưa xác định, kể cả khi một số tin có đề cập. Vì vậy, cần phân biệt dữ liệu nguồn thiếu với thông tin chưa khai thác được trong mô hình.
+\input{tables/data_missing_treatment.tex}
+Trung vị dùng điền thiếu, trung bình/độ lệch chuẩn dùng chuẩn hóa và danh sách loại của bộ mã hóa được học trên phần huấn luyện mỗi fold. Với lần huấn luyện toàn tập cuối, chúng được học trên 7.842 bản ghi phát triển. Tập test dùng cùng bộ xử lý đã học từ tập phát triển. Một giá trị phân loại chưa từng xuất hiện được mã hóa bằng các cột 0 của biến đó, không tự tạo cột mới.
+
+Trước tiền xử lý theo fold, bộ cơ sở là ma trận logic 34 cột. Sau điền thiếu, chuẩn hóa và mã hóa, số cột thay đổi theo danh sách loại của phần huấn luyện. Chi tiết ma trận cuối và bộ mở rộng được trình bày ở Chương~\ref{ch:features}.

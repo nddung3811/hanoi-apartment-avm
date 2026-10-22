@@ -10,7 +10,6 @@ from urllib.parse import urljoin
 
 from scrapling.fetchers import StealthyFetcher
 
-
 ROOT = Path(__file__).resolve().parents[2]
 OUTPUT_PATH = ROOT / "data" / "raw" / "batdongsan_antibot_test.json"
 CATEGORY_URL = "https://batdongsan.com.vn/ban-can-ho-chung-cu-tp-ha-noi"
@@ -104,9 +103,9 @@ def extract_cards(page) -> list[dict]:
                     (".re__card-project::text", ".re__card-project-name::text"),
                 )
                 or labelled_value(card_text, ("Dự án",)),
-                "bedrooms": bedrooms.group(1) if bedrooms else labelled_value(
-                    card_text, ("Phòng ngủ",)
-                ),
+                "bedrooms": bedrooms.group(1)
+                if bedrooms
+                else labelled_value(card_text, ("Phòng ngủ",)),
             }
         )
         if len(records) == 5:
@@ -128,7 +127,10 @@ def main() -> None:
     body_text = ((body_nodes[0].text if body_nodes else "") or "").casefold()
     raw_body = page.body or b""
     raw_text = raw_body.decode("utf-8", errors="ignore")
-    challenge = any(marker in body_text or marker in (title or "").casefold() for marker in CHALLENGE_MARKERS)
+    challenge = any(
+        marker in body_text or marker in (title or "").casefold()
+        for marker in CHALLENGE_MARKERS
+    )
     links = extract_cards(page) if page.status < 400 and not challenge else []
     result = {
         "tested_at_utc": datetime.now(UTC).isoformat(),
@@ -148,7 +150,11 @@ def main() -> None:
         "listing_url_patterns_in_body": len(LISTING_URL_RE.findall(raw_text)),
         "challenge_observed": challenge,
         "listing_links_discovered": len(
-            [a for a in page.css("a[href]") if LISTING_URL_RE.search(a.attrib.get("href", ""))]
+            [
+                a
+                for a in page.css("a[href]")
+                if LISTING_URL_RE.search(a.attrib.get("href", ""))
+            ]
         )
         if not challenge
         else 0,

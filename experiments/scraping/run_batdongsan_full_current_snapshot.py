@@ -9,6 +9,7 @@ import sys
 import time
 import traceback
 from datetime import UTC, datetime
+from functools import lru_cache
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -182,7 +183,14 @@ def _baseline_seed() -> dict:
 
 def _save(checkpoint: dict) -> None:
     _sanitize_checkpoint_metadata(checkpoint)
-    write_json_atomic(CHECKPOINT, checkpoint)
+    write_json_atomic(CHECKPOINT, checkpoint, compact=True)
+
+
+@lru_cache(maxsize=65_536)
+def _safe_checkpoint_url(value: str) -> str:
+    """Reuse URL redaction results while a large checkpoint is rewritten."""
+
+    return pilot.safe_url(value) or pilot.redact_contact_text(value)
 
 
 def _sanitize_checkpoint_metadata(checkpoint: dict) -> None:
@@ -190,11 +198,9 @@ def _sanitize_checkpoint_metadata(checkpoint: dict) -> None:
 
     listing_urls = checkpoint.get("global_listing_urls")
     if isinstance(listing_urls, dict):
-        for listing_id, value in tuple(listing_urls.items()):
+        for listing_id, value in listing_urls.items():
             if isinstance(value, str):
-                listing_urls[listing_id] = pilot.safe_url(value) or (
-                    pilot.redact_contact_text(value)
-                )
+                listing_urls[listing_id] = _safe_checkpoint_url(value)
 
     diagnostic_text_fields = {
         "error",
@@ -205,19 +211,18 @@ def _sanitize_checkpoint_metadata(checkpoint: dict) -> None:
 
     def visit(value: object) -> None:
         if isinstance(value, dict):
-            for key, item in tuple(value.items()):
+            for key, item in value.items():
                 key_text = str(key).casefold()
                 if isinstance(item, str) and key_text.endswith("url"):
-                    value[key] = pilot.safe_url(item) or pilot.redact_contact_text(
-                        item
-                    )
+                    value[key] = _safe_checkpoint_url(item)
                 elif isinstance(item, str) and key_text in diagnostic_text_fields:
                     value[key] = pilot.redact_contact_text(item)
-                else:
+                elif isinstance(item, (dict, list)):
                     visit(item)
         elif isinstance(value, list):
             for item in value:
-                visit(item)
+                if isinstance(item, (dict, list)):
+                    visit(item)
 
     visit(checkpoint)
 

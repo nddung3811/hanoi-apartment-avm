@@ -1,46 +1,52 @@
 # Dự đoán giá căn hộ Việt Nam
 
-Repo xây dựng bộ dữ liệu căn hộ từ tin rao Batdongsan, nối hồ sơ dự án và đặc trưng vị trí, sau đó kiểm tra chất lượng và thử nghiệm mô hình dự đoán giá. Phần crawl đang tạm dừng để chuẩn hóa dữ liệu đã lưu. Đọc [trạng thái hiện tại](docs/CURRENT_STATUS.md) trước khi dùng số liệu hoặc chạy tiếp pipeline.
+Dự án cá nhân của Nguyễn Duy Dũng: thu thập tin rao căn hộ, chuẩn hóa giá–diện tích, nối thông tin dự án và bản đồ OpenStreetMap, kiểm soát chất lượng và dự đoán giá chào bán.
 
-## Dữ liệu hiện có
+## Xem kết quả
 
-Bản đóng băng `batdongsan-national-avm-v1.6-b47ddfba278e` gồm **10.507 tin riêng**, tạo thành **10.558 dòng căn hộ/ứng viên căn hộ**: 4.345 sạch, 1.307 dùng có điều kiện, 4.906 cách ly. Trong đó 10.091 dòng nối được metadata dự án; 7.925/7.925 dòng có tọa độ hợp lệ đã được bổ sung GEO từ OSM `vietnam-260916`. Parser dự án `v0.3.3` đã chạy trên 1.094 HTML; còn 69 mã dự án trong tập ứng viên chưa có hồ sơ. Những con số này chỉ áp dụng cho đúng bản đóng băng trên, không cộng thêm các lượt crawl chưa có manifest hợp nhất.
+- [Slide hiện hành](output/slides/NguyenDuyDung_AVM_mentor_review_v13.pptx).
+- [Kịch bản thuyết trình](output/slides/NguyenDuyDung_AVM_kich_ban_thuyet_trinh_v13.md); slide có ghi chú thuyết trình trong PowerPoint.
+- [Nguồn báo cáo LaTeX](report/README.md) và [gói Overleaf](output/AVM_bao_cao_ca_nhan_final_v5_layout_fix_Overleaf.zip).
+- [Trạng thái, kết quả và nguồn bằng chứng](docs/CURRENT_STATUS.md).
 
-Kết quả mô hình hiện là **thử nghiệm chẩn đoán**, chưa phải kết quả đánh giá cuối. Cổng đánh giá theo thời gian còn bị chặn bởi 528 dòng thiếu bằng chứng thời điểm crawl trực tiếp; danh tính căn hộ và xung đột vị trí cũng cần review. Mẫu số, artifact, mức hoàn thành và thứ tự xử lý nằm trong [trạng thái hiện tại](docs/CURRENT_STATUS.md).
+Slide hiện hành dùng nghiên cứu đơn giá tháng 10/2026. Báo cáo LaTeX thuộc nhánh dự báo tổng giá trước đó; không ghép số liệu của hai nhánh thành một thí nghiệm.
 
-## Cấu trúc repo
+## Quy trình
 
-| Đường dẫn | Vai trò |
-| --- | --- |
-| `src/avm/acquisition/` | Thu thập và checkpoint nguồn |
-| `src/avm/parsing/` | Parse HTML tin rao và dự án |
-| `src/avm/quality/` | Kiểm tra, phân loại và review dữ liệu |
-| `src/avm/geo/` | Bổ sung đặc trưng vị trí |
-| `src/avm/modeling/` | EDA, chia tập và mô hình |
-| `scripts/` | Lệnh chạy từng bước |
-| `data/` | Snapshot, dữ liệu xử lý và báo cáo chất lượng |
-| `reports/` | Kết quả EDA và thử nghiệm mô hình |
-| `docs/` | [Mục lục tài liệu](docs/README.md) |
-| `tests/` | Kiểm thử code |
+Tin rao → tách từng căn và ghép giá–diện tích → chuẩn hóa vị trí → nối dự án/GEO → liên kết tài sản → kiểm soát chất lượng → chia tập theo nhóm tài sản → tạo giá tham chiếu từ phần huấn luyện → huấn luyện và đánh giá.
 
-## Bắt đầu
+Mô hình trình bày trong slide là **ExtraTrees/U1**. Mô hình dự đoán log đơn giá; giá tổng được tính bằng đơn giá dự đoán nhân diện tích. Chi tiết mẫu số và kết quả ở [CURRENT_STATUS](docs/CURRENT_STATUS.md).
 
-Yêu cầu Python và dependency khai báo trong [`pyproject.toml`](pyproject.toml). Sau khi cài môi trường phù hợp, kiểm tra code:
+## Cấu trúc
+
+| Thư mục | Nội dung |
+|---|---|
+| `src/avm/` | Thu thập, phân tích tin, chuẩn hóa, GEO, chất lượng và mô hình |
+| `scripts/` | Lệnh chạy và tái lập các nghiên cứu |
+| `configs/` | Cấu hình và giao thức thí nghiệm |
+| `tests/` | Kiểm thử |
+| `reference/` | Bảng đối chiếu địa chỉ và nguồn tham chiếu |
+| `docs/` | [Tài liệu kiến trúc và nghiên cứu](docs/README.md) |
+| `report/` | LaTeX, bảng và hình đang dùng trong báo cáo |
+| `output/` | Bản giao cuối của slide và gói Overleaf |
+| `data/`, `reports/` | Dữ liệu, mô hình, dự báo và bằng chứng tại máy; không đưa lên Git |
+
+## Môi trường và tái lập
+
+Python 3.12; dependency và các nhóm tùy chọn ở [pyproject.toml](pyproject.toml), phiên bản khóa ở [uv.lock](uv.lock).
 
 ```powershell
-python -m pytest -q
-ruff check src scripts tests
+uv sync --extra dev --extra ml-boost
 ```
 
-Không chạy crawl hoặc dựng lại artifact chỉ để đọc repo. Quy trình tái lập bản đóng băng, thứ tự chạy và điều kiện qua cổng được ghi trong [trạng thái hiện tại](docs/CURRENT_STATUS.md#8-lệnh-tái-lập-bản-đóng-băng-này). Nếu cần hiểu ranh giới dữ liệu và định danh, đọc [kiến trúc repo](docs/architecture/repo_architecture.md); nếu làm việc với HTML dự án, đọc [hợp đồng ingestion dự án](docs/architecture/batdongsan_project_ingestion.md).
+Đọc [kiến trúc](docs/architecture/README.md) và [trạng thái](docs/CURRENT_STATUS.md#kiểm-tra-và-tái-lập) trước khi chạy. Dữ liệu nguồn và mô hình không đi kèm checkout Git; cần cung cấp đúng các đầu vào đã ghim trong manifest. Không chạy lại crawl hoặc huấn luyện chỉ để xem kết quả.
 
-## Quy ước số liệu
+## Quy chuẩn tạo và cập nhật tài liệu
 
-- **Tin riêng** là mã tin duy nhất; **dòng căn hộ** là đơn vị sau bước tách/chuẩn hóa và có thể nhiều hơn số tin.
-- **Sạch**, **dùng có điều kiện**, **cách ly** là phân loại chất lượng; không suy ra tất cả dòng sạch đã đủ đặc trưng để huấn luyện.
-- **Đã viết code**, **đã replay**, **đã đóng băng** và **đã kiểm định** là bốn mức khác nhau. Chỉ báo cáo số liệu khi dẫn được manifest/report đúng phiên bản.
-- OSM `vietnam-260916` mô tả bản đồ tại thời điểm snapshot, không phải vị trí công trình trong lịch sử.
+- Trạng thái hiện hành ở `docs/CURRENT_STATUS.md`; công việc tiếp theo ở `docs/PLAN.md`.
+- Hợp đồng kỹ thuật ở `docs/architecture/`; bằng chứng nghiên cứu theo chủ đề ở `docs/research/`.
+- Kết quả máy tạo theo lần chạy ở `reports/`, giữ manifest và hash gốc.
+- Cập nhật tài liệu đang có, tránh tạo thêm bản theo phiên hoặc bản sao `final`.
+- Không đưa dữ liệu thô, thông tin liên hệ, secret hay mô hình dung lượng lớn lên Git.
 
-## Tài liệu
-
-[docs/README.md](docs/README.md) là mục lục theo ba nhóm: trạng thái và vận hành, hợp đồng kiến trúc, nghiên cứu nguồn. Tài liệu nghiên cứu theo ngày là bằng chứng lịch sử; số liệu hiện hành lấy từ [docs/CURRENT_STATUS.md](docs/CURRENT_STATUS.md) và artifact được dẫn trong đó.
+[Lịch dọn repository và bản giữ lại](repo_cleanup_inventory.md).

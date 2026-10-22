@@ -19,7 +19,7 @@ from avm.parsing.batdongsan import PARSER_VERSION, BatdongsanDetailRecord
 from avm.parsing.listing_replay import SCHEMA_VERSION as LISTING_REVISION_SCHEMA
 
 ROOT = Path(__file__).resolve().parents[1]
-QUALITY_RULE_VERSION = "batdongsan-national-quality-v6"
+QUALITY_RULE_VERSION = "batdongsan-national-quality-v20"
 _LISTING_REVISION_ROW_FIELDS = {field.name for field in fields(BatdongsanDetailRecord)}
 
 
@@ -27,10 +27,18 @@ def _quality_version(
     raw_sha256: str,
     checkpoint_sha256: str,
     listing_revision_sha256: str | None = None,
+    semantic_classification_sha256: str | None = None,
 ) -> str:
-    version_input = raw_sha256 + checkpoint_sha256 + QUALITY_RULE_VERSION
+    version_input = (
+        raw_sha256
+        + checkpoint_sha256
+        + QUALITY_RULE_VERSION
+        + quality.NORMALIZER_VERSION
+    )
     if listing_revision_sha256 is not None:
         version_input += listing_revision_sha256
+    if semantic_classification_sha256 is not None:
+        version_input += semantic_classification_sha256
     return hashlib.sha256(version_input.encode("ascii")).hexdigest()[:12]
 
 
@@ -396,6 +404,11 @@ def main() -> int:
             "fail-closed."
         ),
     )
+    parser.add_argument(
+        "--semantic-classification",
+        type=Path,
+        help="Reviewed listing semantics; missing fields remain downstream gates.",
+    )
     args = parser.parse_args()
     raw, raw_hash = _stable(args.raw)
     checkpoint, checkpoint_hash = _stable(args.checkpoint)
@@ -460,8 +473,32 @@ def main() -> int:
         if default_pairs
         else (0.0, 0.0)
     )
+    semantic_classification_hash: str | None = None
+    semantic_decisions: dict[str, dict[str, Any]] = {}
+    if args.semantic_classification is not None:
+        semantic_payload, semantic_classification_hash = _stable(
+            args.semantic_classification
+        )
+        semantic_records = semantic_payload.get("records")
+        if not isinstance(semantic_records, list):
+            raise ValueError("Semantic classification artifact has no records")
+        for decision in semantic_records:
+            listing_id = str(decision.get("listing_id") or "")
+            if not listing_id or listing_id in semantic_decisions:
+                raise ValueError(
+                    f"Invalid or duplicate semantic decision ID: {listing_id}"
+                )
+            semantic_decisions[listing_id] = decision
+        unknown_decisions = semantic_decisions.keys() - set(ids)
+        if unknown_decisions:
+            raise ValueError(
+                "Semantic decisions reference unknown listing IDs: "
+                f"{sorted(unknown_decisions)[:5]}"
+            )
     normalizer = quality._load_normalizer()
-    listing_rows, observation_rows = quality._build_two_layer(records, normalizer)
+    listing_rows, observation_rows = quality._build_two_layer(
+        records, normalizer, semantic_decisions
+    )
     listing_quality, observation_quality = quality._build_quality_layers(
         records,
         listing_rows,
@@ -473,7 +510,12 @@ def main() -> int:
     )
     if len(listing_quality) != len(records):
         raise RuntimeError("Listing quality denominator mismatch")
-    version = _quality_version(raw_hash, checkpoint_hash, listing_revision_hash)
+    version = _quality_version(
+        raw_hash,
+        checkpoint_hash,
+        listing_revision_hash,
+        semantic_classification_hash,
+    )
     output = args.output_dir / f"snapshot-{version}"
     input_sha256 = {
         "raw": raw_hash,
@@ -481,6 +523,11 @@ def main() -> int:
         **(
             {"listing_revision": listing_revision_hash}
             if listing_revision_hash is not None
+            else {}
+        ),
+        **(
+            {"semantic_classification": semantic_classification_hash}
+            if semantic_classification_hash is not None
             else {}
         ),
     }
@@ -498,6 +545,16 @@ def main() -> int:
     report = {
         "schema_version": QUALITY_RULE_VERSION,
         "quality_rule_version": QUALITY_RULE_VERSION,
+        "normalizer_version": normalizer.NORMALIZER_VERSION,
+        "semantic_classification": (
+            {
+                "path": str(args.semantic_classification),
+                "sha256": semantic_classification_hash,
+                "records": len(semantic_decisions),
+            }
+            if args.semantic_classification is not None
+            else None
+        ),
         "source_records": source_records,
         "raw_aggregate_rows": len(raw_records),
         "generated_at_utc": datetime.now(UTC).isoformat(),

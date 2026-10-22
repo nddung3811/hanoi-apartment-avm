@@ -1,8 +1,12 @@
 # Offline EDA và model workbench
 
-`scripts/run_offline_avm_experiment.py` chuẩn bị sẵn EDA, temporal split và so sánh baseline/model **chỉ cho dataset đã qua quality + identity gate**. Nó không crawl, không GEO-enrich, không sửa canonical dataset và không tự chạy trên snapshot Batdongsan hiện tại.
+**Loại:** hợp đồng workbench temporal để tái lập, cập nhật khi code tương ứng đổi. Baseline hiện hành xem [cohort snapshot](snapshot_modeling_cohort.md); công việc ở [PLAN.md](../PLAN.md), kết quả lịch sử ở [EDA](../research/avm_snapshot_eda.md#kết-quả-temporal-lịch-sử-trên-v114).
 
-## Input contract
+**Đối chứng snapshot A/B mới:** [snapshot_modeling_cohort.md](snapshot_modeling_cohort.md) mô tả gate, split theo `property_cluster_id` không dùng ngày và hai nhánh xử lý thuộc tính thiếu. Workbench temporal bên dưới vẫn được giữ để tái lập các kết quả chẩn đoán cũ; không dùng nó làm baseline chính thức cho v1.15 theo quyết định hiện tại.
+
+`scripts/run_offline_avm_experiment.py` là workbench temporal đời trước, dùng để tái lập báo cáo lịch sử. Luồng cho baseline snapshot hiện tại là `scripts/build_avm_snapshot_cohort.py`, `scripts/run_avm_snapshot_ab.py` và `scripts/audit_avm_snapshot_eda.py`, được mô tả trong [hợp đồng cohort snapshot](snapshot_modeling_cohort.md). Luồng mới chia theo cụm căn, không dùng ngày làm feature hoặc tiêu chí chia.
+
+## Hợp đồng input của workbench temporal cũ
 
 Model registry: B0 global median/m², B1 district median/m², B2 Ridge, B3 HistGradientBoosting, B4 Random Forest, B5 XGBoost, B6 LightGBM, B7 CatBoost, B8 scikit-learn MLP (64/32), B9 PyTorch MLP (64/32). Learned models fit log asking price on the same four core features. B8/B9 are small diagnostic neural networks, not a production DL architecture. The default run requests all models; missing optional packages appear as `unavailable` in `model_status` and are not included in validation or model selection. An installed model that fails fitting causes the run to fail rather than being silently omitted.
 
@@ -21,7 +25,7 @@ python scripts/run_offline_avm_experiment.py --input data/processed/<gated_datas
 
 Output local trong `reports/avm/`: EDA JSON, experiment JSON, split JSON. Mỗi báo cáo có SHA-256 của input; split lưu exact observation IDs và cutoff. Không ghi model artifact hay động tới crawler.
 
-## Validation contract
+## Hợp đồng đánh giá của workbench temporal cũ
 
 Rows được xếp theo `observed_at` UTC. 15% cuối là test, 15% trước đó là validation, phần đầu là train. Cùng `property_cluster_id` không được xuất hiện ở hai tập: row thuộc cluster của tập muộn hơn bị purge khỏi tập sớm hơn. Nếu timestamp không tạo được ba tập hoặc purge làm rỗng một tập, runner dừng với lỗi thay vì fallback sang random split.
 

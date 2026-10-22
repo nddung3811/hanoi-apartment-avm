@@ -1,0 +1,11 @@
+\begingroup\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{lrrrr}
+\caption{Hai biểu diễn đặc trưng. OOF N=7.842; tập test N=1.229. MAPE (\%). ExtraTrees-34 vẫn là mô hình chính theo OOF.}\label{tab:v2-parallel}\\
+\toprule Mô hình & OOF 34 & OOF 52 & Test 34 & Test 52\\ \midrule
+\endfirsthead
+\toprule Mô hình & OOF 34 & OOF 52 & Test 34 & Test 52\\ \midrule\endhead
+LightGBM & 10,1458 & 10,3488 & 9,3425 & 9,2748 \\
+XGBoost & 10,3565 & 10,3663 & 9,6027 & 9,3611 \\
+CatBoost & 10,5023 & 10,5206 & 9,6942 & 9,6238 \\
+ExtraTrees & 9,8275 & 9,9250 & 9,1320 & 9,0477 \\
+\bottomrule\end{longtable}\endgroup

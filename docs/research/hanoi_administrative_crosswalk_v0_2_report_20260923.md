@@ -1,5 +1,7 @@
 # Đối chiếu hành chính Hà Nội v0.2: danh mục đủ, quan hệ chưa đủ chứng cứ
 
+> **Loại:** bằng chứng lịch sử, phạm vi/ngày đo cố định theo báo cáo. Giữ nguồn, quyết định và giới hạn để đối chiếu; các đề xuất hoặc số liệu lúc viết không phải tiến độ hiện hành. Xem [CURRENT_STATUS.md](../CURRENT_STATUS.md) và [PLAN.md](../PLAN.md) trước khi triển khai.
+
 Ngày 23/09/2026. Phạm vi chỉ gồm dữ liệu tham chiếu ngoại tuyến, mã sinh dữ liệu và kiểm tra. **Không nối vào listing, canonical dataset, enrichment hoặc GEO `geo-v4`; không migration, không sửa cache.** Không dùng v0.2 để tự đổi địa chỉ căn hộ.
 
 ## Kết luận và điểm khác v0.1

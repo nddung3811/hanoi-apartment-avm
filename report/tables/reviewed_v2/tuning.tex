@@ -1,0 +1,19 @@
+\begingroup\small\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{@{}p{.17\linewidth}p{.07\linewidth}p{.69\linewidth}@{}}
+\caption{Ba cấu hình siêu tham số cho mỗi họ mô hình. Mỗi cấu hình được thử trên hai tập phát triển và hai bộ đặc trưng.}\label{tab:v2-tuning}\\
+\toprule Mô hình & Số & Tham số được thử\\\midrule
+\endfirsthead
+\toprule Mô hình & Số & Tham số được thử\\\midrule\endhead
+CatBoost & 1 & Độ sâu: 4; số vòng: 180; tốc độ học: 0.05; L2: 3.0 \\
+CatBoost & 2 & Độ sâu: 5; số vòng: 260; tốc độ học: 0.04; L2: 5.0 \\
+CatBoost & 3 & Độ sâu: 6; số vòng: 320; tốc độ học: 0.035; L2: 10.0 \\
+ExtraTrees & 1 & Số cây: 240; tối thiểu mỗi lá: 2; tỷ lệ cột xét khi chia: 100\% \\
+ExtraTrees & 2 & Số cây: 320; tối thiểu mỗi lá: 3; tỷ lệ cột xét khi chia: 80\% \\
+ExtraTrees & 3 & Số cây: 400; tối thiểu mỗi lá: 4; tỷ lệ cột xét khi chia: 100\% \\
+LightGBM & 1 & Số lá: 31; số vòng: 500; tốc độ học: 0.05; tối thiểu mỗi lá: 10; L2: 1.0 \\
+LightGBM & 2 & Số lá: 15; số vòng: 180; tốc độ học: 0.05; tối thiểu mỗi lá: 15; L2: 1.0 \\
+LightGBM & 3 & Số lá: 31; số vòng: 240; tốc độ học: 0.035; tối thiểu mỗi lá: 25; L2: 2.0 \\
+XGBoost & 1 & Độ sâu: 3; số vòng: 180; tốc độ học: 0.05; trọng số tối thiểu nút con: 1.0 \\
+XGBoost & 2 & Độ sâu: 4; số vòng: 260; tốc độ học: 0.04; trọng số tối thiểu nút con: 5.0 \\
+XGBoost & 3 & Độ sâu: 5; số vòng: 320; tốc độ học: 0.035; trọng số tối thiểu nút con: 2.0 \\
+\bottomrule\end{longtable}\endgroup

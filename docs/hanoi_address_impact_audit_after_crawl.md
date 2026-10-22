@@ -1,8 +1,10 @@
-# Kiểm tra nhu cầu đổi địa chỉ Hà Nội sau khi crawl xong
+# Kiểm tra tác động địa chỉ Hà Nội trên snapshot đóng băng
 
-Tài liệu này là **hướng dẫn việc cần làm**, chưa phải kết quả kiểm tra. Listing
-crawler vẫn đang thu dữ liệu nên không dùng số liệu từ checkpoint đang chạy để
-kết luận. Chưa có lệnh `audit_hanoi_address_impact.py` trong repo; phần dưới là
+**Loại:** đặc tả `PLANNED`, cập nhật tại chỗ. **Cập nhật:** 02/10/2026. Liên quan nhánh A4 trong [PLAN.md](PLAN.md); artifact hiện có ở [CURRENT_STATUS.md](CURRENT_STATUS.md).
+
+Tài liệu này là **hướng dẫn việc cần làm**, chưa phải kết quả kiểm tra. Đã có
+snapshot đóng băng để ghim đầu vào; không dùng checkpoint đang thay đổi để kết
+luận. Chưa có lệnh `audit_hanoi_address_impact.py` trong repo; phần dưới là
 đặc tả để triển khai lệnh đó và cách duyệt kết quả, **không phải lệnh đã chạy**.
 
 ## Mục tiêu
@@ -24,9 +26,10 @@ chỉ gốc, không đổi `project_id`, không sửa listing, GEO v4 hay GEO ca
 
 - Có thể thử lệnh trên **một snapshot đã chốt từ trước** khi crawler còn chạy,
   nhưng phải ghi rõ đây chỉ là chạy thử, không phải tỷ lệ cuối.
-- Chỉ công bố tỷ lệ cho đợt crawl hoàn tất sau khi crawler đã dừng ghi, chất
-  lượng/parser đã được build lại từ dữ liệu đã tải và người làm đã chọn **đúng
-  một** thư mục dataset có `manifest.json`.
+- Chỉ công bố tỷ lệ cho **corpus đã đóng băng** khi quality/parser thuộc cùng
+  nguồn và người làm đã chọn đúng một thư mục dataset có `manifest.json`.
+  Crawler có thể tiếp tục thu dữ liệu ngoài corpus đó; không gọi tỷ lệ trong
+  snapshot là tỷ lệ cuối của toàn bộ đợt crawl hoặc toàn thị trường.
 - Không chọn “thư mục mới nhất” theo giờ sửa file khi crawler/pipeline còn chạy.
   Ghi nguyên `snapshot ID`, `dataset version` và hash từ manifest vào báo cáo.
 
@@ -36,7 +39,7 @@ chỉ gốc, không đổi `project_id`, không sửa listing, GEO v4 hay GEO ca
 | --- | --- | --- |
 | `data/quality/national_quality/snapshot-<hash>/raw.json` | `full_location`, `ward`, `district`, `project` và nguồn parser của listing | Là bản parser đã chốt; không mở lại HTML live. Giữ nguyên `full_location`. |
 | `data/processed/national_avm/<version>/modeling_dataset.json` và `manifest.json` | Tập observation (lần quan sát tin đăng), `source_listing_id`, `city`, `project_id`, chất lượng tọa độ và provenance (nguồn gốc) | Đếm cả số observation và số listing ID; không cộng lẫn hai đơn vị đếm. |
-| `data/processed/batdongsan_project_source_records.json` | Địa chỉ do trang dự án công bố, nếu parser đã lấy được | Chỉ là claim (thông tin nguồn nói), không phải bằng chứng hành chính chính thức. Thiếu trường `location` phải ghi là thiếu. |
+| Replay hồ sơ dự án có version/hash được chọn trong manifest | Địa chỉ do trang dự án công bố, nếu parser đã lấy được | Chỉ là claim nguồn, không phải bằng chứng hành chính chính thức. Ghi rõ schema/trường địa chỉ thực tế của replay; không chọn file default không phiên bản. |
 | `reference/administrative/temporal_v2/` | Danh mục Hà Nội và quan hệ 01/2025 → 07/2025 | Có nhánh chia địa bàn và dòng mã Đặng Xá/Cổ Bi bị cách ly. |
 
 Chỉ nối listing với dự án khi có `project_id` từ đường dẫn dự án tường minh.
@@ -48,9 +51,9 @@ thể viết địa chỉ cũ trong tiêu đề/mô tả.
 
 ### 1. Chốt đầu vào và kiểm reference
 
-Sau khi crawl/pipeline hoàn tất, ghi lại chính xác đường dẫn dataset và quality
-snapshot từ output của lệnh build. Nếu chưa có snapshot cuối, chỉ dùng một bản
-đã freeze để thử. Kiểm bộ hành chính hiện có bằng:
+Sau khi chọn dataset đóng băng, ghi chính xác đường dẫn và quality snapshot từ
+manifest/output của lượt build đó. Không dùng checkpoint đang ghi làm đầu vào
+thay thế. Kiểm bộ hành chính hiện có bằng:
 
 ```powershell
 .\.venv\Scripts\python.exe scripts/build_hanoi_official_conversion_reference.py --check

@@ -1,0 +1,78 @@
+schema_version = "avm.autonomous-research.round2-single-feature-protocol.v2"
+experiment_id = "R2-A1-recorded-area-per-recorded-bedroom-v1"
+status = "FROZEN_PREFIT_REVIEW_REQUIRED"
+anchor_id = "corrected_t00_20261010"
+target_scope = "train-only Group-OOF; validation/test targets unopened"
+train_rows = 4072
+train_clusters = 3921
+outer_fold_count = 5
+base_logical_slots = 34
+candidate_logical_slots = 35
+candidate_raw_feature = "log_recorded_area_per_recorded_bedroom"
+candidate_numeric_position = "append after existing numeric slots and before district_missing"
+analysis_plan_path = "reports/avm/autonomous_research_round2/run_20261012/branch_A/a1_recorded_area_per_recorded_bedroom/analysis_plan_v1.json"
+analysis_plan_sha256 = "e8738a1e1c6b129763516616045e73e2e0f1f29cc99278e2fcc22d75b23f77fd"
+
+[source_control]
+cache_path = "reports/avm/autonomous_research_round2/run_20261012/branch_C/c1_relative_donor_iqr/source_cache_v2/t00_control_train_covariates.jsonl"
+cache_manifest_path = "reports/avm/autonomous_research_round2/run_20261012/branch_C/c1_relative_donor_iqr/source_cache_v2/cache_manifest.json"
+cache_loader = "scripts.run_round2_relative_donor_iqr._load_train_cache"
+anchor_path = "configs/anchors/corrected_t00_20261010.toml"
+control_oof_path = "reports/avm/phase2_research_basis/run_20261011/oof/oof_predictions.jsonl"
+control_fold_audit_path = "reports/avm/phase2_research_basis/run_20261011/oof/fold_audit.json"
+control_fold_states_path = "reports/avm/phase2_research_basis/run_20261011/oof/fold_states.joblib"
+fold_seed = 42
+fold_group = "property_cluster_id"
+fold_assignment = "exact corrected T00 frozen five-fold manifest"
+fold_manifest_sha256 = "549c3f8818277c2eede23d5dd9a7a2fb99fd8f68ea584f53c49c1cd49b213856"
+anchor_sha256 = "543613e3f4f228b973b6fd809ef8f9cb2e4a58d165b6e119d478dcc4f2433dfc"
+cache_sha256 = "9c1669b378742ddeb076995da5067ea36a72614d7e16471e0ed8dcd4b68868d8"
+cache_manifest_sha256 = "1fa82606d5a224ae988045b0d2124668fbf0f9bace2c66407bfe79f587b35138"
+control_oof_sha256 = "b50f7938a2405f3396d5169516528f11576e75f563fa678399a1a35940ea4a58"
+control_fold_audit_sha256 = "82f659009a1b62f6cc20cd9a655c287ccbb564c00ec2b73d7232af6900edba0e"
+control_manifest_sha256 = "bbf87e9a9644290e0d68dc90f0ef547413a0a11c41e328e3bf41d4cfd98b829e"
+control_fold_states_sha256 = "4c1ddd89d492aa2f31f831f800b73f9e8e1d27e3da0a159e58c5d2eb261091ee"
+project_support_context_slot = "project_cluster_count_log1p"
+project_support_context_logical_index = 3
+c1_source_snapshot_sha256 = "681bbe6915ef0b40cec1d6cfc43db2f9fcb6c83aa0defb99023a1729d8c41bb1"
+c1_prefit_evidence_sha256 = "270d9dfca7d64d1feebbae83ffe99d3635f4af7477fae3a7b38f1cee15703e1c"
+c1_candidate_manifest_sha256 = "ca2d11d7912fdd8712418a3b12c7239fb354bf4e2c1a438db28686933c686303"
+
+[feature]
+formula = "ln(area_m2) - ln(bedrooms)"
+valid_when = "area_m2 > 0 and finite; bedrooms >= 1 and finite"
+otherwise = "NaN"
+missing_policy = "existing fold-fitted median imputer + MissingIndicator(features='all') + StandardScaler"
+expected_train_coverage = 3675
+expected_train_rows = 4072
+expected_bedroom_known_rows = 3679
+expected_bedroom_zero_rows = 4
+semantic_limit = "Recorded area basis and recorded bedroom count are not asserted to be physically verified measures."
+new_thresholds = false
+cross_row_statistics = false
+
+[model]
+base_contract = "corrected T00"
+same_34_base_logical_inputs = true
+additional_feature_count = 1
+preprocessing = "same T00 fit-scoped historical preprocessing"
+model = "same pinned T00 LightGBM configuration"
+target_transform = "log asking_price_vnd; exp prediction with existing finite/positive guard"
+tuning_or_selection = false
+
+[evaluation]
+control = "corrected T00 frozen OOF"
+paired_cluster = "property_cluster_id"
+paired_resamples = 2000
+paired_seed = 42
+metrics_owner = "independent R2 paired analyzer"
+heldout_targets_opened = false
+
+[gates]
+versioned_source_snapshot_required = true
+full_pytest_must_pass_after_final_code = true
+owned_ruff_must_pass = true
+preflight_estimator_fit_count_must_be_zero = true
+independent_reviewer_pass_required = true
+root_pass_required = true
+source_runtime_input_fold_hashes_rechecked_before_every_fit = true

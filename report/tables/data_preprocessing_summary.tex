@@ -1,0 +1,16 @@
+\begingroup\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{p{0.17\textwidth}p{0.42\textwidth}p{0.32\textwidth}}
+\caption{Từ trường nguồn đến đầu vào mô hình.}\label{tab:data-preprocess}\\
+\toprule Trường & Xử lý đã áp dụng & Đầu vào mô hình \\ \midrule
+\endfirsthead
+\toprule Trường & Xử lý đã áp dụng & Đầu vào mô hình \\ \midrule\endhead
+Giá nguồn & Chuẩn hóa về VND; giữ ngữ nghĩa; chỉ sửa theo bằng chứng duy nhất & Nhãn log giá; không là thuộc tính của căn cần dự báo \\
+Diện tích & Yêu cầu hữu hạn >0; giữ cách đo; không tự đổi thông thủy/tim tường & log diện tích và giá theo diện tích/tham chiếu \\
+Phòng ngủ/phòng tắm & Dùng số của căn; phòng tắm của căn tách từ tin nhiều căn không suy từ tin chung & Giá trị số + báo thiếu \\
+Dự án & Nhận diện từ liên kết dự án trên trang nguồn; chưa xác nhận không tự nối theo tên & Mã dự án; log(1+số nhóm tài sản) \\
+Thành phố/quận & Giữ giá trị chuẩn hóa; thiếu → UNKNOWN & one-hot; cột báo thiếu quận/huyện \\
+Tọa độ & Kiểm tra vị trí và nối bảng dữ liệu bổ sung theo ID; tọa độ không là cột trực tiếp trong bộ 34 & 15 biến khoảng cách/tiện ích \\
+Thuộc tính tin & Bảy thuộc tính chưa được khai thác ổn định; biểu diễn là chưa xác định & Bảy biến phân loại chỉ có một giá trị chưa xác định \\
+Giá/diện tích các căn tham chiếu & Đại diện mỗi nhóm tài sản; cấp dự án/quận/thành phố/toàn tập & 3 số + 1 loại tham chiếu \\
+Các căn bộ chọn căn tương đồng chọn & Chọn tối đa 5 nhóm tài sản; trọng số theo khoảng cách + cấp ưu tiên; các thống kê cùng lấy từ những căn được chọn & 18 đặc trưng bổ sung \\
+\bottomrule\end{longtable}\endgroup

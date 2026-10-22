@@ -1,5 +1,7 @@
 # Xác nhận bảng chuyển đổi chính thức Hà Nội — 24/09/2026
 
+> **Loại:** bằng chứng lịch sử, phạm vi/ngày đo cố định theo báo cáo. Giữ nguồn, quyết định và giới hạn để đối chiếu; các đề xuất hoặc số liệu lúc viết không phải tiến độ hiện hành. Xem [CURRENT_STATUS.md](../CURRENT_STATUS.md) và [PLAN.md](../PLAN.md) trước khi triển khai.
+
 ## Kết luận
 
 Đã tải tệp Excel qua liên kết **“Chuyển đổi ĐVHC mới-cũ” trên [trang Cục

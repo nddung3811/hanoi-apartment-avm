@@ -44,13 +44,54 @@ credentials*
 .ipynb_checkpoints/
 **/.ipynb_checkpoints/
 
-# Collected and generated data; keep directory placeholders only
-data/**
-!data/**/
-!data/**/.gitkeep
-reports/**
-!reports/
+# Frozen datasets and research results stay local.
+data/*
+!data/interim/
+data/interim/*
+!data/interim/.gitkeep
+!data/metadata/
+data/metadata/*
+!data/metadata/.gitkeep
+!data/processed/
+data/processed/*
+!data/processed/.gitkeep
+!data/raw/
+data/raw/*
+!data/raw/.gitkeep
+reports/*
 !reports/.gitkeep
+
+# Only current presentation deliverables are published.
+output/*
+!output/slides/
+output/slides/*
+!output/slides/NguyenDuyDung_AVM_mentor_review_v13.pptx
+!output/slides/NguyenDuyDung_AVM_kich_ban_thuyet_trinh_v13.md
+
+# Row-level report datasets and large SHAP matrices stay local.
+report/data/
+report/postfreeze_outlier_analysis_v1/
+
+# Temporary work, exports and Office/LaTeX build files
+tmp/
+temp/
+.uv_cache/
+.codex-finalizer-*/
+AVM_submission_final/
+Nguyen_Duy_Dung_Submission*/
+mentor_submission/
+candidate_attempt_*/
+~$*
+*.aux
+*.fdb_latexmk
+*.fls
+*.synctex.gz
+*.toc
+*.lof
+*.lot
+*.out
+report/main.log
+report/main.pdf
 
 # Future model and artifact outputs
 models/

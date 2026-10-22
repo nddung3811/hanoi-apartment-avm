@@ -1,0 +1,89 @@
+\chapter{Phân tích sai số và chẩn đoán mô hình}\label{ch:error}
+\section{Sai số tổng thể và phần đuôi}
+
+MAPE không mô tả hết các trường hợp sai nhiều tiền. Trong OOF, 131 bản ghi có APE trên 50\%, trong đó 20 bản ghi trên 100\%. Đây là số trường hợp dự báo sai lớn trong tập được giữ, khác với 131 bản ghi đã tách khi làm sạch dữ liệu. Nhóm từ P95 trở lên có 393 dòng, đóng góp 26,6\% tổng APE. Năm sai số tuyệt đối lớn nhất đóng góp 75,7\% tổng bình phương sai số.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.98\linewidth,height=.46\textheight,keepaspectratio]{figures/reviewed_v2/error_tails.png}
+\caption{Phân bố tích lũy APE và sai số tuyệt đối của mô hình. OOF N=7.842; tập test N=1.229; trục giãn để giữ phần đuôi.}\label{fig:v2-error_tails}
+\end{figure}
+
+Trên tập test, 14 bản ghi có APE trên 50\%, trong đó 3 bản ghi trên 100\%.
+
+\section{Giá tham chiếu và mức hỗ trợ}
+\paragraph{Chất lượng của giá tham chiếu.}
+Các bảng dưới đo sai số của bộ tạo giá tham chiếu, chưa phải sai số mô hình cuối. Tham chiếu được tạo ngoài phần đánh giá và chỉ dùng giá của phần huấn luyện tương ứng.
+
+Tham chiếu cùng dự án được dùng cho 7.208 bản ghi, tương đương 91,92\%. Nhóm này có MdAPE của giá tham chiếu là 5,99\%; cấp thành phố--quận là 21,13\% và cấp thành phố là 40,95\%. Nhóm toàn tập chỉ có một bản ghi, nên không dùng để kết luận về chất lượng của cấp này. Giá tham chiếu dưới đây đều được tạo ngoài phần đánh giá; giá của chính căn không tham gia phép tính.
+\input{tables/personal_final_v2/reference_tiers}
+\input{tables/personal_final_v2/reference_support}
+Sai số không giảm đều theo số hỗ trợ. APE trung bình giảm từ 10,27\% ở nhóm một tài sản xuống 8,94\% ở nhóm 10--19, nhưng tăng lên 14,38\% ở nhóm 20+. Khoảng 80,11\% nhóm 20+ dùng tham chiếu dự án, so với 97,91\% ở nhóm 10--19. Phạm vi và thành phần căn khác nhau góp phần vào phép so này; ngay trong cấp dự án, nhóm 20+ cũng không có sai số thấp nhất. Số căn hỗ trợ là thông tin về độ dày dữ liệu, không bảo đảm khớp phân khúc.
+
+\paragraph{Sai số của mô hình cuối theo thông tin tham chiếu.}
+Bảng~\ref{tab:personal-error-tier} đo dự báo ExtraTrees-34, khác với hai bảng đánh giá giá tham chiếu phía trên.
+
+\input{tables/personal_final_v2/error_reference_tier}
+Khi có tham chiếu dự án, MAPE OOF là 8,15\% và 91,54\% dự báo nằm trong sai số 20\%. Với tham chiếu thành phố--quận, các số tương ứng là 27,41\% và 49,10\%; cấp thành phố là 39,61\% và 37,66\%. Đây là khác biệt quan sát giữa các nhóm, không phải tác động riêng của việc đổi cấp tham chiếu. Căn không có hỗ trợ dự án có thể đồng thời khác phân khúc hoặc thiếu thuộc tính.
+
+Nhóm hỗ trợ 5--9 có MAPE 8,30\%; nhóm 10--19 là 8,35\%; nhóm 20+ là 11,75\%. Không thể dùng số hỗ trợ cao làm bảo đảm dự báo tốt. Giá rất thấp dễ có sai số phần trăm cao vì mẫu số nhỏ; căn giá rất cao có thể chi phối sai số tiền. Bảng đầy đủ theo hỗ trợ nằm ở phụ lục.
+
+\section{Tín hiệu còn lại quanh giá tham chiếu}
+\paragraph{Cấu trúc căn.}
+
+Trên 7.208 bản ghi có tham chiếu dự án OOF, đặt
+\begin{equation}
+r_i=\log\!\left(\frac{y_i}{a_i}\right)-\log\!\left(p_i^{\mathrm{ref,OOF}}\right),
+\end{equation}
+trong đó $y_i$ là giá chào VND, $a_i$ là diện tích m² và $p_i^{\mathrm{ref,OOF}}$ là đơn giá tham chiếu từ phần huấn luyện. $r_i$ đo chênh đơn giá của căn với bối cảnh dự án ngoài mẫu. Phép so này chưa kiểm soát mọi đặc điểm riêng của căn hoặc mọi khác biệt giữa các phần chia.
+
+Tương quan Spearman của log diện tích với log đơn giá là 0,323; với $r_i$ chỉ còn -0,057. Với phòng ngủ, hai hệ số là 0,168 và -0,004; phòng tắm là 0,184 và -0,020. Không thấy quan hệ đơn điệu mạnh của số phòng sau khi đối chiếu giá dự án theo cách này. Điều đó không loại trừ quan hệ phi tuyến hay tương tác mà mô hình cây sử dụng.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth,height=.47\textheight,keepaspectratio]{figures/personal_final_v2/unit_conditioned.png}
+\caption{Diện tích và số phòng so với chênh log đơn giá từ tham chiếu dự án OOF. Đường đỏ là trung vị theo tám nhóm phân vị diện tích. Hộp số phòng chỉ dùng nhóm N ít nhất 30; ẩn điểm ngoài râu, không xóa dữ liệu.}\label{fig:personal-unit-conditioned}
+\end{figure}
+
+
+\paragraph{Thông tin vị trí.}
+
+Trong cùng nhóm có tham chiếu dự án, khoảng cách tới trung tâm có tương quan Spearman -0,537 với log đơn giá, nhưng chỉ 0,001 với $r_i$. Mật độ tiện ích lần lượt là 0,522 và 0,003; mật độ đường là 0,373 và -0,001; khoảng cách sân bay là -0,280 và 0,004. Phần lớn liên hệ đơn điệu quan sát ở mức toàn nhóm không còn rõ khi đối chiếu giá dự án.
+
+Các hệ số gần 0 không chứng minh GEO vô ích. Địa lý còn liên quan tới việc phân vùng thị trường và các quan hệ phi tuyến; phép so trên chỉ xét liên hệ từng biến với chênh đơn giá theo tham chiếu. Các hệ số trước và sau đối chiếu được tính trên cùng phạm vi có tham chiếu dự án, với những bản ghi có dữ liệu của từng biến.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth,height=.47\textheight,keepaspectratio]{figures/personal_final_v2/geo_conditioned.png}
+\caption{Bốn biến GEO với chênh log đơn giá theo tham chiếu dự án OOF. Dùng các bản ghi có thông tin của từng biến; đường đỏ là trung vị theo tám nhóm phân vị.}\label{fig:personal-geo-conditioned}
+\end{figure}
+
+
+Phần lớn quan hệ đơn điệu ban đầu giảm mạnh khi đối chiếu bối cảnh giá dự án. Chương~\ref{ch:shap} xem các điều chỉnh cấu trúc và vị trí trong dự báo hoàn chỉnh bằng SHAP.
+\section{Chất lượng giá từ căn tương đồng}
+
+Bộ chọn lấy tối đa năm nhóm tài sản, nhưng số lượng không nói hết chất lượng đối chiếu. Với 7.841 bản ghi có căn được chọn, chia mức tương đồng trung bình thành bốn nhóm phân vị, giữ nguyên các giá trị bằng nhau. Q1 là nhóm thấp nhất, Q4 là nhóm cao nhất. Một bản ghi không chọn được căn được báo riêng.
+\input{tables/personal_final_v2/comparable_estimate_quality}
+MdAPE của giá ước lượng từ căn tương đồng giảm từ 17,08\% ở Q1 xuống 5,61\% ở Q4; độ phân tán đơn giá của các căn cũng giảm. Tuy vậy, số căn hiệu dụng hầu hết gần năm: 7.791 bản ghi nằm trong khoảng trên bốn đến năm. Vì biến này ít thay đổi, không đủ căn cứ kết luận riêng tác động của số căn hiệu dụng. Chất lượng giá từ căn tương đồng không tự chứng minh mô hình bộ 52 tốt hơn. Mục~\ref{sec:comparable-model-delta} so sánh dự báo hoàn chỉnh của hai bộ đầu vào.
+
+\section{Bộ 34 và 52 theo chất lượng căn tương đồng}\label{sec:comparable-model-delta}
+
+So sánh dùng cùng 7.842 bản ghi, cùng phần chia và cùng tham số ExtraTrees. Đặt $\Delta_i=\mathrm{APE}_{52,i}-\mathrm{APE}_{34,i}$ theo điểm phần trăm; giá trị âm nghĩa là bộ 52 có sai số thấp hơn. Các nhóm phân vị mức tương đồng và các khoảng tỷ trọng dự án được xác định trước khi đọc sai số.
+\input{tables/personal_final_v2/comparable_delta}
+Nhóm tương đồng Q1 có chênh APE trung bình +0,435 điểm, Q2 là +0,066 điểm, Q3 là -0,116 điểm và Q4 là +0,003 điểm. Với Q4, bộ 52 có APE thấp hơn ở 49,54\% bản ghi. Giá từ căn tương đồng chính xác hơn khi mức giống nhau cao, nhưng lợi ích tăng thêm cho mô hình cuối không tăng đều. Trong nhóm toàn bộ căn chọn cùng dự án, chênh trung bình chỉ khoảng -0,021 điểm. Chưa có bằng chứng về cải thiện ổn định của bộ 52 chỉ từ các chỉ báo chất lượng này.
+
+Trên toàn tập OOF, bộ 52 thấp hơn ở 3.881 bản ghi và cao hơn ở 3.961 bản ghi; chênh APE trung bình là +0,0975 điểm. Giá tổng hợp từ các căn giống nhau hơn có sai số thấp hơn, nhưng 18 đặc trưng bổ sung chưa tạo được mức cải thiện mô hình ổn định giữa các nhóm này.
+
+Chênh trung bình trên tập test là -0,0843 điểm, chỉ dùng mô tả kết quả đã chốt. Các khoảng nhóm không được chọn bằng test và kết quả test không dùng để đổi mô hình hoặc đặc trưng.
+
+\section{Thông tin thiếu và các trường hợp bất thường}
+\paragraph{Những đầu vào chưa đủ thông tin.}
+
+Mô hình chưa đọc đáng tin cậy tầng, chất lượng nội thất, pháp lý, hướng, tòa và cách đo diện tích. Chênh lệch trong cùng dự án có thể còn do các thuộc tính này. Nhóm thiếu GEO có MAPE OOF 16,37\%, so với 9,56\% ở nhóm có GEO. Nhóm thiếu dự án có MAPE 27,68\%, so với 9,34\% khi có thông tin. Với phòng ngủ, hai mức là 11,66\% và 9,65\%. Nhóm thiếu thông tin có sai số quan sát cao hơn trong dữ liệu hiện có; nguồn và phân khúc khác nhau đồng thời, nên không kết luận thiếu thông tin làm sai số tăng.
+
+Báo cáo chỉ đối chiếu nguồn cho một số ví dụ, chưa kiểm tra toàn bộ trường hợp sai số lớn. Không dùng dự báo để sửa giá hoặc kết luận dữ liệu sai.
+
+\paragraph{Các căn giá cực đoan có bằng chứng nguồn.}
+
+\textbf{Sai số dự báo lớn không đủ để kết luận bản ghi nguồn sai.} Hai ví dụ dưới được giữ sau rà soát dữ liệu và tái kiểm tra nguồn phục vụ báo cáo; không tạo thêm thay đổi dữ liệu.
+\input{tables/reviewed_v2/source_cases}
+Căn 31 m² có giá bán 240 triệu, thân tin ghi cầu thang bộ; 2 triệu/tháng là giá thuê riêng, không phải nhãn giá bán. Giá nguồn cực thấp vẫn có bằng chứng. Penthouse 376,43 m²/250 tỷ cũng có cặp nguồn khớp; sai số tuyệt đối lớn không cho phép sửa giá bằng dự báo.
+
+Hai ví dụ phản ánh giới hạn của thông tin đầu vào và phân khúc tham chiếu. Chưa đủ bằng chứng để xác định riêng mức sai số do từng yếu tố. Những trường hợp chưa đối chiếu tin gốc chỉ được xem là cần kiểm tra thêm.

@@ -1,0 +1,115 @@
+[anchor]
+id = "u0_historical"
+kind = "historical_baseline"
+namespace = "U0"
+schema_version = "avm-anchor.v1"
+claim_status = "reproduced_in_curated_bundle"
+target_semantics = "asking-price proxy; not transaction price"
+
+
+[dataset]
+version = "u0"
+path = "mentor_submission/avm_research_v1/data/versions/u0/observations.json"
+sha256 = "f8e9475fdaffa865590df5105e4e46b30e6d1296697407fe9594163622b38a04"
+rows = 5021
+train_rows = 4072
+validation_rows = 949
+strict_geo_path = "mentor_submission/avm_research_v1/data/versions/u0/strict_geo.json"
+strict_geo_sha256 = "e780410857226cb09e2f6919efd27b6c42a4e93cd55ee89571e1d132fb0b195f"
+
+
+[splits]
+partition_path = "mentor_submission/avm_research_v1/data/contracts/partitions.json"
+partition_sha256 = "88faca9dee6af36d5e0e9b1f0be7e3a25c4103096a5ac07dd70d1c9af89ffd8c"
+fold_path = "mentor_submission/avm_research_v1/data/contracts/outer_folds.json"
+fold_sha256 = "549c3f8818277c2eede23d5dd9a7a2fb99fd8f68ea584f53c49c1cd49b213856"
+outer_folds = 5
+group_key = "property_cluster_id"
+
+
+[features]
+contract_path = "mentor_submission/avm_research_v1/config/baseline.json"
+contract_sha256 = "f08e36e84261a643339356c5ff7821cff4821b1975c785099ae353efeabdd8d7"
+feature_set = "F2-GEO-location-poi"
+logical_count = 34
+logical_order = ["area_log", "bedrooms", "bathrooms", "project_cluster_count_log1p", "reference_ppsqm_log", "reference_support_clusters_log1p", "area_times_reference_price_log", "distance_primary_center_m", "distance_major_road_m", "distance_airport_m", "distance_coast_m", "distance_lake_m", "distance_river_m", "poi_density_1km", "poi_diversity_1km", "road_density_1km", "parks_1km", "schools_1km", "hospitals_2km", "malls_3km", "urban_rail_stations_2km", "cultural_pois_3km", "district_missing", "district", "city", "listing_floor", "listing_furniture", "listing_legal_status_claim", "listing_house_orientation", "listing_balcony_orientation", "area_basis", "project_id", "listing_building_tower", "reference_fallback_level"]
+encoded_width = "fit-scope-derived"
+
+
+[reference]
+path = "mentor_submission/avm_research_v1/src/avm/modeling/reference_features.py"
+sha256 = "cfd6eef916096b546cc8320d521e7fb82e78bdc52628d847bc786b0e865361c0"
+train = "five-fold group OOF"
+query = "fit-pool-only query apply"
+smoothing_strength = 0.0
+project_rare_min_clusters = 5
+
+
+[preprocessing]
+path = "mentor_submission/avm_research_v1/src/avm_research/preprocessing.py"
+sha256 = "bcbcc3736ff219d3d5eb35c1daf15f64daa5c29478c3242de54da99eb07c1441"
+config_path = "mentor_submission/avm_research_v1/config/baseline.json"
+config_sha256 = "f08e36e84261a643339356c5ff7821cff4821b1975c785099ae353efeabdd8d7"
+
+
+[model]
+class = "LightGBM LGBMRegressor"
+config_id = "T00"
+n_estimators = 500
+num_leaves = 31
+learning_rate = 0.05
+min_child_samples = 10
+reg_lambda = 1.0
+reg_alpha = 0.0
+subsample = 1.0
+subsample_freq = 0
+colsample_bytree = 1.0
+objective = "regression"
+random_state = 42
+n_jobs = 1
+deterministic = true
+force_col_wise = true
+target_transform = "log price fit then exp prediction"
+
+
+[environment]
+python = "3.11.9"
+numpy = "2.2.1"
+scikit_learn = "1.8.0"
+lightgbm = "4.7.0"
+requirements_lock_path = "mentor_submission/avm_research_v1/requirements-lock.txt"
+requirements_lock_sha256 = "5610a2581b6079a304bfd919ee089e2623479260862363806fe1913f0b367701"
+
+
+[code]
+revision_status = "git revision not recorded; content-addressed bundle"
+manifest_path = "mentor_submission/avm_research_v1/baseline_manifest.json"
+manifest_sha256 = "6be34bbc8c9c88516c618937048fb2397d8f3881af2061a4b3660c9c85447bac"
+
+
+[artifacts]
+expected_predictions_path = "mentor_submission/avm_research_v1/data/contracts/expected_u0_predictions.json"
+expected_predictions_sha256 = "d3ac0526aceca8c299b79507b3a1a17e4b205f438f0ae002ce5a76503210b77e"
+predictions_path = "mentor_submission/avm_research_v1/verification/u0_final/predictions.json"
+predictions_sha256 = "868a426f2cfca35c9e692beba9f7997397e4c17807fdb1940bdb98bfeed2603e"
+metrics_path = "mentor_submission/avm_research_v1/verification/u0_final/metrics.json"
+metrics_sha256 = "ceb94af6401061a93982cb0f4fc5dc4864dbfb979c81fc53ffb3a22588d72e83"
+verification_manifest_path = "mentor_submission/avm_research_v1/verification/u0_final/manifest.json"
+
+
+[fitted_objects]
+estimator = "not serialized; refit during six-scope reproduction"
+preprocessor = "not serialized; fit-scoped in memory"
+reference_states = "persisted under verification/u0_final/references"
+encoded_matrix = "not serialized"
+
+
+[verification]
+status = "fresh_reproduced"
+evidence_run_id = "curated_submission_u0_final"
+created_at_utc = "2026-10-09T09:22:18.742057+00:00"
+command = "python reproduce_baseline.py --output verification/u0_final"
+fit_count = 6
+max_prediction_difference_vnd = 0
+fresh_rerun_in_phase0 = false
+

@@ -478,13 +478,12 @@ def fetch_category_direct_response(
             )
         except Exception as error:
             selector_error = type(error).__name__
-        html_value = page.content()
+        html_value, title_value = _stable_category_document(page)
         html = (
             html_value.decode("utf-8", errors="replace")
             if isinstance(html_value, bytes)
             else str(html_value or "")
         )
-        title_value = page.title()
         runtime = {
             "rendered_html": html,
             "document_title": " ".join(str(title_value or "").split()),
@@ -507,6 +506,22 @@ def fetch_category_direct_response(
         close = getattr(page, "close", None)
         if callable(close):
             close()
+
+
+def _stable_category_document(page: object) -> tuple[str | bytes, str]:
+    """Retry a brief in-page navigation race without a second HTTP request."""
+
+    for attempt in range(3):
+        try:
+            return page.content(), page.title()
+        except Exception as error:
+            if (
+                "navigating and changing the content" not in str(error).casefold()
+                or attempt == 2
+            ):
+                raise
+            page.wait_for_timeout(500)
+    raise AssertionError("unreachable")
 
 
 def close_category_pages(session: object) -> None:

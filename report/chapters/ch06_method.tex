@@ -1,0 +1,25 @@
+\chapter{Thiết kế đánh giá, mô hình và lựa chọn siêu tham số}\label{ch:method}
+\section{Grouped 5-Fold Cross-Validation}
+Mỗi nhóm liên kết bởi cùng tin hoặc cùng tài sản nằm trong một phần dữ liệu. Năm lượt huấn luyện trên bốn phần và dự báo phần còn lại tạo OOF; mỗi dòng được dự báo đúng một lần bởi mô hình chưa học dòng đó. Các bản ghi giữ lại sau rà soát dữ liệu giữ nguyên phần đã gán trước đó.
+
+Tập B mở rộng bản đồ tập A, không chia ngẫu nhiên lại các ID chung. Đủ 7.842 ID chung giữ cùng fold. Kiểm tra tin/nhóm tài sản giữa phần huấn luyện và phần dự báo không có giao nhau ở cả hai tập.
+\section{Ngăn rò rỉ nhãn}
+Giá của dòng cần dự báo được gỡ trước khi tạo đầu vào. Giá tham chiếu và các căn tương đồng chỉ lấy từ phần huấn luyện. Với các dòng huấn luyện, quy trình chia nhóm thêm bên trong để mỗi dòng không tự cung cấp giá cho đặc trưng của nó.
+
+Điền trung vị, chuẩn hóa số và học danh sách loại đều diễn ra trên ma trận huấn luyện của mỗi lượt. Tập cần dự báo chỉ được biến đổi bằng bộ xử lý đã học. Khi dự báo tập test, các căn dùng để tạo giá tham chiếu chỉ lấy từ tập phát triển đã chọn. GEO được bổ sung độc lập giá; không tính một bộ giá tham chiếu toàn cục rồi dùng chung cho năm phần.
+\section{Bốn họ mô hình}
+LightGBM, XGBoost và CatBoost dùng boosting cây; ExtraTrees tổng hợp nhiều cây quyết định, chọn ngẫu nhiên các ngưỡng chia rồi lấy trung bình dự báo của các cây \citep{lightgbm,xgboost,catboost,extratrees}. Cả bốn dùng cùng cách xử lý số và one-hot, kể cả CatBoost; không có nhánh mã hóa categorical gốc riêng cho CatBoost trong vòng này.
+
+Nhãn huấn luyện là $\log(y)$, với $y$ là giá chào VND. Dự báo được đưa về VND bằng hàm mũ; không có hiệu chỉnh dựa trên kết quả tập test.
+\section{Tìm kiếm có giới hạn bằng grouped CV}
+Thiết kế cố định là bốn họ × hai tập × hai bộ đặc trưng × ba cấu hình = 48 ứng viên; mỗi ứng viên năm lượt, tổng 240 lượt huấn luyện. Mỗi họ chỉ thử ba cấu hình siêu tham số.
+
+Mỗi họ thay độ phức tạp cây, số cây/vòng và mức điều chuẩn trong ba cấu hình. Bộ 34/52 và tập A/B cũng được so sánh bằng OOF; không chọn đặc trưng dựa trên tập test. Bảng dưới ghi chính xác các giá trị đã chạy; các tham số còn lại được giữ theo cấu hình đã xác định.
+\input{tables/reviewed_v2/tuning}
+\section{Tiêu chí đánh giá và mô hình đại diện}
+Tiêu chí chính là MAPE OOF gộp trên toàn bộ các dòng truy vấn. Cấu hình thắng từng họ được chọn trong 12 ứng viên của họ; mô hình chính là cấu hình có MAPE thấp nhất trong toàn bộ 48. Các chỉ số P95, MdAPE, bias và Within20 được dùng để đọc mức đánh đổi giữa sai số điển hình, phần đuôi và độ lệch.
+
+Hai bộ 34 và 52 được đánh giá song song. ExtraTrees tập A/34 có MAPE OOF thấp nhất và được dùng làm mô hình đại diện cho phân tích sâu. Sau khi chốt cấu hình, bốn mô hình được huấn luyện trên toàn bộ tập phát triển tương ứng và dự báo tập test. Kết quả test không được dùng để đổi cấu hình.
+
+\section{Chỉ số báo cáo}
+MAPE là trung bình $|\hat y-y|/y$; MdAPE là trung vị. P90/P95 là phân vị APE. MAE/RMSE dùng VND; RMSE nhạy với căn giá rất cao. Bias là trung bình $(\hat y-y)/y$ nhân 100, báo theo điểm phần trăm; Within20 là tỷ lệ APE không quá 20\%. R² dùng giá VND, không dùng thang log.

@@ -1,0 +1,137 @@
+[anchor]
+id = "corrected_t00_20261010"
+kind = "corrected_fixed_baseline"
+namespace = "corrected_T00"
+schema_version = "avm-anchor.v1"
+claim_status = "locked_research_report_candidate"
+target_semantics = "asking-price proxy; not transaction price"
+
+
+[dataset]
+version = "task24_full_feature_v1_luna"
+path = "reports/avm/coordination_v115/luna_delivery/24_full_feature_version/run_task24_full_feature_v1_luna/observations.json"
+sha256 = "b401776128e2be450705ed758f3c870c5adf172aa2feb806c17ca5697f85a5a4"
+manifest_path = "reports/avm/coordination_v115/luna_delivery/24_full_feature_version/run_task24_full_feature_v1_luna/manifest.json"
+manifest_sha256 = "ee660d3e5149d1b953c4f762975c16cafde28fe7eb77c2c1387f6ab10702ee41"
+rows = 6263
+train_rows = 4072
+validation_rows = 949
+test_rows = 1242
+fit_rows = 5021
+strict_geo_path = "reports/avm/coordination_v115/model_protocol_v3/run_20261007T000513Z/geo_overlay.json"
+strict_geo_sha256 = "e780410857226cb09e2f6919efd27b6c42a4e93cd55ee89571e1d132fb0b195f"
+
+
+[splits]
+partition_source_path = "reports/avm/coordination_v115/luna_delivery/24_full_feature_version/run_task24_full_feature_v1_luna/observations.json"
+partition_source_sha256 = "b401776128e2be450705ed758f3c870c5adf172aa2feb806c17ca5697f85a5a4"
+fold_path = "reports/avm/coordination_v115/luna_delivery/06c_full_F2_upgrade/run_20261008T235959Z_retry5/fold_manifest.json"
+fold_sha256 = "549c3f8818277c2eede23d5dd9a7a2fb99fd8f68ea584f53c49c1cd49b213856"
+policy = "exact 05b IDs grouped by property_cluster_id"
+train_clusters = 3921
+validation_clusters = 905
+
+
+[features]
+lock_path = "reports/avm/coordination_v115/luna_delivery/final_model_selection/run_20261010T_final_model_selection_lock_v1/model_selection_lock.json"
+lock_sha256 = "03046e06674e4177db70977f7f0d76af6b76b2ce52b31c8cb89e9a9dc225050b"
+feature_set = "F2-GEO-location-poi"
+logical_count = 34
+logical_order = ["area_log", "bedrooms", "bathrooms", "project_cluster_count_log1p", "reference_ppsqm_log", "reference_support_clusters_log1p", "area_times_reference_price_log", "distance_primary_center_m", "distance_major_road_m", "distance_airport_m", "distance_coast_m", "distance_lake_m", "distance_river_m", "poi_density_1km", "poi_diversity_1km", "road_density_1km", "parks_1km", "schools_1km", "hospitals_2km", "malls_3km", "urban_rail_stations_2km", "cultural_pois_3km", "district_missing", "district", "city", "listing_floor", "listing_furniture", "listing_legal_status_claim", "listing_house_orientation", "listing_balcony_orientation", "area_basis", "project_id", "listing_building_tower", "reference_fallback_level"]
+encoded_width = 493
+matrix_contract_path = "reports/avm/coordination_v115/luna_delivery/TASK25_final_validation_and_test/run_20261010T_task25_final_test_locked_t00_v2/matrix_contract.json"
+logical_order_sha256 = "6974182d1bc0b104cc92c3ec9e16afc2f0c3d4c7a42f79dc0772d1a43ebd8cca"
+matrix_contract_sha256 = "d6098cd7265da8803e2c8f261436f09bf4ea1189e0738656433c7c25cff80a70"
+
+
+[reference]
+path = "src/avm/modeling/reference_features.py"
+sha256 = "cfd6eef916096b546cc8320d521e7fb82e78bdc52628d847bc786b0e865361c0"
+train = "build_oof_features; five grouped folds"
+query = "ReferenceIndex.transform on fit rows only"
+representative = "lexicographic min (source_listing_id, observation_id) per property_cluster_id"
+aggregation = "median ppsqm per hierarchy cell"
+fallback_order = ["project", "city_district", "city", "global"]
+minimum_reference_support_gate = false
+project_rare_category_min_clusters = 5
+query_cluster_excluded = true
+
+
+[preprocessing]
+path = "src/avm/modeling/luna_15_limited_tuning.py"
+sha256 = "4f627a80ba127b2937fb31fdc5de2d6e1841e5b554a066f8806fb33d76970b1f"
+order = ["numeric_median_imputer_keep_empty_features", "numeric_standard_scaler", "numeric_missing_indicators_all_numeric_fields", "district_missing_passthrough", "categorical_constant_UNKNOWN_imputer", "categorical_one_hot_handle_unknown_ignore", "dense_column_transformer_sparse_threshold_zero"]
+numeric_fields = ["area_log", "bedrooms", "bathrooms", "project_cluster_count_log1p", "reference_ppsqm_log", "reference_support_clusters_log1p", "area_times_reference_price_log", "distance_primary_center_m", "distance_major_road_m", "distance_airport_m", "distance_coast_m", "distance_lake_m", "distance_river_m", "poi_density_1km", "poi_diversity_1km", "road_density_1km", "parks_1km", "schools_1km", "hospitals_2km", "malls_3km", "urban_rail_stations_2km", "cultural_pois_3km"]
+categorical_fields = ["district", "city", "listing_floor", "listing_furniture", "listing_legal_status_claim", "listing_house_orientation", "listing_balcony_orientation", "area_basis", "project_id", "listing_building_tower", "reference_fallback_level"]
+fit_pool = "train+validation; 5021 rows"
+encoded_width = 493
+
+
+[model]
+class = "LightGBM_LGBMRegressor"
+backend = "lightgbm"
+backend_version = "4.7.0"
+config_id = "T00"
+n_estimators = 500
+num_leaves = 31
+learning_rate = 0.05
+min_child_samples = 10
+reg_lambda = 1.0
+reg_alpha = 0.0
+subsample = 1.0
+subsample_freq = 0
+colsample_bytree = 1.0
+objective = "regression"
+random_state = 42
+n_jobs = 1
+deterministic = true
+force_col_wise = true
+target_transform = "log price fit then exp guarded prediction"
+
+
+[environment]
+python = "3.12.10"
+numpy = "2.5.3"
+scikit_learn = "1.9.1"
+lightgbm = "4.7.0"
+n_jobs = 1
+
+
+[code]
+revision_status = "unknown; content pins only"
+task25_module_path = "src/avm/modeling/luna_25_final_evaluation.py"
+task25_module_sha256 = "8240fc7054fdbaa6ac46af73f8549fd21a2856323f87587c9a279a4dcc86b73a"
+task21_adapter_path = "src/avm/modeling/luna_21_recovered_f2.py"
+task21_adapter_sha256 = "1e4f9bafe7f6a52f8ee37b6fc84c5ac4bca21916f767e21ec51f36ef6f4f1b69"
+snapshot_manifest_path = "reports/avm/coordination_v115/phase0_research_foundation/run_20261011_phase0_seal/code_snapshot_manifest.json"
+
+
+[artifacts]
+run_id = "run_20261010T_task25_final_test_locked_t00_v2"
+predictions_path = "reports/avm/coordination_v115/luna_delivery/TASK25_final_validation_and_test/run_20261010T_task25_final_test_locked_t00_v2/predictions.json"
+metrics_path = "reports/avm/coordination_v115/luna_delivery/TASK25_final_validation_and_test/run_20261010T_task25_final_test_locked_t00_v2/metrics.json"
+matrix_contract_path = "reports/avm/coordination_v115/luna_delivery/TASK25_final_validation_and_test/run_20261010T_task25_final_test_locked_t00_v2/matrix_contract.json"
+validation_replay_path = "reports/avm/coordination_v115/luna_delivery/TASK25_final_validation_and_test/run_20261010T_task25_final_test_locked_t00_v2/validation_replay_parity.json"
+predictions_sha256 = "4f842b98567096ade6c1c672139e924d499c735ea57e062fc325052b5916026c"
+metrics_sha256 = "19b00ff882fc2232ca0b6b8321dbb8902925a076a8d967f243a617abe6b77e09"
+validation_replay_sha256 = "4c8539f6672492a99e6e34d6dc0e8e3cc3826f19baae1906659aa46dbd0cf804"
+replay_booster_sha256 = "0afd378f74f861d1612001bb89c81493fa4988bbc92594b95b05802a1f90a7fe"
+
+
+[fitted_objects]
+original_TASK25_estimator = "absent"
+original_sklearn_pipeline = "absent"
+TASK28_replayed_booster = "reports/avm/coordination_v115/luna_delivery/28_final_t00_shap/run_20261010_final_t00_shap_v1/replayed_final_model.txt"
+sample_encoded_matrix = "512 samples in shap_contributions.npz"
+full_encoded_fit_matrix = "absent"
+
+
+[verification]
+status = "historical_replay"
+evidence_run_id = "run_20261010T_task25_final_test_locked_t00_v2"
+fit_count = 1
+fit_rows = 5021
+validation_replay = "PASS exact matrix hashes and prediction parity"
+current_sha_checks = "recorded in snapshot manifest"
+fresh_e2e_in_phase0 = false
+

@@ -1,0 +1,37 @@
+{
+  "status": "PERSONAL_V5_PDF13_REVIEWED_LAYOUT_FIX_PENDING_COMPILE",
+  "source_inputs": {
+    "reports\\avm\\data_v2\\run_20261014\\data_cleaning_v2_full_rerun_attempt_001\\closeout_v2\\sol_review\\replay_geo_repair_v1\\report_dependents_corrected\\corrected_replay_34_and_52_full_metrics.csv": "0ba37e7952b9612311d028f2957a095cb1bde60e21032dd3fc1be8c78f1d6ec7"
+  },
+  "primary_model": {
+    "config_id": "extra_320_leaf3_80pct",
+    "feature_width": 34,
+    "model_family": "ExtraTreesRegressor",
+    "oof_predictions_path": "cv_predictions_v1\\DEV_A__34__ExtraTreesRegressor__extra_320_leaf3_80pct.jsonl",
+    "oof_predictions_sha256": "894f6fe8e1206a9d9f3c4dddd564eac2bfb299a0249ac480d0f44a61827c5c31",
+    "params": {
+      "max_features": 0.8,
+      "min_samples_leaf": 3,
+      "n_estimators": 320
+    },
+    "pooled_oof_metrics": {
+      "mae_vnd": 636615414.3741345,
+      "mape_fraction": 0.09827531529670694,
+      "mdape_fraction": 0.05850687136446816,
+      "p90_ape_fraction": 0.22317906691890052,
+      "p95_ape_fraction": 0.3109527758450333,
+      "r2": 0.7861284261017805,
+      "rmse_vnd": 3286044039.182087,
+      "signed_percentage_bias": 1.0677991321569185,
+      "within_10_fraction": 0.6897475133894415,
+      "within_20_fraction": 0.8800051007396072
+    },
+    "population": "DEV_A"
+  },
+  "verification_receipt": "data/personal_final_v5/verification_receipt.json",
+  "primary_OOF_MAPE_percent": 9.827531529670694,
+  "primary_corrected_replay_MAPE_percent": 9.131956439556728,
+  "PDF_VISUAL_INSPECTION": "NOT_AVAILABLE",
+  "overleaf_package": "output/AVM_bao_cao_ca_nhan_final_v5_layout_fix_Overleaf.zip",
+  "compiled_pdf_review": "pdf13_visual_review.md"
+}

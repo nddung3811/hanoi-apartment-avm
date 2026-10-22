@@ -1,0 +1,13 @@
+\chapter{Tổng quan bài toán}\label{ch:overview}
+\section{Bối cảnh, mục tiêu và đầu ra}
+Khi đối chiếu giá chào căn hộ, chuyên viên cần tìm các căn có diện tích, vị trí và phân khúc phù hợp. Hai căn cùng diện tích vẫn có thể chênh giá lớn do dự án, khu vực và đặc điểm sử dụng. Dự án xây dựng một mô hình AVM để ước lượng giá chào từ thông tin căn và dữ liệu thị trường, hỗ trợ bước sàng lọc và đối chiếu này.
+
+Đầu vào gồm diện tích, số phòng khi có, dự án và vị trí. Đầu ra là giá chào ước lượng bằng VND. Giá tham chiếu, phạm vi tìm căn và số nhóm tài sản hỗ trợ cung cấp ngữ cảnh để chuyên viên đọc kết quả. Với căn có thông tin thiếu hoặc ít trường hợp tương đồng, ước lượng cần được đối chiếu thêm thay vì dùng như một mức giá chắc chắn.
+\section{Phạm vi dữ liệu và cách tiếp cận}
+Nguồn gồm 11.228 tin rao, tạo thành 11.495 bản ghi. Một tin có thể mô tả nhiều căn hoặc chứa đồng thời tổng giá, đơn giá, khoản thanh toán và giá thuê. Vì vậy, đơn vị dữ liệu là cặp giá--diện tích của cùng một căn, không phải toàn trang tin. Quy trình xử lý phải xác định vai trò khoản tiền và tránh ghép giá của căn này với diện tích căn khác.
+
+Sau trích xuất, dữ liệu được chuẩn hóa đơn vị và địa danh, bổ sung thông tin địa lý, liên kết các tin cùng tài sản và kiểm tra chất lượng từ nguồn. Hai tập phát triển được so sánh: tập phát triển chính (A) có 7.842 bản ghi; tập phát triển mở rộng (B) thêm 977 bản ghi thuộc nhóm dữ liệu bổ sung, tổng 8.819. Bộ cơ sở gồm 34 trường logic; bộ mở rộng thêm 18 trường căn tương đồng, tổng 52. Hai bộ cho phép đánh giá phần thông tin tăng thêm từ các căn tương đồng, bên cạnh cấu trúc căn, vị trí và giá tham chiếu.
+\section{Thiết kế đánh giá}
+Đánh giá chéo năm phần giữ các bản ghi cùng tin hoặc cùng tài sản trong một phần. Dự báo ngoài fold (OOF) nghĩa là mỗi bản ghi được dự báo bởi mô hình không học bản ghi đó. Giá tham chiếu, các căn tương đồng và tham số tiền xử lý chỉ được tạo từ phần huấn luyện của từng lượt. Cách chia này hạn chế việc mô hình nhìn lại cùng tài sản qua tin đăng khác.
+
+LightGBM, XGBoost, CatBoost và ExtraTrees được so sánh trên cùng thiết kế, với ba cấu hình siêu tham số cho mỗi họ. MAPE OOF là tiêu chí chính; các chỉ số trung vị, phần đuôi, sai số tiền và độ lệch được đọc cùng để tránh đánh giá bằng một số duy nhất. Sau khi chốt cấu hình từ tập phát triển, các mô hình được đánh giá trên 1.229 bản ghi test. Phần phân tích sai số và SHAP giải thích kết quả đã có, không dùng để điều chỉnh mô hình theo tập test.

@@ -1,0 +1,25 @@
+\chapter{Khả năng ứng dụng, phạm vi tin cậy và hướng phát triển}\label{ch:application}
+\section{Cách chuyên viên sử dụng kết quả}
+Ước lượng phù hợp nhất cho bước đối chiếu căn có thông tin dự án và giá tham chiếu cùng dự án. Trong OOF, nhóm này có MAPE 8,15\%, so với 27,41\% ở cấp thành phố--quận và 39,61\% ở cấp thành phố. Với hai nhóm sau, chuyên viên cần kiểm tra thêm mặt bằng giá và đặc điểm căn trước khi sử dụng ước lượng. Chuyên viên cần đọc giá tổng, đơn giá, giá tham chiếu, phạm vi tham chiếu và số nhóm tài sản hỗ trợ cùng nhau. Nếu căn đang có giá chào, có thể so mức chênh với ước lượng, sau đó kiểm tra những đặc điểm chưa có trong dữ liệu như tầng, chất lượng nội thất hoặc tình trạng sử dụng.
+
+Một căn có tham chiếu cùng dự án và nhiều nhóm tài sản hỗ trợ có bối cảnh khác căn chỉ có tham chiếu cấp thành phố. Căn ít hỗ trợ, thiếu số phòng hoặc thiếu vị trí cần được đánh dấu để đối chiếu riêng. Danh sách căn tương đồng trong bộ 52 cung cấp thêm thông tin về chênh diện tích, số phòng và độ phân tán đơn giá; có đủ năm căn vẫn chưa bảo đảm chúng cùng phân khúc.
+\section{Gói kết quả đề xuất cho mỗi căn}
+Một phiếu kết quả nên đặt ước lượng và căn cứ đối chiếu cạnh nhau. Đây là thiết kế đầu ra đề xuất cho bước sử dụng thực tế; các mức cảnh báo cần được đánh giá trên dữ liệu mới trước khi áp dụng thành quy tắc vận hành.
+\begin{itemize}[leftmargin=*,itemsep=3pt]
+\item Giá chào ước lượng bằng VND và đơn giá ước lượng bằng giá chia diện tích đang dùng, kèm thông tin cách đo diện tích nếu có bằng chứng nguồn.
+\item Đơn giá tham chiếu, giá tổng theo diện tích căn, phạm vi tham chiếu và số nhóm tài sản độc lập hỗ trợ.
+\item Với bộ 52, số căn tương đồng, số căn hiệu dụng, độ phân tán đơn giá và tỷ trọng cùng dự án; các tín hiệu này giúp đọc chất lượng đối chiếu.
+\item Khi có giá chào của căn, mức chênh bằng VND và phần trăm $100\,(y_{\mathrm{tin}}-\widehat y)/\widehat y$, với $y_{\mathrm{tin}}$ là giá chào trên tin. Chênh dương nghĩa là giá chào cao hơn ước lượng, chưa đủ để kết luận căn được chào quá cao.
+\item Cảnh báo ít hỗ trợ, phạm vi tham chiếu rộng hoặc thiếu đầu vào quan trọng; cờ yêu cầu chuyên viên kiểm tra tin gốc khi chưa rõ giá, diện tích hoặc phân khúc.
+\end{itemize}
+Chuyên viên có thể dùng phiếu để ưu tiên các căn cần xem thêm, đối chiếu với tin gốc và ghi lại lý do chênh giá. Dữ liệu kiểm tra bổ sung phải có bằng chứng riêng; không dùng ước lượng để tự sửa nhãn nguồn.
+\section{Các trường hợp cần kiểm tra thêm}
+Dự án ít bản ghi, căn giá cực thấp, căn cao cấp hiếm hoặc căn có diện tích rất lớn có thể nằm xa mặt bằng tham chiếu. Hai ví dụ nguồn đã đối chiếu ở Chương~\ref{ch:error} vẫn có sai số lớn dù cặp giá--diện tích hợp lệ. Những trường hợp này cần xem tin gốc và đặc điểm căn, không sửa giá bằng dự báo.
+
+Tầng, nội thất, pháp lý, hướng căn, hướng ban công, tòa nhà và cách đo diện tích chưa được sử dụng ổn định. Diện tích tim tường và thông thủy không tương đương và chưa được phân loại nhất quán, nên đơn giá, giá tham chiếu và mức chênh diện tích với căn tương đồng có thể không cùng cơ sở đo. Không tự quy đổi khi thiếu bằng chứng nguồn. Khi chuyên viên có thông tin bổ sung, cần đối chiếu trước khi diễn giải mức chênh giá.
+
+Độ phủ giữa các thành phố và dự án không đồng đều. Dự án ít nhóm tài sản có thể buộc phạm vi tham chiếu mở rộng từ dự án sang thành phố--quận, thành phố hoặc toàn tập. Số hỗ trợ lớn ở phạm vi rộng chưa bảo đảm các căn cùng phân khúc; chất lượng chung của tập đánh giá không thể được gán cho mọi dự án ít dữ liệu.
+\section{Điều kiện trước khi sử dụng thực tế}
+Chưa có khoảng dự báo được hiệu chỉnh để lượng hóa độ bất định. Một tỷ lệ sai số chung không thể thay thế khoảng tin cậy cho từng phân khúc. Cần đánh giá khoảng dự báo theo những nhóm có đủ dữ liệu, đặc biệt nhóm ít hỗ trợ cùng dự án và nhóm phải mở rộng phạm vi tham chiếu.
+
+Kết quả hiện được kiểm tra trên Grouped OOF và tập test; chưa đánh giá trên dữ liệu mới thu thập độc lập hoặc dữ liệu giai đoạn sau. Trước khi sử dụng, cần một đợt đánh giá theo thời gian để kiểm tra khả năng giữ chất lượng khi mặt bằng giá thay đổi. Đồng thời theo dõi tỷ lệ thiếu số phòng/vị trí, tỷ lệ dùng tham chiếu cấp quận hoặc thành phố, độ phủ dự án và thay đổi cách ghi giá trong nguồn. Các chỉ số này giúp phát hiện khi dữ liệu đầu vào khác với dữ liệu đã dùng xây dựng mô hình. Hiện chưa có đánh giá biến động dữ liệu và sai số trong môi trường vận hành thực tế.

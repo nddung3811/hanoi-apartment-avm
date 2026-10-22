@@ -26,6 +26,13 @@ GLOBAL_LAYERS = {
 }
 
 
+def _geo_eligible(row: dict) -> bool:
+    return bool(row.get("geo_point_id")) and (
+        row.get("coordinate_quality") == "valid"
+        or row.get("coordinate_resolution_status") == "project_map_proxy"
+    )
+
+
 def _bbox(rows: list[dict]) -> tuple[float, float, float, float]:
     latitudes = [float(row["latitude"]) for row in rows]
     longitudes = [float(row["longitude"]) for row in rows]
@@ -66,7 +73,7 @@ def main() -> int:
     osm_snapshot = str(osm["snapshot"])
     by_city: dict[str, list[dict]] = defaultdict(list)
     for row in rows:
-        if row.get("geo_point_id") and row.get("coordinate_quality") == "valid":
+        if _geo_eligible(row):
             by_city[str(row.get("city") or "UNKNOWN")].append(row)
     computed = 0
     city_stats: dict[str, dict] = {}
@@ -130,7 +137,7 @@ def main() -> int:
     for row in rows:
         result = dict(row)
         geo = cached.get(row.get("geo_point_id"))
-        if geo and row.get("coordinate_quality") == "valid":
+        if geo and _geo_eligible(row):
             result.update(
                 {field: geo["feature_values"].get(field) for field in FEATURE_FIELDS}
             )

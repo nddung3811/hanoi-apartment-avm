@@ -1,0 +1,30 @@
+\chapter{Làm sạch và kiểm soát chất lượng dữ liệu}\label{ch:quality}
+\section{Từ tín hiệu bất thường đến kiểm tra nguồn}
+Các chuỗi giá, đơn vị và cặp giá--diện tích chưa rõ được đối chiếu với tin gốc. Đơn giá cực cao hoặc thấp chỉ là tín hiệu cần kiểm tra. Quy tắc thống kê theo từng thành phố giúp tránh áp dụng cùng một ngưỡng giá cho các thị trường khác nhau; điểm ngoài râu boxplot không tự động bị loại.
+
+Đợt rà nguồn kiểm tra đủ 113 bản ghi tách căn thuộc nhóm dữ liệu bổ sung trước làm sạch, từ 40 tin đã lưu. Đợt này xác nhận bốn giá bị trích sai và mười trường hợp chưa đủ bằng chứng hoặc ngoài phạm vi. Các mã bản ghi của đợt rà này không giao với 254 bản ghi tách căn trong tập A. Sau các bước làm sạch, tập B hiện còn 102 bản ghi thuộc đợt rà 113; đây là hai phạm vi khác nhau. Bốn giá được sửa theo cặp giá--diện tích của đúng căn. Một số bản ghi bổ sung có giá không khớp nguồn dù đã qua bước kiểm tra chất lượng ban đầu.
+
+Phân tích sai số giúp phát hiện những trường hợp cần đối chiếu. Sau khi kiểm tra nguồn, các dấu hiệu được chuyển thành quy tắc dữ liệu và áp dụng trên toàn bộ 11.495 bản ghi. Quyết định giữ hay loại không dựa trên mức sai số dự báo hoặc danh sách mã bản ghi cụ thể.
+
+\section{Các vấn đề được xác nhận từ nguồn}
+Một số tiền có thể là khoản thanh toán trước thay vì tổng giá. Ba bản ghi của cùng một tin ghi 45 m²/630 triệu, 65 m²/825 triệu và 87 m²/1,2 tỷ; nội dung nguồn mô tả khoản thanh toán. Ba bản ghi này bị loại. Không suy ra tổng giá bằng cách chia khoản thanh toán cho một tỷ lệ giả định.
+
+Danh mục nguồn cũng xác định 34 bản ghi thuộc đất, nhà riêng, biệt thự hoặc sản phẩm khác ngoài căn hộ. Tin có nhắc đến chung cư bên cạnh hoặc có thông tin số phòng vẫn không đủ để nhận vào tập căn hộ. Các bản ghi này bị loại vì khác loại bất động sản, không phải vì đã chứng minh giá chào sai.
+\section{Kết quả xử lý dữ liệu}
+Phạm vi mô hình trước đợt rà soát gồm 7.972 bản ghi phát triển chính, 1.002 bản ghi bổ sung và 1.242 bản ghi test, tổng 10.216. Số này là một phần của 11.495 bản ghi nguồn; 1.279 bản ghi còn lại không thuộc các tập mô hình đang đánh giá.
+
+Trong 10.216 bản ghi này, 37 bản ghi được loại do có bằng chứng rõ ràng về khoản tiền hoặc loại bất động sản. \textbf{131 bản ghi có thông tin chưa đủ chắc chắn được tách khỏi tập mô hình để kiểm tra thêm; chưa kết luận đây là dữ liệu sai.} Những trường hợp này còn dấu hiệu chưa rõ về giá, diện tích, loại bất động sản hoặc tính nhất quán của thông tin nguồn.
+
+Còn lại 10.048 bản ghi. Nhóm được giữ gồm các trường hợp đã đối chiếu nguồn và các trường hợp không phát sinh cảnh báo cần kiểm tra theo quy tắc dữ liệu. Không có cảnh báo không đồng nghĩa mọi căn đã được xác minh riêng từ tin gốc.
+\input{tables/reviewed_v2/cleaning_counts}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.98\linewidth,height=.46\textheight,keepaspectratio]{figures/reviewed_v2/cleaning.png}
+\caption{Kết quả xử lý 10.216 bản ghi: loại 37 trường hợp có bằng chứng rõ ràng, tách 131 trường hợp cần kiểm tra thêm và giữ 10.048. Tập B gồm tập A và nhóm dữ liệu bổ sung; tập test là nhóm riêng.}\label{fig:v2-cleaning}
+\end{figure}
+
+Tập A còn 7.842 bản ghi sau khi tách 130 trường hợp. Nhóm dữ liệu bổ sung còn 977 bản ghi sau khi tách 25 trường hợp, tạo thành tập B có 8.819 bản ghi. Tập test còn 1.229 bản ghi sau khi tách 13 trường hợp.
+\paragraph{Nguyên tắc sửa giá.}
+Giá hoặc diện tích chỉ được sửa khi tin gốc xác định duy nhất giá trị của đúng căn. Không sửa giá cực đoan theo dự báo, tự nhân/chia 1.000 hoặc đoán diện tích. Nếu chưa rõ diện tích tim tường hay thông thủy, giữ cách ghi của nguồn thay vì tự quy đổi. Số phòng và thông tin vị trí thiếu được xử lý trong bước tiền xử lý mô hình, không thay bằng giá trị đoán trong bản ghi căn.
+
+Bốn giá có bằng chứng nguồn rõ ràng đã được sửa; giá trị trước và sau nằm trong phụ lục. Các bản ghi được giữ không đổi nhóm tài sản và phần chia đánh giá.

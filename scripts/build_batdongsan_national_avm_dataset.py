@@ -11,7 +11,8 @@ from avm.national_dataset import build_dataset
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_PROJECT_RECORDS = ROOT / (
     "data/processed/"
-    "batdongsan_project_source_records_batdongsan-project-v0.3.3.json"
+    "batdongsan_project_source_records_batdongsan-project-v0.4.0"
+    "__20260930_dc9217d1dd96.json"
 )
 
 
@@ -41,6 +42,11 @@ def main() -> int:
         "--project-records",
         type=Path,
         default=DEFAULT_PROJECT_RECORDS,
+    )
+    parser.add_argument(
+        "--project-coordinates",
+        type=Path,
+        help="Frozen project HTML map points for project-level GEO fallback.",
     )
     parser.add_argument(
         "--output-dir", type=Path, default=ROOT / "data/processed/national_avm"
@@ -76,7 +82,7 @@ def main() -> int:
     if not args.project_records.is_file():
         parser.error(
             "project source records artifact not found: "
-            f"{args.project_records}. Replay with the v0.3.3 parser and write "
+            f"{args.project_records}. Replay with the v0.4.0 parser and write "
             "the artifact to this path, or pass an existing file with "
             "--project-records."
         )
@@ -86,6 +92,7 @@ def main() -> int:
         quality_observation_path=args.quality_observation,
         candidates_path=args.project_candidates,
         project_records_path=args.project_records,
+        project_coordinates_path=args.project_coordinates,
         output_dir=args.output_dir,
         observed_at=args.observed_at,
         geo_cache_path=args.geo_cache,

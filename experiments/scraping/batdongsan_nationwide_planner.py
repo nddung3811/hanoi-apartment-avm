@@ -299,7 +299,9 @@ def merge_discovery(
     return fresh
 
 
-def write_json_atomic(path: Path, payload: dict[str, Any]) -> None:
+def write_json_atomic(
+    path: Path, payload: dict[str, Any], *, compact: bool = False
+) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     stale_cutoff = time.time() - STALE_TEMP_AGE_SECONDS
     stale_pattern = f".{path.name}.*.tmp"
@@ -316,7 +318,12 @@ def write_json_atomic(path: Path, payload: dict[str, Any]) -> None:
     try:
         with temporary.open("xb") as handle:
             handle.write(
-                json.dumps(payload, ensure_ascii=False, indent=2).encode("utf-8")
+                json.dumps(
+                    payload,
+                    ensure_ascii=False,
+                    indent=None if compact else 2,
+                    separators=(",", ":") if compact else None,
+                ).encode("utf-8")
             )
             handle.flush()
             os.fsync(handle.fileno())

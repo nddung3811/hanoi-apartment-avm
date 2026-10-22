@@ -1,0 +1,23 @@
+\begingroup\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{lrrrrr}
+\caption{Các chỉ số bổ sung: MAE triệu đồng, RMSE tỷ đồng, bias điểm phần trăm.}\label{tab:v2-both-absolute}\\
+\toprule Mô hình / bộ & Đánh giá & MAE & RMSE & Bias & R²\\ \midrule
+\endfirsthead
+\toprule Mô hình / bộ & Đánh giá & MAE & RMSE & Bias & R²\\ \midrule\endhead
+LightGBM/34 & OOF & 644,83 & 2,983 & 0,550 & 0,8237 \\
+LightGBM/34 & Tập test & 540,36 & 1,317 & -0,460 & 0,9374 \\
+LightGBM/52 & OOF & 664,86 & 2,963 & 0,564 & 0,8261 \\
+LightGBM/52 & Tập test & 546,51 & 1,324 & -0,384 & 0,9367 \\
+XGBoost/34 & OOF & 674,19 & 3,262 & 0,524 & 0,7893 \\
+XGBoost/34 & Tập test & 576,08 & 1,559 & -0,421 & 0,9123 \\
+XGBoost/52 & OOF & 663,38 & 3,062 & 0,435 & 0,8143 \\
+XGBoost/52 & Tập test & 570,32 & 1,459 & -0,495 & 0,9232 \\
+CatBoost/34 & OOF & 665,96 & 3,381 & 0,876 & 0,7735 \\
+CatBoost/34 & Tập test & 554,37 & 1,289 & 0,226 & 0,9400 \\
+CatBoost/52 & OOF & 663,84 & 3,306 & 0,875 & 0,7836 \\
+CatBoost/52 & Tập test & 567,57 & 1,362 & 0,345 & 0,9330 \\
+ExtraTrees/34 & OOF & 636,62 & 3,286 & 1,068 & 0,7861 \\
+ExtraTrees/34 & Tập test & 518,38 & 1,278 & 0,214 & 0,9410 \\
+ExtraTrees/52 & OOF & 632,12 & 3,032 & 1,039 & 0,8179 \\
+ExtraTrees/52 & Tập test & 511,85 & 1,199 & 0,239 & 0,9481 \\
+\bottomrule\end{longtable}\endgroup

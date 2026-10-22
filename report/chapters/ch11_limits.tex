@@ -1,0 +1,6 @@
+\chapter{Kết luận}\label{ch:conclusion}
+Dự án xây dựng được quy trình từ tin rao đến dữ liệu căn hộ, hai bộ đặc trưng và mô hình ước lượng giá chào. Phần dữ liệu tập trung vào ghép đúng giá--diện tích, phân biệt khoản thanh toán với tổng giá, loại sản phẩm ngoài căn hộ, liên kết tài sản trùng và xử lý thông tin thiếu. Các trường hợp chưa đủ chắc chắn được tách để kiểm tra thêm, không gán nhãn sai chỉ từ thống kê hoặc sai số dự báo.
+
+Đánh giá chéo theo nhóm giữ các tin cùng tài sản trong một phần; giá tham chiếu, căn tương đồng và tham số tiền xử lý chỉ dùng phần huấn luyện. ExtraTrees trên tập A với bộ 34 đạt MAPE OOF 9,8275\% và MAPE test 9,1320\%. Bộ 52 cung cấp thêm thông tin căn tương đồng, nhưng mức thay đổi sai số không đồng đều theo họ mô hình và tập đánh giá.
+
+Phân tích sai số và SHAP cho thấy mô hình dựa nhiều vào giá tham chiếu, sau đó điều chỉnh theo cấu trúc và vị trí. Những căn thuộc phân khúc hiếm vẫn có thể được dự báo kém dù tin gốc hợp lệ. Trước khi sử dụng thực tế, cần bổ sung thuộc tính cấp căn, phân biệt cách đo diện tích, đánh giá trên dữ liệu giai đoạn sau và hiệu chỉnh độ bất định của dự báo. Kết quả hiện phù hợp để hỗ trợ chuyên viên đối chiếu giá chào cùng thông tin nguồn và mức hỗ trợ tham chiếu.

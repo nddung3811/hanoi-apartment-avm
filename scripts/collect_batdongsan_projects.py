@@ -45,6 +45,11 @@ def main() -> int:
         help="After a documented access review, make at most one blocked recheck.",
     )
     parser.add_argument(
+        "--recheck-invalid",
+        action="store_true",
+        help="Recheck at most one project currently pending INVALID review.",
+    )
+    parser.add_argument(
         "--skip-reviewed-blocked",
         action="store_true",
         help="Leave previously denied project IDs for review; stop on any new block.",
@@ -120,6 +125,18 @@ def main() -> int:
         parser.error("Project stream is BLOCKED; review access before recheck")
     if args.recheck_blocked and args.max_details != 1:
         parser.error("--recheck-blocked requires --max-details 1")
+    if args.recheck_invalid:
+        if (
+            args.max_details != 1
+            or not args.include_project_ids
+            or len(args.include_project_ids) != 1
+        ):
+            parser.error(
+                "--recheck-invalid requires --max-details 1 and one "
+                "--include-project-ids value"
+            )
+        if args.recheck_blocked:
+            parser.error("--recheck-invalid cannot be combined with --recheck-blocked")
     _require_current_access_gate(ROOT / "docs/research/source_access_batdongsan.md")
     from scrapling.fetchers import StealthySession
 
@@ -191,6 +208,7 @@ def main() -> int:
             delay_seconds=args.delay_seconds,
             fetch=fetch_project,
             recheck_blocked=args.recheck_blocked,
+            recheck_invalid=args.recheck_invalid,
             skip_reviewed_blocked=args.skip_reviewed_blocked,
             skip_fetch_errors=args.skip_fetch_errors,
             defer_replay=args.defer_replay,

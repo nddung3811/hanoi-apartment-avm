@@ -1,0 +1,41 @@
+schema_version = "avm.corrected-t00-reproduction-protocol.v1"
+anchor_id = "corrected_t00_20261010"
+protocol_scope = "locked baseline reproduction; not a candidate experiment"
+offline_only = true
+required_python = "3.12.10"
+required_numpy = "2.5.3"
+required_scikit_learn = "1.9.1"
+required_lightgbm = "4.7.0"
+fit_partitions = ["train", "validation"]
+query_partition = "test"
+query_label_access = "after matrix and prediction parity pass; metrics diagnostic only"
+prediction_tolerance_vnd = 0.000001
+metric_relative_tolerance = 1e-12
+metric_absolute_tolerance_vnd = 0.000001
+test_used_for_selection = false
+candidate_selection = false
+
+[historical_run]
+run_id = "run_20261010T_task25_final_test_locked_t00_v2"
+manifest_path = "reports/avm/coordination_v115/luna_delivery/TASK25_final_validation_and_test/run_20261010T_task25_final_test_locked_t00_v2/manifest.json"
+manifest_sha256 = "297102ab3e3651aa8e8900cfd536b7b8df712698928a108faf78981e6f089199"
+
+[historical_artifacts]
+predictions_path = "reports/avm/coordination_v115/luna_delivery/TASK25_final_validation_and_test/run_20261010T_task25_final_test_locked_t00_v2/predictions.json"
+predictions_sha256 = "4f842b98567096ade6c1c672139e924d499c735ea57e062fc325052b5916026c"
+metrics_path = "reports/avm/coordination_v115/luna_delivery/TASK25_final_validation_and_test/run_20261010T_task25_final_test_locked_t00_v2/metrics.json"
+metrics_sha256 = "19b00ff882fc2232ca0b6b8321dbb8902925a076a8d967f243a617abe6b77e09"
+matrix_contract_path = "reports/avm/coordination_v115/luna_delivery/TASK25_final_validation_and_test/run_20261010T_task25_final_test_locked_t00_v2/matrix_contract.json"
+matrix_contract_sha256 = "d6098cd7265da8803e2c8f261436f09bf4ea1189e0738656433c7c25cff80a70"
+label_source_pins_path = "reports/avm/coordination_v115/luna_delivery/TASK25_final_validation_and_test/run_20261010T_task25_final_test_locked_t00_v2/label_source_pins.json"
+label_source_pins_sha256 = "70d49e84377a82536c5d87e8b7cd86178c5d1172f6dcc98529635d3ad06cc24d"
+
+[labels]
+pointer_path = "reports/avm/coordination_v115/luna_delivery/24_full_feature_version/run_task24_full_feature_v1_luna/labels_source_pointer.json"
+pointer_sha256 = "cb28a415ac5b85d62e81bee5fa3e6d28b7ca4039be17b386a4ac146764f986ec"
+fit_source_path = "reports/avm/coordination_v115/luna_delivery/21_district_feature_version/run_20261009T223331Z_luna/observations.json"
+fit_source_sha256 = "d0afe3e1f451dca73e0eb6375256376da3165286f0d68563ca57582ab5b99ef6"
+query_source_path = "reports/avm/coordination_v115/agent4/run_20261006_leader_core_policy_v4/modeling_view.json"
+query_source_sha256 = "d1f4f30221b7297c8d5063f5ba985829f8cc2761656d9dda4d22913823a4a437"
+query_pointer_status = "withheld_until_task25"
+query_rows = 1242

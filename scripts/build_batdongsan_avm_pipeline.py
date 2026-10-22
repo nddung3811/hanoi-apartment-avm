@@ -13,7 +13,8 @@ from avm.national_dataset import build_dataset
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_PROJECT_RECORDS = ROOT / (
     "data/processed/"
-    "batdongsan_project_source_records_batdongsan-project-v0.3.3.json"
+    "batdongsan_project_source_records_batdongsan-project-v0.4.0"
+    "__20260930_dc9217d1dd96.json"
 )
 
 
@@ -41,11 +42,38 @@ def main() -> int:
         default=DEFAULT_PROJECT_RECORDS,
         help="Parsed project source records to join into the national dataset.",
     )
+    parser.add_argument(
+        "--project-coordinates",
+        type=Path,
+        help="Frozen project HTML map points for project-level GEO fallback.",
+    )
+    parser.add_argument(
+        "--output-dir",
+        type=Path,
+        default=ROOT / "data/processed/national_avm",
+        help="Output root for the national AVM dataset.",
+    )
+    parser.add_argument(
+        "--geo-cache",
+        type=Path,
+        default=ROOT / "data/processed/geo_cache/geo_point_cache.sqlite",
+        help="Read-only GEO cache used for this dataset build.",
+    )
+    parser.add_argument(
+        "--timestamp-evidence",
+        type=Path,
+        help="Optional per-listing timestamp evidence JSON.",
+    )
+    parser.add_argument(
+        "--skip-analysis",
+        action="store_true",
+        help="Build the dataset only; skip EDA and release-readiness workbench.",
+    )
     args = parser.parse_args()
     if not args.project_records.is_file():
         parser.error(
             "project source records artifact not found: "
-            f"{args.project_records}. Replay with the v0.3.3 parser and write "
+            f"{args.project_records}. Replay with the v0.4.0 parser and write "
             "the artifact to this path, or pass an existing file with "
             "--project-records."
         )
@@ -88,9 +116,11 @@ def main() -> int:
             quality_observation_path=snapshot / "quality_observation.json",
             candidates_path=candidates,
             project_records_path=args.project_records,
-            output_dir=ROOT / "data/processed/national_avm",
-            geo_cache_path=ROOT / "data/processed/geo_cache/geo_point_cache.sqlite",
+            project_coordinates_path=args.project_coordinates,
+            output_dir=args.output_dir,
+            geo_cache_path=args.geo_cache,
             identity_review_path=args.identity_review,
+            timestamp_evidence_path=args.timestamp_evidence,
         )
 
     result = build()
@@ -110,6 +140,9 @@ def main() -> int:
         result = build()
         model_path = Path(result["output_dir"]) / "modeling_dataset.json"
         print(f"final_modeling_dataset={model_path}", flush=True)
+    if args.skip_analysis:
+        print(json.dumps(result, ensure_ascii=True, indent=2))
+        return 0
     subprocess.run(
         [
             sys.executable,

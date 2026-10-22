@@ -1,3 +1,4 @@
+import json
 import sys
 from pathlib import Path
 from types import SimpleNamespace
@@ -60,6 +61,36 @@ def test_checkpoint_url_sanitization_migrates_nested_metadata() -> None:
     assert checkpoint["detail_attempts"][0]["exception_message"].endswith(
         "[CONTACT REDACTED]"
     )
+
+
+def test_checkpoint_save_is_compact_atomic_and_redacted(monkeypatch, tmp_path) -> None:
+    path = tmp_path / "checkpoint.json"
+    monkeypatch.setattr(runner, "CHECKPOINT", path)
+    checkpoint = {
+        "global_listing_urls": {
+            "12345678": (
+                "https://batdongsan.com.vn/ban-can-ho/lh-0912345678-"
+                "pr12345678?phone=0912345678"
+            )
+        },
+        "records": [],
+        "detail_attempts": [{"exception_message": "failed at 0912345678"}],
+    }
+
+    runner._save(checkpoint)
+    stored = path.read_text(encoding="utf-8")
+    assert json.loads(stored) == checkpoint
+    assert "0912345678" not in stored
+    assert "\n" not in stored
+
+    checkpoint["records"].append(
+        {
+            "url": "https://batdongsan.com.vn/ban-can-ho/lh-0987654321-pr87654321",
+            "listing_id": "87654321",
+        }
+    )
+    runner._save(checkpoint)
+    assert "0987654321" not in path.read_text(encoding="utf-8")
 
 
 def test_pending_item_repeated_by_category_is_scheduled_once() -> None:

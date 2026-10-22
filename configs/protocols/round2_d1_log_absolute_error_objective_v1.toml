@@ -1,0 +1,77 @@
+schema_version = "avm.autonomous-research.round2-d1-objective-protocol.v1"
+experiment_id = "R2-D1-log-absolute-error-objective-v1"
+status = "FROZEN_PREFIT_REVIEW_REQUIRED"
+anchor_id = "corrected_t00_20261010"
+target_scope = "4072 train-only Group-OOF; validation/test labels and query sources unopened"
+target_transform = "ln(asking_price_vnd), then exp with the existing finite/positive guard"
+outer_fold_count = 5
+train_rows = 4072
+train_clusters = 3921
+base_logical_slots = 34
+candidate_logical_slots = 34
+analysis_plan_path = "reports/avm/autonomous_research_round2/run_20261012/branch_D/d1_log_absolute_error_objective/analysis_plan_v1.json"
+analysis_plan_sha256 = "1afbe8a3d7dcef54e05e15c34df16af3a96a34a035c54a83d7be013a514ec410"
+rationale_path = "reports/avm/autonomous_research_round2/run_20261012/branch_D/d1_log_absolute_error_objective/research_rationale_record.json"
+rationale_sha256 = "83dd9fcb67130a4d7f91eeec8f4b63f24e66b8c6a89bceb73c428dee4169dcfd"
+
+[objective_treatment]
+parameter_path = "model.objective"
+baseline_value = "regression"
+candidate_value = "regression_l1"
+target = "ln(asking_price_vnd)"
+all_other_parameters_unchanged = true
+feature_contract_unchanged = true
+preprocessing_unchanged = true
+reference_construction_unchanged = true
+folds_unchanged = true
+tuning = false
+
+[control]
+anchor_path = "configs/anchors/corrected_t00_20261010.toml"
+phase2b_oof_path = "reports/avm/phase2_research_basis/run_20261011/oof/oof_predictions.jsonl"
+phase2b_fold_audit_path = "reports/avm/phase2_research_basis/run_20261011/oof/fold_audit.json"
+phase2b_fold_states_path = "reports/avm/phase2_research_basis/run_20261011/oof/fold_states.joblib"
+phase2b_manifest_path = "reports/avm/phase2_research_basis/run_20261011/oof/manifest.json"
+phase2b_oof_sha256 = "b50f7938a2405f3396d5169516528f11576e75f563fa678399a1a35940ea4a58"
+phase2b_fold_audit_sha256 = "82f659009a1b62f6cc20cd9a655c287ccbb564c00ec2b73d7232af6900edba0e"
+phase2b_fold_states_sha256 = "4c1ddd89d492aa2f31f831f800b73f9e8e1d27e3da0a159e58c5d2eb261091ee"
+phase2b_manifest_sha256 = "bbf87e9a9644290e0d68dc90f0ef547413a0a11c41e328e3bf41d4cfd98b829e"
+fold_manifest_sha256 = "549c3f8818277c2eede23d5dd9a7a2fb99fd8f68ea584f53c49c1cd49b213856"
+anchor_sha256 = "543613e3f4f228b973b6fd809ef8f9cb2e4a58d165b6e119d478dcc4f2433dfc"
+cache_path = "reports/avm/autonomous_research_round2/run_20261012/branch_C/c1_relative_donor_iqr/source_cache_v2/t00_control_train_covariates.jsonl"
+cache_manifest_path = "reports/avm/autonomous_research_round2/run_20261012/branch_C/c1_relative_donor_iqr/source_cache_v2/cache_manifest.json"
+c1_source_snapshot_path = "reports/avm/autonomous_research_round2/run_20261012/branch_C/c1_relative_donor_iqr/source_snapshot_v7/snapshot_manifest.json"
+c1_source_snapshot_sha256 = "681bbe6915ef0b40cec1d6cfc43db2f9fcb6c83aa0defb99023a1729d8c41bb1"
+c1_prefit_evidence_path = "reports/avm/autonomous_research_round2/run_20261012/branch_C/c1_relative_donor_iqr/preflight_attempt_006/prefit_evidence.json"
+c1_prefit_evidence_sha256 = "270d9dfca7d64d1feebbae83ffe99d3635f4af7477fae3a7b38f1cee15703e1c"
+c1_candidate_manifest_path = "reports/avm/autonomous_research_round2/run_20261012/branch_C/c1_relative_donor_iqr/candidate_attempt_001/manifest.json"
+c1_candidate_manifest_sha256 = "ca2d11d7912fdd8712418a3b12c7239fb354bf4e2c1a438db28686933c686303"
+
+[input_evidence]
+a1_analysis_path = "reports/avm/autonomous_research_round2/run_20261012/branch_A/a1_recorded_area_per_recorded_bedroom/candidate_attempt_001/independent_analysis_002/paired_analysis.json"
+a1_analysis_sha256 = "078ead6bf28624b8f2471b032544b6978b58f89fe9ba403da21c49a772e7fbc2"
+a1_candidate_manifest_path = "reports/avm/autonomous_research_round2/run_20261012/branch_A/a1_recorded_area_per_recorded_bedroom/candidate_attempt_001/manifest.json"
+a1_candidate_manifest_sha256 = "29596a73a0f7652196a3ae2f824337a210f3f3576b39584562b3910e47ad3fa3"
+objective_screen_path = "reports/avm/autonomous_research_round2/run_20261012/planning/t00_log_objective_hypothesis_screen_v1.json"
+objective_screen_sha256 = "99c03fae8cf77d0d786d4bc77e4971a9476db1ac1485d635bf4010e29cfc02d8"
+a1_decision_path = "reports/avm/autonomous_research_round2/run_20261012/branch_A/a1_recorded_area_per_recorded_bedroom/candidate_attempt_001/independent_analysis_002/a1_decision_record_v1.json"
+a1_decision_sha256 = "7ee935a3273419b599d43b736370f0088873819cc559de2f8768b9c5df257c31"
+model_builder_path = "src/avm/modeling/models.py"
+model_builder_sha256 = "6e838824875261c34d2b8c19961e5c02ff1386041cd48300ec83cab32ddd5a91"
+
+[analysis]
+owner = "independent R2 paired reviewer"
+paired_resamples = 2000
+paired_seed = 42
+metrics = ["MAPE", "MdAPE", "MAE_VND", "RMSE_VND", "P90_APE", "P95_APE", "within10", "within20", "signed_percentage_bias", "R2"]
+heldout_targets_opened = false
+
+[gates]
+versioned_source_snapshot_required = true
+full_pytest_must_pass_after_final_code = true
+owned_ruff_must_pass = true
+preflight_preprocessor_fit_count_must_be_zero = true
+preflight_estimator_fit_count_must_be_zero = true
+independent_reviewer_pass_required = true
+root_pass_required = true
+source_runtime_input_fold_hashes_rechecked_before_every_fit = true

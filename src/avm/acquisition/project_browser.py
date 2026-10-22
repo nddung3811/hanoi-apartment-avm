@@ -53,6 +53,33 @@ _ACCESS_DENIED_MARKERS = (
     "request blocked",
     "you have been blocked",
 )
+_PROJECT_METADATA_MARKERS = (
+    "địa chỉ",
+    "địa điểm",
+    "chủ đầu tư",
+    "quy mô",
+    "tiện ích",
+    "tình trạng",
+    "vị trí",
+    "address",
+    "developer",
+    "amenities",
+    "scale",
+)
+_PROJECT_METADATA_SELECTORS = (
+    ".re__project-main-content",
+    ".re__project-attr",
+    ".re__project-box-info",
+    ".re__detail-content",
+    ".project-facts",
+    ".project-info",
+    ".project-details",
+    ".project-overview",
+    ".project-amenities",
+    ".project-location",
+    ".project-address",
+    ".project-developer",
+)
 
 
 def capture_rendered_state(runtime: dict[str, Any], *, expected_id: str | None = None):
@@ -81,7 +108,8 @@ def capture_rendered_state(runtime: dict[str, Any], *, expected_id: str | None =
                 and "<h1" in html.casefold()
                 and not challenge
             )
-            if listing_ready or project_ready or challenge:
+            project_metadata_ready = _project_metadata_ready(html)
+            if listing_ready or (project_ready and project_metadata_ready) or challenge:
                 break
             wait_for_timeout = getattr(page, "wait_for_timeout", None)
             if callable(wait_for_timeout):
@@ -97,6 +125,16 @@ def capture_rendered_state(runtime: dict[str, Any], *, expected_id: str | None =
         )
 
     return action
+
+
+def _project_metadata_ready(html: str) -> bool:
+    """Detect project metadata that may arrive after the initial project shell."""
+
+    soup = BeautifulSoup(html or "", "html.parser")
+    if any(soup.select(selector) for selector in _PROJECT_METADATA_SELECTORS):
+        return True
+    _, visible_text, _ = _visible_category_text(html)
+    return any(marker in visible_text for marker in _PROJECT_METADATA_MARKERS)
 
 
 def classify_category_warmup(

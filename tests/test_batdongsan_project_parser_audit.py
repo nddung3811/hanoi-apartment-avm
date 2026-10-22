@@ -18,14 +18,15 @@ def _write_json(path: Path, value: object) -> None:
     )
 
 
-def test_audit_defaults_use_frozen_cohort_and_v031_artifact_names() -> None:
+def test_audit_defaults_use_latest_frozen_project_cohort() -> None:
     assert DEFAULT_MANIFEST.name == (
-        "batdongsan_project_snapshot_manifest_frozen_v0.3.0_20260928.json"
+        "batdongsan_project_snapshot_manifest_frozen_20260930_dc9217d1dd96.json"
     )
     assert DEFAULT_RECORDS.name == (
-        "batdongsan_project_source_records_batdongsan-project-v0.3.3.json"
+        "batdongsan_project_source_records_batdongsan-project-v0.4.0"
+        "__20260930_dc9217d1dd96.json"
     )
-    assert DEFAULT_OUTPUT.name == "batdongsan_project_parser_audit_v0.3.3.json"
+    assert DEFAULT_OUTPUT.name == "batdongsan_project_parser_audit_v0.4.0_1162.json"
 
 
 def _audit_project_field_cases(

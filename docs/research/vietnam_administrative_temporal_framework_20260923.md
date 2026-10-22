@@ -1,5 +1,7 @@
 # Khung đối chiếu hành chính theo thời gian trên toàn quốc — 23/09/2026
 
+> **Loại:** bằng chứng lịch sử, phạm vi/ngày đo cố định theo báo cáo. Giữ nguồn, quyết định và giới hạn để đối chiếu; các đề xuất hoặc số liệu lúc viết không phải tiến độ hiện hành. Xem [CURRENT_STATUS.md](../CURRENT_STATUS.md) và [PLAN.md](../PLAN.md) trước khi triển khai.
+
 ## Kết luận
 
 Đã thêm **khung dữ liệu dùng chung**, chạy ngoại tuyến và chia tệp theo phạm vi/niên bản. Hà Nội v0.2 được chuyển sang khung mới như **dữ liệu kiểm chứng kiến trúc**, không phải bảng đổi địa chỉ dùng trong sản xuất. Không sửa listing, canonical dataset, tọa độ, OSM, GEO `geo-v4` hay GEO cache. Không thu thập thêm dữ liệu của 62 tỉnh/thành còn lại.

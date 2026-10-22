@@ -1,0 +1,1 @@
+These are exact snapshots of the scripts executed in the repository. They expect the repository root with frozen source/model inputs. Run original temp/report_data_review paths from the runbook; standalone Overleaf compilation needs only main.tex and report assets. No model fitting or predictions occur in these scripts.

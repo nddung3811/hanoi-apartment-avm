@@ -1,0 +1,57 @@
+\chapter{Xây dựng đặc trưng và đầu vào mô hình}\label{ch:features}
+\section{Từ trường dữ liệu đến đặc trưng}
+Giá nguồn trở thành nhãn log giá; diện tích trở thành log diện tích và tham gia giá tổng tham khảo. Phòng ngủ/phòng tắm giữ dạng số. Tọa độ được chuyển thành khoảng cách và thông tin tiện ích, không đưa trực tiếp latitude/longitude vào bộ 34.
+
+Mã dự án và nhóm bất động sản còn được dùng để tính số nhóm hỗ trợ, chọn căn tham chiếu và kiểm tra rò rỉ. Bảng~\ref{tab:data-preprocess} nối trường nguồn với cách xử lý và đầu vào mô hình. Hồ sơ điện tử kèm báo cáo có công thức, phạm vi huấn luyện và bằng chứng triển khai cho từng đặc trưng.
+\input{tables/data_preprocessing_summary.tex}
+
+
+
+\section{Nhóm đặc trưng cơ sở}
+Bộ cơ sở gồm 34 trường logic đầu vào: 22 biến số, một cột báo thiếu quận/huyện và 11 biến phân loại. Trong đó bảy trường cấp căn hiện chưa có thông tin đủ ổn định để phân biệt giữa các căn và đang ở trạng thái chưa xác định: tầng, nội thất, pháp lý, hướng căn, hướng ban công, cách đo diện tích và tòa nhà. Trong 22 biến số có ba biến căn hộ, bốn biến hỗ trợ/giá tham chiếu và 15 biến không gian. Số trường logic không phải số cột sau mã hóa.
+
+Log tự nhiên được dùng cho diện tích, đơn giá tham chiếu và giá tổng tham khảo. Log(1+x) được dùng cho số nhóm trong dự án và số căn tham chiếu. Các biến GEO, số phòng và cột báo thiếu quận/huyện giữ thang gốc trước khi chuẩn hóa theo fold. Không có bước clip/winsorize hoặc loại outlier mới trong bộ tạo ma trận.
+
+Dự án được giữ mã riêng nếu phần huấn luyện có ít nhất năm nhóm tài sản; nếu ít hơn thì mã hóa nhóm dự án ít dữ liệu. Quy tắc này chỉ áp dụng cho biến phân loại dự án. Giá tham chiếu vẫn có thể dùng dự án có một căn hỗ trợ nếu có dữ liệu hợp lệ.
+\section{Giá tham chiếu thị trường}
+Bộ tham chiếu lấy một đại diện mỗi nhóm tài sản, chọn theo mã tin/mã bản ghi, độc lập với giá. Đơn giá là giá VND chia diện tích m². Ưu tiên cấp đầu tiên có dữ liệu: dự án, thành phố–quận, thành phố rồi toàn tập. Cấu hình cuối dùng trung vị và không làm trơn giữa các cấp.
+
+Ba biến số là log đơn giá tham chiếu, log(1+số nhóm hỗ trợ) và log(diện tích căn × đơn giá tham chiếu); biến phân loại ghi cấp đã dùng. Giá tham chiếu dựa vào giá của phần huấn luyện. Với các dòng huấn luyện, nó được tạo bằng chia nhóm năm phần bên trong; giá của chính dòng đó không đi vào tham chiếu.
+
+Khi dự báo ngoài fold hoặc tập kiểm tra, chỉ phần huấn luyện được phép làm nguồn. Tập kiểm tra không tự tham chiếu lẫn nhau. Chương~\ref{ch:error} đánh giá chất lượng giá tham chiếu được tạo ngoài fold, không dùng giá tham chiếu tính toàn cục.
+\section{Các căn tương đồng và 18 đặc trưng bổ sung}
+Bộ chọn căn tương đồng lấy một đại diện mỗi nhóm tài sản và lựa chọn tối đa năm căn trong cùng thành phố. Khoảng cách cấu trúc dùng log diện tích và số phòng có dữ liệu, chuẩn hóa theo IQR của huấn luyện. Chi phí phạm vi là 0 cho cùng dự án, 0,5 cho cùng quận và 1 cho phần còn lại của thành phố. Điểm xếp hạng bằng khoảng cách cộng chi phí này; ưu tiên dự án là ưu tiên mềm, không ép lấy năm căn cùng dự án.
+
+Với điểm xếp hạng $s_i$ của căn thứ $i$, trọng số tương đồng, số căn hiệu dụng và hệ số làm trơn được tính như sau:
+\begin{equation}
+\begin{aligned}
+w_i &= \exp\!\left(-\frac{s_i^2}{2}\right), &
+N_{\mathrm{eff}} &= \frac{\left(\sum_i w_i\right)^2}{\sum_i w_i^2}, &
+\alpha &= \frac{N_{\mathrm{eff}}}{N_{\mathrm{eff}}+2}.
+\end{aligned}
+\end{equation}
+Giá tương đồng dùng trung vị có trọng số của log đơn giá. Giá trị này được làm trơn với trung vị cấp quận hoặc thành phố: hệ số $\alpha$ càng cao thì phần giá từ các căn được chọn càng lớn. Nếu không chọn được căn, dùng giá của cấp dự phòng từ phần huấn luyện.
+
+Hồ sơ diện tích/phòng ngủ/phòng tắm dùng trung bình có trọng số của chính các căn được chọn; giá trị thiếu được bỏ riêng theo từng trường rồi chuẩn hóa lại trọng số. Các biến chênh số phòng so căn cần dự báo với hồ sơ này. Độ phân tán là IQR/median, không phải độ lệch chuẩn của toàn dự án.
+
+
+
+
+Nhóm bổ sung có 17 biến số và một biến phạm vi. Nó gồm ba tín hiệu giá, sáu đặc trưng hồ sơ/chênh lệch căn, hai độ phân tán, bốn mức tương đồng/hỗ trợ và ba biến thành phần/phạm vi. Công thức từng biến nằm trong bảng 18 đặc trưng trong hồ sơ điện tử. Bốn biến giá tham chiếu cơ sở vẫn giữ nguyên; nhóm bổ sung dùng các căn do bộ chọn căn tương đồng chọn, không tái sử dụng danh sách của bộ tham chiếu.
+\section{Ma trận cuối và phạm vi học tham số}
+Mỗi biến số được điền bằng trung vị huấn luyện, sau đó chuẩn hóa theo trung bình/độ lệch chuẩn huấn luyện. Cột báo thiếu được tạo cho mọi biến số, kể cả biến không thiếu ở lần huấn luyện đó. Biến hoàn toàn thiếu vẫn được giữ và điền 0. Vì vậy, mô hình nhận số đã xử lý và cột báo thiếu; không dựa vào cơ chế xử lý NaN gốc của LightGBM/XGBoost.
+
+Các biến phân loại được one-hot. Danh sách loại chỉ học từ huấn luyện; loại chưa thấy khi dự báo biến thành các cột 0 của biến đó. Các mô hình trong vòng cuối dùng cùng quy trình này, kể cả CatBoost. Tầng và hướng chưa có thông tin nhất quán để mã hóa theo thứ tự.
+
+Bộ 34 tạo khoảng 554--583 cột sau mã hóa, tùy phần huấn luyện. Đây là số cột ma trận, không phải số đặc trưng logic. Danh sách loại chỉ học từ phần huấn luyện, nên số cột có thể khác giữa các phần.
+
+
+
+Nhãn log giá được lưu riêng với ma trận X. Bộ tiền xử lý huấn luyện toàn tập và mô hình đã lưu được áp dụng nguyên trạng cho tập kiểm tra; không học lại từ các giá kiểm tra. 
+
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth,height=.38\textheight,keepaspectratio]{figures/reviewed_v2/model_input_flow.png}
+\caption{Luồng tạo đầu vào theo phần huấn luyện. Khối màu nhạt dùng giá từ phần huấn luyện; không được nhìn giá của dòng đang dự báo.}\label{fig:v2-model_input_flow}
+\end{figure}
+\FloatBarrier

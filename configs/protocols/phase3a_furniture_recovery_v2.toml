@@ -1,0 +1,60 @@
+schema_version = "avm.phase3a-furniture-protocol.v2"
+experiment_id = "phase3a_furniture_recovery_v1"
+anchor_id = "corrected_t00_20261010"
+freeze_status = "FROZEN_BEFORE_CANDIDATE_FIT"
+analysis_plan_path = "reports/avm/phase3a_furniture_recovery/run_20261011/analysis/frozen_analysis_plan_v2.json"
+analysis_plan_sha256 = "3baed67162b613b629ac32ffcc209847a5fbdf182ad869fdf7cf508b525de3ab"
+protocol_lineage_path = "reports/avm/phase3a_furniture_recovery/run_20261011/analysis/protocol_lineage_v2.json"
+protocol_lineage_sha256 = "32b83b43b2878487aaa3128556bc00a33985bffbb5bc98e506c28fb3b841d04d"
+phase2b_control_manifest_sha256 = "bbf87e9a9644290e0d68dc90f0ef547413a0a11c41e328e3bf41d4cfd98b829e"
+phase2b_control_oof_sha256 = "b50f7938a2405f3396d5169516528f11576e75f563fa678399a1a35940ea4a58"
+phase2b_fold_audit_sha256 = "82f659009a1b62f6cc20cd9a655c287ccbb564c00ec2b73d7232af6900edba0e"
+phase2b_fold_states_sha256 = "4c1ddd89d492aa2f31f831f800b73f9e8e1d27e3da0a159e58c5d2eb261091ee"
+phase2e_manifest_sha256 = "2c1adade67b684679c9c63816457ec6815fcd220c91465d1e5ddef247ff724aa"
+phase2e_furniture_ledger_sha256 = "570f9f0db809edab0c8bbe4e632384286c509243e898e94fc8fa6c06481778f3"
+
+[scope]
+train_rows = 4072
+outer_folds = 5
+split = "frozen property_cluster Group-OOF"
+validation_targets_opened = false
+test_targets_opened = false
+target_source = "guarded training-only label loader"
+
+[single_change]
+logical_feature = "listing_furniture"
+phase2e_exact_corrected_path = "f1_values.listing_furnishing_claim"
+phase2e_row_field = "fields.listing_furniture.corrected_f1_value"
+canonical_values = ["fully_furnished", "basic_furnishing", "unfurnished", "furnished_unspecified"]
+control = "constant UNKNOWN in existing T00 logical slot"
+candidate = "exact Phase 2E canonical value; null remains UNKNOWN"
+new_normalization = false
+furniture_rare_threshold = false
+unknown_encoding = "frozen OneHotEncoder(handle_unknown=ignore)"
+other_logical_slots_unchanged = 33
+
+[source_path_reconciliation]
+plan_text_path = "corrected_covariates.f1_values.listing_furnishing"
+row_level_evidence_path = "corrected_TASK24.f1_values.listing_furnishing_claim"
+resolution = "Use the exact corrected_TASK24 key path recorded by the pinned Phase 2E row ledger; this repairs the missing _claim path suffix only."
+canonical_mapping_changed = false
+source_or_partition_changed = false
+phase2e_artifact_modified = false
+
+[model]
+family = "frozen corrected-T00 LightGBM"
+target = "log(asking_price_vnd), exp inverse"
+hyperparameter_changes = false
+reference_changes = false
+preprocessing_changes_outside_furniture = false
+
+[control_reuse]
+reuse_phase2b_oof = true
+replay_saved_predictions_before_candidate_fit = true
+fresh_control_fit = false
+
+[analysis]
+paired_cluster_bootstrap_resamples = 2000
+paired_cluster_bootstrap_seed = 42
+ci_method = "95 percent percentile"
+interpretation = "descriptive uncertainty, not a significance or promotion rule"

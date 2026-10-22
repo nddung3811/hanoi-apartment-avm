@@ -1,5 +1,7 @@
 # Project and spatial enrichment v0.2
 
+> **Phạm vi:** hợp đồng nhánh Mogi hoặc nền tảng chung xây từ nhánh đó. Ví dụ cohort/canonical v0.x và các kế hoạch trong tài liệu không thay thế luồng Batdongsan hiện hành. Xem [CURRENT_STATUS.md](../CURRENT_STATUS.md), [PLAN.md](../PLAN.md) và [mục lục kiến trúc](README.md) để chọn đúng luồng.
+
 This phase enriches the frozen `canonical_v0_1` dataset using evidence already
 present in local detail snapshots, plus one explicitly bounded Mogi detail
 enrichment run. It does not change the asking-price target or rewrite any raw

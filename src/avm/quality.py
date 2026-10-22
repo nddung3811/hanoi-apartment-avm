@@ -94,6 +94,28 @@ _NON_UNIT_AREA_RE = re.compile(
     r"[\d.,]+\s*m(?:2|²)",
     re.IGNORECASE,
 )
+_LAND_LISTING_TITLE_RE = re.compile(
+    r"(?:\blô\s+đất\b|\bđất\s+nền\b|\bđất\s+vườn\b|"
+    r"\bđất\s*\(\s*tmdv\s*\)|\bdiện\s+tích\s+lô\s+đất\b|"
+    r"\bquỹ\s+đất\b.{0,100}\b\d[\d.,]*\s*m(?:2|²)\b|"
+    r"\bnhà\s+xưởng\b|"
+    r"\b\d[\d.,]*\s*m(?:2|²)\s+đất\b)",
+    re.IGNORECASE,
+)
+_APARTMENT_PRODUCT_TITLE_RE = re.compile(
+    r"\b(?:căn\s+hộ|chung\s+cư|studio|penthouse|sky\s*villa|"
+    r"officetel|\d\s*pn|\d+\s+căn)\b",
+    re.IGNORECASE,
+)
+_COMBINED_APARTMENT_TOTAL_AREA_RE = re.compile(
+    r"(?:\b\d+\s+căn(?:\s+hộ)?\b.{0,120}\btổng\s+diện\s+tích\b|"
+    r"\btổng\s+diện\s+tích\b.{0,120}\b\d+\s+căn(?:\s+hộ)?\b)",
+    re.IGNORECASE,
+)
+_TOTAL_AREA_VALUE_RE = re.compile(
+    r"\btổng\s+diện\s+tích\s*[:\-]?\s*(?P<area>[\d.,]+)\s*m(?:2|²)\b",
+    re.IGNORECASE,
+)
 _RANGE_TUPLE_RE = re.compile(
     r"(?:cặp\s+căn|\([^)]+(?<!m)\d[\d,.]*\s*[-–—]\s*\d[\d,.]*\s*"
     r"(?:tỷ|ty|triệu|nghìn))",
@@ -242,6 +264,32 @@ def parse_displayed_price_per_m2(price_text: str | None) -> float | None:
     return number * (1_000_000 if match.group(2).casefold() == "triệu" else 1_000)
 
 
+def _combined_area_matches_observation(
+    text: str, observation_area: float
+) -> bool:
+    """Require an explicit combined-area value matching the candidate area."""
+
+    for context in _COMBINED_APARTMENT_TOTAL_AREA_RE.finditer(text):
+        nearby = text[context.start() : min(len(text), context.end() + 80)]
+        value_match = _TOTAL_AREA_VALUE_RE.search(nearby)
+        if value_match is None:
+            continue
+        value_text = value_match.group("area")
+        if "," in value_text and "." in value_text:
+            value_text = value_text.replace(".", "").replace(",", ".")
+        elif "," in value_text:
+            value_text = value_text.replace(",", ".")
+        elif re.fullmatch(r"\d{1,3}\.\d{3}", value_text):
+            value_text = value_text.replace(".", "")
+        try:
+            total_area = float(value_text)
+        except ValueError:
+            continue
+        if abs(total_area - observation_area) <= max(0.75, observation_area * 0.01):
+            return True
+    return False
+
+
 def classify_price_semantics(
     *,
     observation_type: str | None,
@@ -294,6 +342,27 @@ def price_quality(
         }
 
     tuple_evidence = str((observation.get("unit_tuple") or {}).get("evidence") or "")
+    title = str(raw.get("title") or "")
+    if (
+        _LAND_LISTING_TITLE_RE.search(title)
+        and not _APARTMENT_PRODUCT_TITLE_RE.search(title)
+    ):
+        return {
+            "price_quality": "misparsed",
+            "price_outlier_reason": "land_listing_area_is_not_apartment_area",
+            "eligible_for_price_model": False,
+        }
+    if (
+        observation.get("observation_type") == "extracted_unit"
+        and _combined_area_matches_observation(
+            f"{tuple_evidence}\n{raw.get('description') or ''}", float(area)
+        )
+    ):
+        return {
+            "price_quality": "misparsed",
+            "price_outlier_reason": "combined_apartment_area_is_not_single_unit_area",
+            "eligible_for_price_model": False,
+        }
     raw_area = raw.get("area_m2")
     if (
         observation.get("observation_type") == "extracted_unit"

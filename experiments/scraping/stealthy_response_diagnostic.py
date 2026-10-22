@@ -10,7 +10,6 @@ from urllib.parse import urlsplit, urlunsplit
 
 from scrapling.fetchers import StealthyFetcher
 
-
 ROOT = Path(__file__).resolve().parents[2]
 ARTIFACT_DIR = ROOT / "experiments" / "scraping" / "artifacts"
 HTML_PATH = ARTIFACT_DIR / "stealthy_response.html"
@@ -145,7 +144,9 @@ def perform_fetch(*, wait: int, network_idle: bool, screenshot_path: Path | None
     )
     raw_html = (response.body or b"").decode("utf-8", errors="replace")
     runtime.setdefault("browser_final_url", response.url)
-    runtime.setdefault("document_title", clean_text(response.css("title::text").get(), 500))
+    runtime.setdefault(
+        "document_title", clean_text(response.css("title::text").get(), 500)
+    )
     runtime.setdefault("visible_body_text", "")
     runtime.setdefault("rendered_dom_html_length", 0)
     runtime.setdefault("anchor_count", 0)
@@ -164,10 +165,12 @@ def main() -> None:
     )
     HTML_PATH.write_bytes(response.body or b"")
 
-    retry_response, retry_html, retry, retry_classification, retry_evidence = perform_fetch(
-        wait=10_000,
-        network_idle=True,
-        screenshot_path=RETRY_SCREENSHOT_PATH,
+    retry_response, retry_html, retry, retry_classification, retry_evidence = (
+        perform_fetch(
+            wait=10_000,
+            network_idle=True,
+            screenshot_path=RETRY_SCREENSHOT_PATH,
+        )
     )
     retry_lower = retry_html.casefold()
     retry_listing_urls = len(re.findall(r"-pr\d+(?:\.html)?/?", retry_lower))

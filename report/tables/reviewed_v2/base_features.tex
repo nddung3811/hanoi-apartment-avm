@@ -1,0 +1,41 @@
+\begingroup\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{p{0.06\textwidth}p{0.42\textwidth}p{0.42\textwidth}}
+\caption{34 biến logic; số cột mã hóa không phải số biến logic.}\label{tab:v2-base}\\
+\toprule STT & Biến logic & Ý nghĩa / nhóm\\ \midrule
+\endfirsthead
+\toprule STT & Biến logic & Ý nghĩa / nhóm\\ \midrule\endhead
+1 & area\_\allowbreak{}log & Log diện tích; structural/unit \\
+2 & bedrooms & Phòng ngủ; structural/unit \\
+3 & bathrooms & Phòng tắm; structural/unit \\
+4 & project\_\allowbreak{}cluster\_\allowbreak{}count\_\allowbreak{}log1p & Log(1 + số căn trong dự án); reference/price-anchor \\
+5 & reference\_\allowbreak{}ppsqm\_\allowbreak{}log & Log đơn giá tham chiếu; reference/price-anchor \\
+6 & reference\_\allowbreak{}support\_\allowbreak{}clusters\_\allowbreak{}log1p & Log(1 + số căn tham chiếu); reference/price-anchor \\
+7 & area\_\allowbreak{}times\_\allowbreak{}reference\_\allowbreak{}price\_\allowbreak{}log & Log giá theo diện tích và tham chiếu; reference/price-anchor \\
+8 & distance\_\allowbreak{}primary\_\allowbreak{}center\_\allowbreak{}m & Khoảng cách tới trung tâm; GEO/location \\
+9 & distance\_\allowbreak{}major\_\allowbreak{}road\_\allowbreak{}m & Khoảng cách tới đường lớn; GEO/location \\
+10 & distance\_\allowbreak{}airport\_\allowbreak{}m & Khoảng cách tới sân bay; GEO/location \\
+11 & distance\_\allowbreak{}coast\_\allowbreak{}m & Khoảng cách tới bờ biển; GEO/location \\
+12 & distance\_\allowbreak{}lake\_\allowbreak{}m & Khoảng cách tới hồ; GEO/location \\
+13 & distance\_\allowbreak{}river\_\allowbreak{}m & Khoảng cách tới sông; GEO/location \\
+14 & poi\_\allowbreak{}density\_\allowbreak{}1km & Mật độ tiện ích trong 1 km; GEO/location \\
+15 & poi\_\allowbreak{}diversity\_\allowbreak{}1km & Đa dạng tiện ích trong 1 km; GEO/location \\
+16 & road\_\allowbreak{}density\_\allowbreak{}1km & Mật độ đường trong 1 km; GEO/location \\
+17 & parks\_\allowbreak{}1km & Công viên trong 1 km; GEO/location \\
+18 & schools\_\allowbreak{}1km & Trường học trong 1 km; GEO/location \\
+19 & hospitals\_\allowbreak{}2km & Bệnh viện trong 2 km; GEO/location \\
+20 & malls\_\allowbreak{}3km & TT thương mại trong 3 km; GEO/location \\
+21 & urban\_\allowbreak{}rail\_\allowbreak{}stations\_\allowbreak{}2km & Ga đường sắt đô thị trong 2 km; GEO/location \\
+22 & cultural\_\allowbreak{}pois\_\allowbreak{}3km & Địa điểm văn hóa trong 3 km; GEO/location \\
+23 & district\_\allowbreak{}missing & Thiếu quận/huyện; GEO/location \\
+24 & district & Quận/huyện; GEO/location \\
+25 & city & Thành phố; GEO/location \\
+26 & listing\_\allowbreak{}floor & Tầng (khóa thiếu); categorical/control \\
+27 & listing\_\allowbreak{}furniture & Nội thất (khóa thiếu); categorical/control \\
+28 & listing\_\allowbreak{}legal\_\allowbreak{}status\_\allowbreak{}claim & Pháp lý (khóa thiếu); categorical/control \\
+29 & listing\_\allowbreak{}house\_\allowbreak{}orientation & Hướng căn (khóa thiếu); categorical/control \\
+30 & listing\_\allowbreak{}balcony\_\allowbreak{}orientation & Hướng ban công (khóa thiếu); categorical/control \\
+31 & area\_\allowbreak{}basis & Cách đo diện tích (khóa thiếu); categorical/control \\
+32 & project\_\allowbreak{}id & Mã dự án; categorical/control \\
+33 & listing\_\allowbreak{}building\_\allowbreak{}tower & Tòa nhà (khóa thiếu); categorical/control \\
+34 & reference\_\allowbreak{}fallback\_\allowbreak{}level & Phạm vi tham chiếu; reference/price-anchor \\
+\bottomrule\end{longtable}\endgroup

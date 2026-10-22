@@ -209,6 +209,7 @@ def collect_project_details(
     fetch: Callable[[str], Any],
     sleep: Callable[[float], None] = time.sleep,
     recheck_blocked: bool = False,
+    recheck_invalid: bool = False,
     skip_reviewed_blocked: bool = False,
     skip_fetch_errors: bool = False,
     defer_replay: bool = False,
@@ -220,6 +221,14 @@ def collect_project_details(
     _validate_budget(max_details, delay_seconds)
     if skip_fetch_errors and include_project_ids is not None:
         raise ValueError("skip_fetch_errors and include_project_ids are exclusive")
+    if recheck_blocked and max_details != 1:
+        raise ValueError("Blocked recheck must request exactly one project")
+    if recheck_invalid and (
+        max_details != 1
+        or include_project_ids is None
+        or len(include_project_ids) != 1
+    ):
+        raise ValueError("Invalid recheck must request exactly one project")
     candidate_sha, candidates = load_project_candidates(candidates_path)
     with SingleInstanceLock(lock_path):
         checkpoint = _load_checkpoint(checkpoint_path, candidate_sha)
@@ -228,11 +237,14 @@ def collect_project_details(
             recheck_blocked or skip_reviewed_blocked
         ):
             raise RuntimeError("Project collection blocked; access review required")
-        if recheck_blocked and max_details != 1:
-            raise ValueError("Blocked recheck must request exactly one project")
+        known_invalid_ids = _invalid_project_ids(checkpoint)
+        if recheck_invalid and not include_project_ids.issubset(known_invalid_ids):
+            raise ValueError(
+                "Invalid recheck requires a project pending invalid review"
+            )
         _write_json_atomic(checkpoint_path, checkpoint, CHECKPOINT_SCHEMA)
         completed = {row["source_project_id"] for row in checkpoint["successful"]}
-        invalid_ids = _invalid_project_ids(checkpoint)
+        invalid_ids = set() if recheck_invalid else known_invalid_ids
         blocked_ids = (
             _blocked_project_ids(checkpoint) if skip_reviewed_blocked else set()
         )
@@ -452,7 +464,7 @@ def collect_project_details(
             "remaining": sum(
                 row["source_project_id"] not in completed for row in candidates
             ),
-            "invalid_pending_review": len(_invalid_project_ids(checkpoint) - completed),
+            "invalid_pending_review": len(known_invalid_ids - completed),
             "deferred_fetch_error_count": len(deferred_fetch_errors),
             "deferred_fetch_error_project_ids": sorted(
                 deferred_fetch_errors, key=int

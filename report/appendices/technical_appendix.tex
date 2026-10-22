@@ -1,0 +1,72 @@
+\chapter{Bảng bổ sung}\label{app:technical}
+\section{Danh sách đặc trưng}
+\input{tables/reviewed_v2/base_features}
+\input{tables/reviewed_v2/comparable_features}
+\section{Quy mô đánh giá và xử lý dữ liệu}
+\input{tables/reviewed_v2/folds}
+Bộ 34 tạo lần lượt 583, 554, 571, 567 và 565 cột sau mã hóa ở năm phần huấn luyện. Khác biệt đến từ danh sách giá trị phân loại trong từng phần; danh sách 34 đặc trưng logic không thay đổi.
+
+Bốn giá sửa theo tin gốc, đơn vị tỷ đồng: 2,00→2,85; 14,00→14,80; 3,00→3,20; 5,00→5,80. Các cặp giá--diện tích đều được xác nhận cho đúng căn. Trong dữ liệu nguồn, 10.878 bản ghi có thời điểm thu thập từ chương trình; 617 dùng thời điểm sửa tệp thay thế. Thời điểm sửa tệp không được coi là ngày đăng tin.
+\section{Các chỉ số đầy đủ của hai bộ đặc trưng}
+\input{tables/reviewed_v2/extra_metrics}
+\input{tables/reviewed_v2/both_contracts_relative_metrics}
+\input{tables/reviewed_v2/both_contracts_absolute_metrics}
+\section{Ví dụ giải thích bằng SHAP}
+\input{tables/reviewed_v2/local_cases}
+Mẫu SHAP gồm 1.000 bản ghi, 200 bản ghi mỗi phần đánh giá. Dự báo tái lập được kiểm tra trên đủ 7.842 bản ghi OOF. Sai lệch tối đa của đẳng thức tổng đóng góp trên mẫu là $1,02\times10^{-7}$ trước nén và $1,87\times10^{-6}$ khi đọc số float32, trên thang log giá. Tỷ trọng nhóm được tính sau khi cộng đóng góp có dấu của các cột mã hóa về từng đặc trưng logic, rồi lấy trung bình trị tuyệt đối.
+
+Dữ liệu tạo bảng, hình và công thức chi tiết được đính kèm cùng báo cáo. Các kiểm tra kỹ thuật và bằng chứng nguồn được lưu riêng, không in toàn bộ trong phụ lục.
+
+\section{Các thử nghiệm trước và phạm vi rà nguồn}
+Ở tập 7.023 bản ghi trước vòng cuối, mô hình cơ sở đạt MAPE 10,874\%; mô hình thêm 18 biến tương đồng đạt 10,924\%, chênh +0,049685 điểm phần trăm. Khoảng tin cậy bootstrap theo nhóm chứa 0. Thử nghiệm không dùng giá tham chiếu và ứng viên tương đồng ban đầu không cải thiện so với phương án cơ sở cùng thời điểm. Các số này thuộc phạm vi khác, không phải phép so trực tiếp với tập A hiện tại.
+
+Đợt rà 113 bản ghi tách căn thuộc nhóm dữ liệu bổ sung trước làm sạch, từ 40 tin. Có 99 trường hợp nguồn hỗ trợ, bốn trường hợp cần sửa giá, tám chưa đủ bằng chứng và hai ngoài phạm vi. Không có mã nào trong nhóm 254 bản ghi tách căn của tập A. Tập B hiện giữ 102 mã từ đợt rà 113. Các phạm vi và thời điểm khác nhau nên không cộng 254 với 113 để suy ra số căn duy nhất.
+\section{Phân tích bổ sung theo nhóm}
+\input{tables/personal_final_v2/error_reference_support}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth,height=.46\textheight,keepaspectratio]{figures/personal_final_v2/comparable_delta.png}
+\caption{Chênh APE OOF của ExtraTrees-52 và ExtraTrees-34 theo bốn chỉ báo chất lượng căn tương đồng. Trung bình và trung vị có thể khác chiều; các nhóm N nhỏ không đủ để kết luận chắc chắn.}\label{fig:personal-comparable-delta}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth,height=.4\textheight,keepaspectratio]{figures/personal_final_v2/missingness_city.png}
+\caption{Thiếu đầu vào theo thành phố có ít nhất 100 bản ghi. Không gồm bảy thuộc tính chưa sử dụng ổn định; tỷ lệ là mô tả theo nhóm.}\label{fig:personal-missing-city}
+\end{figure}
+
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth,height=.32\textheight,keepaspectratio]{figures/reviewed_v2/extratrees_34_52_parallel.png}
+\caption{Phân bố APE của ExtraTrees với bộ 34 và 52 trên cùng bản ghi OOF và test.}\label{fig:personal-extra-parallel}
+\end{figure}
+
+\FloatBarrier
+\Needspace{.60\textheight}
+\section{Quan hệ mô tả bổ sung}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth,height=.46\textheight,keepaspectratio]{figures/reviewed_v2/rooms.png}
+\caption{Diện tích, giá và đơn giá theo số phòng. Chỉ hiện nhóm có ít nhất 30 bản ghi; N ghi ở từng nhóm. Ẩn điểm ngoài râu, không xóa dữ liệu.}\label{fig:research-rooms}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth,height=.46\textheight,keepaspectratio]{figures/reviewed_v2/geo_relationships.png}
+\caption{Đơn giá và bốn biến GEO trên các bản ghi có dữ liệu. Đường đỏ là trung vị theo nhóm phân vị. Quan hệ mô tả toàn tập có thể lẫn khác biệt dự án và phân khúc; chẩn đoán dùng tham chiếu OOF nằm ở Chương~\ref{ch:error}.}\label{fig:personal-raw-geo}
+\end{figure}
+
+\FloatBarrier
+\Needspace{10\baselineskip}
+\section{Đối chiếu ghép cặp và quan hệ SHAP bổ sung}
+Trên cùng 7.842 bản ghi, trung bình 24 cặp cùng mô hình/tham số, MAPE khi huấn luyện với tập B thấp hơn tập A 0,194 điểm phần trăm. Phép so này khác với đánh giá toàn bộ tập B vì chỉ chấm các bản ghi chung; không diễn giải thành tác động nhân quả của việc mở rộng dữ liệu.
+
+Khoảng 95\% dưới đây được tính bằng 2.000 lần lấy mẫu lại các nhóm nối bởi cùng tin hoặc cùng tài sản, giữ nguyên dự báo OOF. Chênh âm nghĩa là phương án đứng trước có MAPE thấp hơn. Khoảng này mô tả biến động của phép so trên dữ liệu đã có, không thay thế đánh giá trên dữ liệu mới.
+\begin{table}[!htbp]\centering\small
+\caption{Chênh MAPE ghép cặp trên 7.842 bản ghi OOF, đơn vị điểm phần trăm.}\label{tab:mentor-paired-ci}
+\begin{tabular}{lrrr}\toprule Phép so & Chênh & Cận dưới & Cận trên\\\midrule
+ExtraTrees-34 − giá tham chiếu & -1,098 & -1,290 & -0,912 \\
+ExtraTrees-52 − ExtraTrees-34 & 0,097 & 0,013 & 0,185 \\
+\bottomrule\end{tabular}\end{table}
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.98\linewidth,height=.50\textheight,keepaspectratio]{figures/reviewed_v2/shap_dependence.png}
+\caption{Ba biến số được chọn từ xếp hạng mức đóng góp chung của mẫu; ô cuối là tổng đóng góp SHAP có dấu của nhóm giá tham chiếu. Đây là quan hệ đóng góp SHAP với đầu vào, không phải hiệu ứng nhân quả.}\label{fig:v2-shap_dependence}
+\end{figure}

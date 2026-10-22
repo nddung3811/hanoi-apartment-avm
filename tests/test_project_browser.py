@@ -1,6 +1,7 @@
 from types import SimpleNamespace
 
 from avm.acquisition.project_browser import (
+    capture_rendered_state,
     classify_category_warmup,
     fetch_category_direct,
     project_id_from_url,
@@ -241,3 +242,39 @@ def test_direct_category_incomplete_dom_has_bounded_wait() -> None:
     assert result["classification"] == "BLOCKED"
     assert runtime["content_poll_count"] == page.reads == 11
     assert page.waits == 10
+
+
+def test_project_capture_waits_for_metadata_after_initial_shell() -> None:
+    class Page:
+        url = "https://batdongsan.com.vn/du-an/demo-pj2250"
+
+        def __init__(self) -> None:
+            self.reads = 0
+            self.waits = 0
+
+        def content(self):
+            self.reads += 1
+            if self.waits < 2:
+                return (
+                    "<html><body><h1>Demo</h1>"
+                    "<a href='/du-an/demo-pj2250'>x</a></body></html>"
+                )
+            return (
+                "<html><body><h1>Demo</h1>"
+                "<a href='/du-an/demo-pj2250'>x</a>"
+                "<div class='re__project-main-content'>Địa chỉ: Hà Nội</div>"
+                "</body></html>"
+            )
+
+        def title(self):
+            return "Demo"
+
+        def wait_for_timeout(self, duration):
+            assert duration == 2_000
+            self.waits += 1
+
+    page = Page()
+    runtime = {}
+    capture_rendered_state(runtime, expected_id="2250")(page)
+    assert page.waits == 2
+    assert "re__project-main-content" in runtime["rendered_html"]

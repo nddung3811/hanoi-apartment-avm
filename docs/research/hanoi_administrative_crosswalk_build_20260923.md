@@ -1,5 +1,7 @@
 # Kết quả lớp đối chiếu hành chính Hà Nội, bản thử v0.1
 
+> **Loại:** bằng chứng lịch sử, phạm vi/ngày đo cố định theo báo cáo. Giữ nguồn, quyết định và giới hạn để đối chiếu; các đề xuất hoặc số liệu lúc viết không phải tiến độ hiện hành. Xem [CURRENT_STATUS.md](../CURRENT_STATUS.md) và [PLAN.md](../PLAN.md) trước khi triển khai.
+
 Ngày: 23/09/2026. Phạm vi thực hiện: **bảng tham chiếu ngoại tuyến và bộ kiểm tra riêng**; không nối vào parser, quality, canonical dataset, GEO `geo-v4`, cache hay dữ liệu listing đã crawl. Đây là **mẫu có kiểm chứng theo điều khoản**, không phải mapping hoàn chỉnh của Hà Nội và chưa dùng cho production.
 
 ## Nguồn thực sự được dùng

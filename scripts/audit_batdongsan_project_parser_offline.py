@@ -23,14 +23,20 @@ from avm.parsing.batdongsan_project import (
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_MANIFEST = ROOT / (
     "data/quality/"
-    "batdongsan_project_snapshot_manifest_frozen_v0.3.0_20260928.json"
+    "batdongsan_project_snapshot_manifest_frozen_20260930_dc9217d1dd96.json"
 )
 DEFAULT_RECORDS = (
     ROOT
-    / "data/processed/batdongsan_project_source_records_batdongsan-project-v0.3.3.json"
+    / (
+        "data/processed/"
+        "batdongsan_project_source_records_batdongsan-project-v0.4.0"
+        "__20260930_dc9217d1dd96.json"
+    )
 )
 DEFAULT_SNAPSHOT_ROOT = ROOT / "data/raw/project_html"
-DEFAULT_OUTPUT = ROOT / "data/quality/batdongsan_project_parser_audit_v0.3.3.json"
+DEFAULT_OUTPUT = (
+    ROOT / "data/quality/batdongsan_project_parser_audit_v0.4.0_1162.json"
+)
 SCHEMA_VERSION = "batdongsan-project-parser-audit-v3"
 PROJECT_ID_RE = re.compile(r"-pj(?P<id>\d+)(?:\.html)?/?$", re.IGNORECASE)
 DETAIL_FIELDS = (

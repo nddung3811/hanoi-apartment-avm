@@ -1,5 +1,7 @@
 # Đánh giá chuẩn hóa địa chỉ hành chính cũ ↔ mới cho AVM Hà Nội
 
+> **Loại:** bằng chứng lịch sử, phạm vi/ngày đo cố định theo báo cáo. Giữ nguồn, quyết định và giới hạn để đối chiếu; các đề xuất hoặc số liệu lúc viết không phải tiến độ hiện hành. Xem [CURRENT_STATUS.md](../CURRENT_STATUS.md) và [PLAN.md](../PLAN.md) trước khi triển khai.
+
 Ngày khảo sát: 23/09/2026. Phạm vi: đọc code và tài liệu hiện có, đối chiếu nguồn công khai; **chưa triển khai, chưa tải hoặc nhập bộ mapping vào pipeline, chưa sửa dữ liệu đã crawl**. Các nhận định về chất lượng của repository bên thứ ba là đánh giá nguồn, không phải kết quả kiểm định từng dòng dữ liệu.
 
 ## Kết luận ngắn

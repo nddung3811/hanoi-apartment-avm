@@ -1,0 +1,90 @@
+% !TeX program = xelatex
+\documentclass[12pt,a4paper,oneside,openany]{book}
+\usepackage{iftex}
+\ifPDFTeX
+  % Overleaf defaults to pdfLaTeX: use Vietnamese font encoding here.
+  \usepackage[T5]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage[vietnamese]{babel}
+\else
+  % XeLaTeX and LuaLaTeX support Unicode fonts through fontspec.
+  \usepackage{fontspec}
+  \usepackage{polyglossia}
+  \setdefaultlanguage{vietnamese}
+  \setmainfont{TeX Gyre Termes}
+  \setsansfont{TeX Gyre Heros}
+  \setmonofont{Latin Modern Mono}
+\fi
+\usepackage[a4paper,margin=2.5cm,headheight=17pt]{geometry}
+\usepackage{graphicx,booktabs,longtable,array,pdflscape,caption,float,placeins,amsmath,amssymb,enumitem,microtype,xcolor,xurl}
+% Unicode math symbols in prose/captions must work with pdfLaTeX too.
+\ifPDFTeX
+  \DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+  \DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+  \DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+  \DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+  \DeclareUnicodeCharacter{0394}{\ensuremath{\Delta}}
+  \DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+  \DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\fi
+\usepackage[authoryear,round]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{needspace}
+\usepackage{titlesec}
+\titleformat{\chapter}[display]{\normalfont\huge\bfseries}{\chaptertitlename\ \thechapter}{8pt}{\Huge}
+\titlespacing*{\chapter}{0pt}{0pt}{20pt}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{7pt}
+\setlength{\LTpre}{6pt}\setlength{\LTpost}{8pt}
+\setcounter{tocdepth}{2}\setcounter{secnumdepth}{1}
+\setlength{\textfloatsep}{12pt plus 2pt minus 2pt}\setlength{\floatsep}{10pt plus 2pt minus 2pt}
+\setcounter{topnumber}{3}\renewcommand{\topfraction}{0.9}\renewcommand{\textfraction}{0.08}\renewcommand{\floatpagefraction}{0.75}
+\usepackage{fancyhdr}\pagestyle{fancy}\fancyhf{}\fancyhead[L]{AVM giá chào bán căn hộ}\fancyhead[R]{Báo cáo dự án dữ liệu}\fancyfoot[C]{\thepage}
+\makeatletter\setlength{\@fptop}{0pt}\makeatother
+\raggedbottom\setlength{\parskip}{0.2em}\setlength{\parindent}{1.2em}\emergencystretch=3em
+\captionsetup{font=small,labelfont=bf,justification=raggedright,singlelinecheck=false}
+\title{Xây dựng mô hình ước lượng giá chào bán căn hộ\\\large Apartment Automated Valuation Model}
+\author{Nguyễn Duy Dũng}
+\date{2026}
+\begin{document}
+\frontmatter
+\begin{titlepage}\centering
+\vspace*{1.8cm}
+{\Large BÁO CÁO DỰ ÁN\par}
+\vspace{1.4cm}
+{\Huge\bfseries Xây dựng mô hình ước lượng\\giá chào bán căn hộ\par}
+\vspace{0.6cm}
+{\Large Apartment Automated Valuation Model\par}
+\vspace{2cm}
+{\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{@{}rl@{}}
+Họ và tên: & Nguyễn Duy Dũng\\
+Vị trí: & Thực tập sinh\\
+Đơn vị: & Khối Dữ liệu\\
+Người hướng dẫn: & Bùi Quốc Trung
+\end{tabular}}
+\vfill{\large 2026\par}
+\end{titlepage}
+\chapter*{Tóm tắt}\addcontentsline{toc}{chapter}{Tóm tắt}
+Dự án xây dựng mô hình ước lượng giá chào bán căn hộ từ tin rao Batdongsan. Dữ liệu nguồn gồm 11.495 bản ghi từ 11.228 tin. Tin nhiều căn được tách theo từng cặp giá--diện tích; tổng giá được phân biệt với đơn giá, khoản thanh toán và khoảng giá. Các bước xử lý còn gồm chuẩn hóa vị trí, liên kết tài sản trùng và bổ sung thông tin địa lý.
+
+Kiểm tra nguồn xác nhận bốn giá cần sửa. Trong phạm vi 10.216 bản ghi dùng cho mô hình và đánh giá, 37 bản ghi được loại do có bằng chứng rõ ràng. 131 bản ghi có thông tin chưa đủ chắc chắn được tách khỏi tập mô hình để kiểm tra thêm; chưa kết luận đây là dữ liệu sai. Tập phát triển A có 7.842 bản ghi; tập B gồm tập A và 977 bản ghi thuộc nhóm dữ liệu bổ sung, tổng 8.819. Tập test có 1.229 bản ghi.
+
+Bốn họ mô hình được so sánh với hai bộ đầu vào: 34 đặc trưng cơ sở và 52 đặc trưng có thêm thông tin căn tương đồng. Đánh giá chéo năm phần theo nhóm tài sản tạo dự báo ngoài mẫu huấn luyện cho từng bản ghi. Giá tham chiếu và căn tương đồng chỉ được xây từ phần huấn luyện. ExtraTrees với bộ 34 trên tập A có MAPE OOF thấp nhất, 9,8275\%, và được dùng làm mô hình đại diện cho phân tích sâu. MdAPE OOF là 5,8507\%; 88,0005\% dự báo có sai số không quá 20\%. Trên tập test, MAPE là 9,1320\% và tỷ lệ trong sai số 20\% là 90,7242\%.
+
+Phân tích sai số chỉ ra giới hạn ở các căn thuộc phân khúc ít dữ liệu và những thuộc tính cấp căn chưa được khai thác ổn định. SHAP trên 1.000 bản ghi OOF cho thấy nhóm giá tham chiếu chiếm 70,30\% tổng trung bình trị tuyệt đối đóng góp; cấu trúc và vị trí cung cấp phần điều chỉnh còn lại. Kết quả phù hợp để chuyên viên đối chiếu mặt bằng giá chào. Trước khi sử dụng thực tế, cần đánh giá trên dữ liệu giai đoạn sau và lượng hóa độ bất định của dự báo.
+
+\tableofcontents
+\mainmatter
+\include{chapters/ch01_overview}\include{chapters/ch02_data}
+\include{chapters/ch04_quality}
+\include{chapters/ch03_eda}
+\include{chapters/ch05_features}
+\include{chapters/ch06_method}
+\include{chapters/ch07_results}
+\include{chapters/ch08_error}
+\include{chapters/ch09_shap}
+\include{chapters/ch10_application}\include{chapters/ch11_limits}
+\appendix
+\include{appendices/technical_appendix}
+\input{bibliography.tex}
+\end{document}

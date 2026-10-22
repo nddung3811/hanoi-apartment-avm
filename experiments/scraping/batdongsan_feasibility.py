@@ -16,7 +16,6 @@ from urllib.parse import urljoin
 
 from scrapling.fetchers import Fetcher
 
-
 ROOT = Path(__file__).resolve().parents[2]
 OUTPUT_PATH = ROOT / "data" / "raw" / "batdongsan_feasibility_sample.json"
 
@@ -125,15 +124,11 @@ def extract_listing(page, requested_url: str, response) -> dict:
     body_text = page.css("body").text or ""
     lines = [clean_text(line) for line in body_text.splitlines()]
     lines = [line for line in lines if line]
-    listing_id_match = re.search(
-        r"-pr(\d+)(?:\.html)?/?$", response.url, re.IGNORECASE
-    )
+    listing_id_match = re.search(r"-pr(\d+)(?:\.html)?/?$", response.url, re.IGNORECASE)
     return {
         **response_summary(requested_url, response),
         "listing_url": response.url,
-        "listing_id": (
-            listing_id_match.group(1) if listing_id_match else None
-        ),
+        "listing_id": (listing_id_match.group(1) if listing_id_match else None),
         "listing_title": first_value(
             page,
             (
@@ -219,7 +214,10 @@ def main() -> None:
                 time.sleep(3)
             detail = Fetcher.get(
                 listing_url,
-                headers={"User-Agent": USER_AGENT, "Accept": "text/html,application/xhtml+xml"},
+                headers={
+                    "User-Agent": USER_AGENT,
+                    "Accept": "text/html,application/xhtml+xml",
+                },
                 impersonate=None,
                 stealthy_headers=False,
                 retries=0,

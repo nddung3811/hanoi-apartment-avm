@@ -1,162 +1,69 @@
-# Batdongsan national AVM preparation v1.6
+# Hợp đồng bộ dữ liệu Batdongsan national AVM
 
-> **Hợp đồng kỹ thuật và ví dụ lịch sử.** Các số cohort trong tài liệu này phản
-> ánh các lần chạy trước. Trạng thái hiện tại, dataset hash và cổng còn chặn
-> nằm tại [CURRENT_STATUS.md](../CURRENT_STATUS.md).
+**Loại:** hợp đồng kỹ thuật cập nhật tại chỗ. **Cập nhật:** 02/10/2026. Artifact/số liệu ở [CURRENT_STATUS.md](../CURRENT_STATUS.md); công việc và cổng duyệt ở [PLAN.md](../PLAN.md). Tên file là tên hợp đồng có sẵn, không biểu thị phiên bản dataset hiện hành.
 
-The live listing and project crawlers own their checkpoints. This offline build
-can use either the earlier audited 2,967-listing cohort or a newly frozen
-national quality snapshot while acquisition continues.
-Its raw listing subset, input hashes and decisions are frozen under a versioned
-directory, so another crawl does not alter a completed build.
+## Grain và đầu vào
 
-For the latest downloaded data, the single command is:
+`src/avm/national_dataset.py` dựng dataset ngoại tuyến từ artifact đã chốt. Một listing có thể sinh một căn xác nhận, nhiều tuple căn đã ghép rõ, hoặc listing proxy. `source_listing_id` và `observation_id` không cùng grain; cluster là giả thuyết định danh có review, không phải chứng nhận pháp lý một căn.
 
-```powershell
-.\.venv\Scripts\python.exe scripts/build_batdongsan_avm_pipeline.py
-```
+Đầu vào phải được truyền tường minh và ghi hash:
 
-It freezes the current listing revisions, audits them by city, builds canonical
-observations, joins available project and GEO cache facts, and writes EDA. Add
-`--with-geo` to compute remaining GEO points from local OSM. Since project
-identity review is cohort-specific, pass `--identity-review <review.json>`
-only after reviewing the new queue. Without it, all potential duplicate edges
-stay pending. `--quality-snapshot <directory>` replays a previously frozen
-quality cohort without reading the live crawler outputs again.
-Pass `--project-candidates <frozen-candidates.json>` when rebuilding a later
-cohort, so new listings receive only project IDs evidenced by that cohort's
-saved HTML. The offline discovery command supports `--raw-records <raw.json>`
-to restrict scanning to the frozen listing snapshots.
-While the crawler is running, its checkpoint may contain more parsed records
-than the aggregate raw JSON (which is written at a later phase). The quality
-freezer uses checkpoint records when they are newer, verifies their listing IDs
-against parser-success IDs, and records this provenance in its report. It does
-not mistake a newer checkpoint plus stale aggregate raw file for a new cohort.
+| Đầu vào CLI | Vai trò |
+| --- | --- |
+| `--raw` | Frozen listing revisions và tham chiếu HTML nguồn. |
+| `--quality-listing`, `--quality-observation` | Quyết định chất lượng/ngữ nghĩa và observation từ đúng raw cohort. |
+| `--project-candidates` | Project ID/href có evidence từ listing của cohort đó. |
+| `--project-records` | Replay hồ sơ dự án đã chọn, có parser version và field evidence. |
+| `--identity-review` | Quyết định cạnh định danh, đúng listing/raw của cohort. |
+| `--geo-cache` | Cache điểm có OSM snapshot/schema và tọa độ đã gate. |
+| `--timestamp-evidence` | Bằng chứng thời gian từng listing, path/hash HTML và nguồn metadata độc lập. |
+| `--output-dir` | Thư mục đầu ra riêng cho lượt candidate/release. |
+
+Không chọn input theo mtime hoặc checkpoint đang thay đổi. Nếu sửa parser/quality, phải tạo lại quality từ frozen raw đã chọn trước khi build AVM; chỉ thay replay dự án không áp các sửa quality mới.
+
+## Đường chạy
+
+`scripts/build_batdongsan_national_avm_dataset.py` là CLI mỏng gọi `build_dataset`. Ví dụ tham số; các placeholder phải thay bằng artifact được chốt trong A1:
 
 ```powershell
-.\.venv\Scripts\python.exe scripts/build_batdongsan_national_avm_dataset.py
+python scripts/build_batdongsan_national_avm_dataset.py `
+  --raw <frozen_raw.json> `
+  --quality-listing <quality_listing.json> `
+  --quality-observation <quality_observation.json> `
+  --project-candidates <project_candidates.json> `
+  --project-records <project_replay.json> `
+  --identity-review <identity_review.json> `
+  --geo-cache <geo_point_cache.sqlite> `
+  --timestamp-evidence <timestamp_evidence.json> `
+  --output-dir <candidate_output_root>
 ```
 
-The command produces `data/processed/national_avm/batdongsan-national-avm-v1.6-*/`
-with `frozen_raw.json`, `manifest.json`, `report.json`,
-`modeling_dataset.json`, `clean.json`, `proxy.json`, `quarantine.json`,
-`project_alias_registry.json`, and `identity_review_queue.json`. It uses no
-network access. Repeating the command with identical frozen inputs returns the
-same version; a changed quality, project, or review input creates a new version.
+Các default của CLI gồm artifact cũ; ví dụ gọi script không tham số không đủ để tái lập bản hiện hành. `scripts/build_batdongsan_avm_pipeline.py` điều phối quality/project/GEO và có đường output national AVM cố định. `scripts/run_frozen_batdongsan_pipeline.py` xác minh manifest frozen rồi điều phối replay; cần kiểm tra đường output trước khi dùng cho candidate riêng. Chi tiết chuẩn bị nằm ở A1 trong PLAN.
 
-The earlier 2,967-listing build has 3,011 observations. Its
-eligibility is 1,934 Clean, 373 Proxy, and 704 Quarantine. The city breakdown
-is in `report.json`. Explicit listing project hrefs link 2,873 observations to
-618 source project IDs. Project metadata is joined where a project detail
-snapshot exists; those facts are source claims and current-only. An alias is
-attached to a source ID only through an explicit href. Same-name projects are
-never silently merged. Registry rows retain city, district and ward candidates
-and flag location conflicts.
+## Output và tính bất biến
 
-A later frozen quality snapshot (`snapshot-0fc71672f48d`) contains 6,895
-listings and 6,940 observations. Its canonical dataset
-(`batdongsan-national-avm-v1.3-dfd427e61942`) has 4,270 Clean, 699 Proxy,
-and 1,971 Quarantine observations. It has 200 identity candidate edges
-covering 277 listing IDs, all awaiting cohort-specific review. The quality
-builder replayed 50 sampled raw pages deterministically. These figures are
-snapshot-specific, not a final nationwide census; the listing crawl continues.
+Build xuất thư mục có version/fingerprint, gồm `frozen_raw.json`, `manifest.json`, `report.json`, `modeling_dataset.json`, `clean.json`, `proxy.json`, `quarantine.json`, `project_alias_registry.json` và `identity_review_queue.json`. Manifest/report ghi inputs, hashes, grain/count, chất lượng và phiên bản.
 
-The newer `snapshot-a114561ad0b6` uses 7,711 listing revisions from the
-crawler checkpoint (the aggregate raw JSON was still at 6,899 rows). Parser
-replay was deterministic for 50/50 sampled pages. Its final reviewed build
-(`batdongsan-national-avm-v1.6-604117b75f25`) has 7,761 observations:
-4,819 Clean, 733 Proxy and 2,209 Quarantine. Project links were extracted
-from exactly these 7,711 frozen HTML snapshots: 7,534 observations have an
-explicit source project ID, 850 source project IDs occur, and 3,641
-observations join available project detail records. GEO v4 cache covers all
-7,320 observations with a quality-approved coordinate. The remaining 441
-coordinates are not silently enriched. Of 229 identity candidate edges, 43
-were reviewed (including eight earlier decisions whose raw records were
-identical in this cohort); 186 edges remain pending and 299 listing IDs are
-excluded for `PENDING` or `POSSIBLE` identity. Acquisition
-timestamps are trusted on 7,233 observations and provisional mtime on 528.
-It can be reproduced without touching the live crawler:
+Không ghi đè raw/checkpoint của crawler. Đầu vào thay đổi phải tạo phiên bản khác; tái lập so hash nội dung chuẩn hóa và phân biệt metadata thời gian chạy. Dataset giữ cả proxy/quarantine để audit và nghiên cứu coverage; cohort train được tạo riêng từ policy.
 
-```powershell
-.\.venv\Scripts\python.exe scripts/build_batdongsan_avm_pipeline.py `
-  --quality-snapshot data/quality/national_quality/snapshot-a114561ad0b6 `
-  --identity-review data/quality/batdongsan_identity_manual_review_7711.json `
-  --with-geo
-```
+## Project và identity
 
-This command discovers links only from frozen listing HTML, computes any
-missing GEO points, then rebuilds canonical rows with a fingerprint of the
-relevant GEO cache entries. It also writes EDA and review gates under
-`data/quality/release_readiness/<version>/`: `readiness.json`,
-`identity_review_packet.json`, `project_conflict_review.json` and
-`timestamp_review.json`. Final temporal training remains blocked by 528
-provisional timestamps and unresolved identity. All 47 project-location flags
-are the Bình Dương / TP.HCM administrative-vintage pair, left for review rather
-than auto-resolved. The administrative change is documented by the
-[government portal](https://tphcm.chinhphu.vn/dien-luc-tphcm-thong-tin-ve-dich-vu-cung-cap-dien-sau-khi-sap-nhap-101250626114549495.htm).
+Project ID lấy từ href/ID tường minh; tên giống nhau không tự merge. Registry giữ alias, location candidates và conflict. Metadata đã parse vẫn là claim nguồn; join không biến nó thành feature lịch sử đã xác minh.
 
-Identity blocking uses explicit project ID, area rounded to 0.1 m², and
-bedrooms. A title-token Jaccard score at least 0.45 creates a review edge.
-Score at least 0.85 with matching non-null tower and floor creates a stronger
-`MATCH_CANDIDATE`, still requiring review. Price is not a merge key. The
-earlier 2,967-listing cohort produced 43 edges. Eight were manually inspected in
-`data/quality/batdongsan_identity_manual_review_v1.json`: six exact-advert
-reposts were grouped for leakage control, two remain `POSSIBLE`. All other
-edges remain pending and their Clean observations are moved to Proxy for model
-eligibility. `property_cluster_id` for a singleton is provisional; a reviewed
-group has confidence 0.9. A reviewed repost group is not legal proof of a
-unique apartment.
+Identity candidate dùng project/area/bedrooms và text/tower/floor để đưa vào review; giá không là khóa merge. `MATCH`, `DISTINCT`, `POSSIBLE` và pending phải có quyết định/phiên bản. `property_cluster_id` của singleton hoặc nhóm review vẫn có giới hạn chứng cứ. Các listing POSSIBLE/pending không được vào cohort supervised.
 
-GEO joins require a valid coordinate and a cached point keyed to `geo-v4`.
-In that earlier build the cache covered 226 observations; other valid points carried
-`cache_or_enrichment_pending`. Run the offline GEO job to fill missing points
-from the local OSM extract and write a separately versioned enriched dataset:
+## Tọa độ, GEO và thời gian
 
-```powershell
-.\.venv\Scripts\python.exe scripts/enrich_batdongsan_national_geo.py `
-  --input data/processed/national_avm/<version>/modeling_dataset.json
-```
+GEO chỉ nhận tọa độ tin qua gate hoặc điểm bản đồ dự án có hash/evidence, explicit join, city phù hợp và không tái dùng chéo city. Điểm dự án là đại diện project, giữ provenance/proxy; không tự biến tọa độ listing gốc thành valid. Cache theo point/OSM/schema, không theo project name hay giá.
 
-GEO features and project facts are current-map/source observations. They are
-not included in historical model features until availability timing is
-established. The GEO job can be smoke-tested with `--max-points 2`; its report
-records the number actually computed and covered by cache. Full runs commit
-cache results every 50 points by default (`--chunk-size`), so an interrupted
-run can resume without recomputing committed points. A bounded smoke run is
-partial coverage, not a completed GEO enrichment.
+`observed_at` từ crawler khi có chứng cứ; fallback snapshot mtime là provisional. CLI `--observed-at` đã deprecated và bị từ chối cho national dataset, không dùng một ngày chung để bù mọi listing. Temporal cần thời gian đáng tin; baseline snapshot lưu ngày truy vết nhưng không dùng ngày làm feature/split.
 
-The modeling dataset has the workbench schema. Its `observed_at` comes from
-the crawler's `crawl_time` when present, otherwise snapshot file mtime unless
-an operator supplies a timestamp. mtime is provisional, so the model runner
-rejects temporal training if provisional rows remain. For a diagnostic-only
-smoke test, select one city and explicitly exclude provisional timestamps:
+Project/GEO facts chưa chứng minh available_at thuộc scenario nguồn hiện tại; không đưa vào backtest lịch sử. Hợp đồng feature tại [model_feature_contract.md](model_feature_contract.md), GEO tại [geo_v1_contract.md](geo_v1_contract.md).
 
-```powershell
-.\.venv\Scripts\python.exe scripts/run_offline_avm_experiment.py `
-  --input data/processed/national_avm/<version>/modeling_dataset.json --eda-only
-.\.venv\Scripts\python.exe scripts/run_offline_avm_experiment.py `
-  --input data/processed/national_avm/<version>/modeling_dataset.json `
-  --city Hanoi --trusted-time-only `
-  --models B0_global_median_unit_price B1_district_median_unit_price B2_ridge_log_price
-.\.venv\Scripts\python.exe scripts/validate_avm_fixture.py
-```
+## Kiểm toán và baseline
 
-The fixture report tests baseline comparison, chronological cluster-disjoint
-split, district ablation and unseen-project/city fallback. It is synthetic and
-does not measure real AVM accuracy. Real temporal validation requires trusted
-fetch timestamps, reviewed identity edges, and sufficient crawl history.
+Chạy `scripts/audit_batdongsan_unified.py --dataset-dir <dataset_dir> --output <audit.json>` cho đối soát integration; chạy lại audit giá/diện tích đúng manifest sau mọi rebuild. Row counts/IDs/hash phải đối soát, không mất observation âm thầm.
 
-Project collection can resume separately:
+Cohort chính sách duy nhất ở [snapshot_modeling_cohort.md](snapshot_modeling_cohort.md). Workbench temporal cũ tại [offline_modeling_workbench.md](offline_modeling_workbench.md) chỉ dùng để tái lập đúng thí nghiệm đó. Kết quả nguồn/model lịch sử nằm trong [EDA snapshot](../research/avm_snapshot_eda.md); không dùng ví dụ cohort cũ làm trạng thái hiện hành.
 
-```powershell
-.\.venv\Scripts\python.exe scripts/run_batdongsan_project_batches.py --live
-```
-
-The controller caps each batch at 20 details with 8-second delay. It checks
-checkpoint progress, quarantines an `INVALID` URL from later batches, and
-stops on challenge, fetch error, classifier error or no progress. An invalid
-project remains in the review count; it is not silently considered collected.
-Do not resume after a `BLOCKED` stop without examining the checkpoint and
-source-access policy. As of 2026-09-22, 109 project details were successful,
-21 attempts were classified `INVALID`, and two attempts were `BLOCKED`; collection
-stopped at that gate.
+Live project collection là luồng riêng theo [ingestion dự án](batdongsan_project_ingestion.md) và [source-access policy](../research/source_access_batdongsan.md), không phải bước ngầm trong build offline.

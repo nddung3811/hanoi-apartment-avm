@@ -1,0 +1,97 @@
+schema_version = "avm.autonomous-research.round2-single-feature-protocol.v2"
+experiment_id = "R2-C1-relative-donor-iqr-v2"
+status = "PROPOSED_PREFIT_REVIEW_REQUIRED"
+anchor_id = "corrected_t00_20261010"
+target_scope = "train-only GroupKFold OOF; validation/test labels unopened"
+base_feature_count = 34
+candidate_feature_count = 35
+
+[source_cache]
+path = "reports/avm/autonomous_research_round2/run_20261012/branch_C/c1_relative_donor_iqr/source_cache_v2/t00_control_train_covariates.jsonl"
+sha256 = "9c1669b378742ddeb076995da5067ea36a72614d7e16471e0ed8dcd4b68868d8"
+manifest_path = "reports/avm/autonomous_research_round2/run_20261012/branch_C/c1_relative_donor_iqr/source_cache_v2/cache_manifest.json"
+manifest_sha256 = "1fa82606d5a224ae988045b0d2124668fbf0f9bace2c66407bfe79f587b35138"
+loader = "avm.diagnostics.phase2d_data.load_phase2d_covariates"
+adapter = "avm.modeling.features.contracts.adapt_corrected_t00_rows"
+train_ids_sha256 = "ef5d6ac912c3f6d51d57bfd72c9fd94a712859404efbdcf734373131250fd7a3"
+query_val_test_targets_opened = false
+
+[superseded_attempt]
+attempt = "preflight_attempt_003"
+failure_record_path = "reports/avm/autonomous_research_round2/run_20261012/branch_C/c1_relative_donor_iqr/preflight_attempt_003/failure_record.json"
+failure_record_sha256 = "af9c73153a180daac2400620eef3cfe6141927a030bb5502a401fbb11b69e8bf"
+classification = "wrong R1 house-candidate covariate cache selected without documented T00 control projection"
+candidate_fits = 0
+
+[r2_0_validation]
+path = "reports/avm/autonomous_research_round2/run_20261012/r2_0/r2_0_current_source_validation_v4.json"
+sha256 = "e1a6b1ff80a5f9d91b691b22a791d7341507755274866920cfec6764d5157f8e"
+
+[feature]
+name = "relative_donor_iqr"
+kind = "numeric"
+formula = "(q75_ppsqm - q25_ppsqm) / median_ppsqm"
+quantile_method = "linear"
+quantile_implementation = "numpy.quantile"
+selected_cell_only = true
+new_fallbacks = false
+new_support_thresholds = false
+
+[nested_scope]
+outer_fold_count = 5
+outer_fold_seed = 42
+outer_group = "property_cluster_id"
+inner_fold_count = 5
+inner_fold_seed = 42
+inner_group = "property_cluster_id"
+inner_assignment = "avm.modeling.reference_features.build_oof_features frozen assignment"
+representative_policy = "lexicographically smallest non-empty (source_listing_id, observation_id) per property cluster"
+reference_policy = "same selected project -> city_district -> city -> global fallback, smoothing_strength=0.0"
+training_query_cluster_excluded = true
+outer_query_donors_from_outer_fit_only = true
+query_targets_removed_before_reference_transform = true
+
+[edge_policy]
+support_one_iqr_zero_is_valid = true
+empty_selected_pool = "FAIL_CLOSED_BEFORE_MODEL_FIT"
+nonpositive_or_nonfinite_median = "FAIL_CLOSED_BEFORE_MODEL_FIT"
+nonfinite_quantile_or_feature = "FAIL_CLOSED_BEFORE_MODEL_FIT"
+imputation_or_clipping_added = false
+
+[model]
+base_contract = "corrected T00"
+same_34_base_logical_inputs = true
+additional_feature_count = 1
+preprocessing = "same T00 fit-scoped median imputation, all-feature missing indicator, StandardScaler, district passthrough, categorical UNKNOWN imputation and OneHotEncoder"
+model = "same pinned T00 LightGBM configuration"
+target_transform = "log asking_price_vnd; exp prediction with existing finite/positive guard"
+tuning_or_selection = false
+
+[evaluation]
+control_oof_path = "reports/avm/phase2_research_basis/run_20261011/oof/oof_predictions.jsonl"
+control_oof_sha256 = "b50f7938a2405f3396d5169516528f11576e75f563fa678399a1a35940ea4a58"
+donor_rows_path = "reports/avm/phase2_research_basis/run_20261011/2b_reference/oof_donor_reliability.jsonl"
+donor_rows_sha256 = "85afe3e09486da20e26fa6b2aed5f17accc1de7e5f64087bf4e1c6521297e1dd"
+fold_audit_path = "reports/avm/phase2_research_basis/run_20261011/oof/fold_audit.json"
+fold_audit_sha256 = "82f659009a1b62f6cc20cd9a655c287ccbb564c00ec2b73d7232af6900edba0e"
+paired_resamples = 2000
+paired_cluster = "property_cluster_id"
+paired_seed = 42
+metrics_owner = "independent R2 paired analyzer"
+
+[research_rationale]
+authoritative_path = "reports/avm/autonomous_research_round2/run_20261012/planning/c1_relative_donor_iqr_rationale_v3.json"
+authoritative_sha256 = "e5facfd673117940ac45e27b2d6316c74ed442453323bbc595805ee4f3392f85"
+relative_iqr_correlation_path = "reports/avm/autonomous_research_round2/run_20261012/planning/relative_donor_iqr_correlation_v1.json"
+relative_iqr_correlation_sha256 = "2bb19b9bb6d46f4b057be72b15ab4efc0edba61990290a64bfbdd5fa863e4ee0"
+metric_definition_note = "Prior Phase2B raw donor-IQR correlations are not the same scalar as this relative-IQR feature."
+
+[gates]
+pre_fit_snapshot_required = true
+preflight_fit_count_must_be = 0
+full_pytest_must_pass_after_final_runner_code = true
+new_r2_code_full_ruff_must_pass = true
+source_and_input_hashes_rechecked_before_every_estimator_fit = true
+independent_reviewer_pass_required = true
+root_pass_required = true
+query_validation_test_labels_must_remain_unopened = true

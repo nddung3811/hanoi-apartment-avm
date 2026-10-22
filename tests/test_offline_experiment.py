@@ -15,7 +15,12 @@ from avm.modeling.offline_experiment import (
     run_offline_experiment,
     temporal_cluster_split,
 )
-from scripts.run_offline_avm_experiment import main
+from scripts.run_offline_avm_experiment import TRUSTED_TIME_PROVENANCE, main
+
+
+def test_runner_trusted_time_sources_include_verified_evidence() -> None:
+    assert "crawler_acquisition_time" in TRUSTED_TIME_PROVENANCE
+    assert "verified_listing_acquisition_evidence" in TRUSTED_TIME_PROVENANCE
 
 
 def _rows(count: int = 40) -> tuple[ExperimentRow, ...]:

@@ -1,0 +1,324 @@
+from __future__ import annotations
+
+import hashlib
+import importlib.util
+import json
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+MODULE_PATH = ROOT / "scripts/evaluate_avm_scope10216_stage1_adapter_v7.py"
+SPEC = importlib.util.spec_from_file_location("stage1_adapter_v7", MODULE_PATH)
+assert SPEC is not None and SPEC.loader is not None
+adapter = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(adapter)
+
+
+def _row(
+    obs: str,
+    *,
+    flags: list[str] | None = None,
+    confirmation: bool = False,
+    history: list[dict] | None = None,
+) -> dict:
+    return {
+        "observation_id": obs,
+        "source_listing_id": f"listing-{obs}",
+        "flag_count": len(flags or []),
+        "flag_ids": flags or [],
+        "source_confirmation_needed": confirmation,
+        "applied_correction_history": history or [],
+        "verdict": None,
+    }
+
+
+def test_adapt_ledger_distinguishes_no_warning_supported_and_unresolved():
+    proof = {
+        "exact113": {
+            "supported": {
+                "verdict": "SOURCE_SUPPORTED",
+                "source_listing_id": "listing-supported",
+            }
+        },
+    }
+    rows, queue, counts = adapter.adapt_ledger(
+        [
+            _row("clean"),
+            _row("supported", flags=["PRICE_SOURCE_SCOPE_REVIEW"], confirmation=True),
+            _row(
+                "unresolved", flags=["PRICE_NUMERIC_OR_UNIT_INVALID"], confirmation=True
+            ),
+        ],
+        proof,
+    )
+
+    assert [row["verdict"] for row in rows] == [
+        "NO_ACTIONABLE_WARNING",
+        "SOURCE_SUPPORTED",
+        "UNRESOLVED",
+    ]
+    assert rows[0]["screening_verdict"] is None
+    assert [row["observation_id"] for row in queue] == ["unresolved"]
+    assert counts == {
+        "NO_ACTIONABLE_WARNING": 1,
+        "SOURCE_SUPPORTED": 1,
+        "UNRESOLVED": 1,
+    }
+
+
+def test_target_correction_reuse_requires_applied_history_and_matching_listing():
+    proof = {
+        "exact113": {
+            "corrected": {
+                "verdict": "CONFIRMED_TARGET_ERROR",
+                "source_listing_id": "listing-corrected",
+                "source_snapshot_path": "snapshot.html",
+                "source_snapshot_sha256": "a" * 64,
+                "old_target_vnd": 200,
+                "new_target_vnd": 285,
+                "old_area_m2": 52,
+                "new_area_m2": 52,
+            }
+        }
+    }
+    row = _row(
+        "corrected",
+        history=[
+            {
+                "status": "APPLIED",
+                "verdict": "CONFIRMED_TARGET_ERROR",
+                "source_listing_id": "listing-corrected",
+                "source_snapshot_path": "snapshot.html",
+                "source_snapshot_sha256": "a" * 64,
+            }
+        ],
+    )
+    row.update(
+        {
+            "source_asking_price_vnd": 200,
+            "current_asking_price_vnd": 285,
+            "source_area_m2": 52,
+            "current_area_m2": 52,
+        }
+    )
+    ledger, queue, counts = adapter.adapt_ledger([row], proof)
+    assert ledger[0]["verdict"] == "SOURCE_CORRECTED"
+    assert not queue
+    assert counts == {"SOURCE_CORRECTED": 1}
+
+    mismatched = _row("corrected", history=row["applied_correction_history"])
+    mismatched["source_listing_id"] = "other-listing"
+    ledger, queue, _ = adapter.adapt_ledger([mismatched], proof)
+    assert ledger[0]["verdict"] == "UNRESOLVED"
+    assert queue[0]["verdict_basis"] == "REUSED_SOURCE_EVIDENCE_LISTING_ID_MISMATCH"
+
+    proposed = _row(
+        "corrected",
+        history=[
+            {
+                **row["applied_correction_history"][0],
+                "status": "PROPOSED_NOT_APPLIED",
+            }
+        ],
+    )
+    ledger, queue, _ = adapter.adapt_ledger([proposed], proof)
+    assert ledger[0]["verdict"] == "UNRESOLVED"
+    assert queue[0]["verdict_basis"] == (
+        "PINNED_SOURCE_ERROR_WITHOUT_APPLIED_CORRECTION_PROOF"
+    )
+
+    wrong_new_target = _row("corrected", history=row["applied_correction_history"])
+    wrong_new_target.update(
+        {
+            "source_asking_price_vnd": 200,
+            "current_asking_price_vnd": 284,
+            "source_area_m2": 52,
+            "current_area_m2": 52,
+        }
+    )
+    ledger, queue, _ = adapter.adapt_ledger([wrong_new_target], proof)
+    assert ledger[0]["verdict"] == "UNRESOLVED"
+    assert queue[0]["verdict_basis"] == (
+        "PINNED_SOURCE_ERROR_WITHOUT_APPLIED_CORRECTION_PROOF"
+    )
+
+
+def test_reused_proof_conflict_fails_closed_and_old_action_is_not_a_proof():
+    proofs = {
+        "exact113": {"same": {"verdict": "SOURCE_SUPPORTED"}},
+        "manual26": {"same": {"verdict": "OUT_OF_SCOPE"}},
+    }
+    try:
+        adapter._merge_proofs(proofs)
+    except ValueError as exc:
+        assert "conflicting_reused_source_verdicts" in str(exc)
+    else:
+        raise AssertionError("conflicting pinned evidence must fail closed")
+
+    # Legacy actions are never ingested as evidence: only the named reviewed
+    # proof collections can supply a source verdict.
+    row = _row("legacy", flags=["PRICE_SOURCE_SCOPE_REVIEW"], confirmation=True)
+    ledger, queue, _ = adapter.adapt_ledger([row], {"exact113": {}})
+    assert ledger[0]["verdict"] == "UNRESOLVED"
+    assert queue == ledger
+
+
+def test_review_projection_reads_only_allowed_projection_and_checks_hash(
+    tmp_path: Path,
+):
+    path = tmp_path / "proof.jsonl"
+    rows = [
+        {
+            "observation_id": "a",
+            "source_listing_id": "l-a",
+            "verdict": "SOURCE_SUPPORTED",
+            "source_quote": "not projected",
+        },
+        {
+            "observation_id": "b",
+            "source_listing_id": "l-b",
+            "verdict": "UNRESOLVED",
+            "target_value": 1,
+        },
+    ]
+    path.write_text("".join(json.dumps(row) + "\n" for row in rows), encoding="utf-8")
+    digest = hashlib.sha256(path.read_bytes()).hexdigest()
+    projection = adapter._read_review_projection(
+        path,
+        digest,
+        2,
+        {"SOURCE_SUPPORTED": 1, "UNRESOLVED": 1},
+    )
+    assert projection == {
+        "a": {"verdict": "SOURCE_SUPPORTED", "source_listing_id": "l-a"},
+        "b": {"verdict": "UNRESOLVED", "source_listing_id": "l-b"},
+    }
+    try:
+        adapter._read_review_projection(
+            path, "0" * 64, 2, {"SOURCE_SUPPORTED": 1, "UNRESOLVED": 1}
+        )
+    except ValueError as exc:
+        assert "source_evidence_pin_mismatch" in str(exc)
+    else:
+        raise AssertionError("wrong source evidence hash must fail closed")
+
+
+def test_validation_baseline_review_requires_identity_and_target_free_checks():
+    review = {
+        "schema_version": adapter.BASELINE_OUTPUT_REVIEW_PIN["schema_version"],
+        "status": adapter.BASELINE_OUTPUT_REVIEW_PIN["status"],
+        "outputs": {
+            "packet": {"sha256": adapter.BASELINE_PACKET_SHA256, "rows": 949},
+            "reader_receipt": {"sha256": adapter.BASELINE_READER_RECEIPT_SHA256},
+        },
+        "identity_and_partition_checks": {
+            "packet_record_count": 949,
+            "duplicate_observation_ids": 0,
+            "unexpected_or_nonvalidation_ids": 0,
+        },
+        "field_and_protection_checks": {
+            "reader_receipt_test_targets_decoded": 0,
+            "reader_receipt_test_baseline_rows": 0,
+            "protected_or_outside_scope_decode_count": 0,
+        },
+        "review_limits": {
+            "target_values_read_or_inspected": False,
+            "target_values_displayed_or_summarized": False,
+        },
+    }
+    adapter.validate_baseline_output_review(
+        review,
+        packet_sha256=adapter.BASELINE_PACKET_SHA256,
+        reader_receipt_sha256=adapter.BASELINE_READER_RECEIPT_SHA256,
+    )
+    review["identity_and_partition_checks"]["duplicate_observation_ids"] = 1
+    try:
+        adapter.validate_baseline_output_review(
+            review,
+            packet_sha256=adapter.BASELINE_PACKET_SHA256,
+            reader_receipt_sha256=adapter.BASELINE_READER_RECEIPT_SHA256,
+        )
+    except ValueError as exc:
+        assert "validation_baseline_output_review_not_pass" in str(exc)
+    else:
+        raise AssertionError("baseline identity failure must fail closed")
+
+
+def test_evaluator_call_binds_rule_freeze_without_forwarding_duplicate_kwarg(
+    monkeypatch, tmp_path: Path
+):
+    received = {}
+
+    def fake_run(**kwargs):
+        received.update(kwargs)
+        return {"status": "synthetic"}
+
+    monkeypatch.setattr(adapter.frozen_evaluator, "run", fake_run)
+    freeze = tmp_path / "freeze.json"
+    output = tmp_path / "out"
+    result = adapter._call_frozen_evaluator(
+        {"rule_freeze": freeze, "target_packet": tmp_path / "target.jsonl"},
+        rule_freeze=freeze,
+        out_dir=output,
+    )
+    assert result == {"status": "synthetic"}
+    assert received == {
+        "rule_freeze": adapter.ROOT / adapter.BASE_PREDICATE_RULESET,
+        "target_packet": tmp_path / "target.jsonl",
+        "out_dir": output,
+    }
+
+
+def test_evaluator_call_fails_closed_if_base_manifest_hash_changes(
+    monkeypatch, tmp_path
+):
+    monkeypatch.setattr(adapter, "sha", lambda _path: "0" * 64)
+    with pytest.raises(ValueError, match="base_predicate_ruleset_pin_mismatch"):
+        adapter._call_frozen_evaluator(
+            {"rule_freeze": tmp_path / "composite.json"},
+            rule_freeze=tmp_path / "composite.json",
+            out_dir=tmp_path / "out",
+        )
+    assert len(adapter.cli_input_names()) == len(set(adapter.cli_input_names()))
+
+
+def test_adapter_failure_path_is_non_destructive_and_append_only():
+    source = MODULE_PATH.read_text(encoding="utf-8")
+    assert "shutil.rmtree" not in source
+    assert "Failed attempts remain append-only" in source
+
+
+def test_correction_proposal_projection_skips_source_quotes(
+    tmp_path: Path, monkeypatch
+):
+    path = tmp_path / "corrections.jsonl"
+    rows = []
+    for index in range(4):
+        rows.append(
+            {
+                "observation_id": f"obs-{index}",
+                "source_listing_id": f"listing-{index}",
+                "source_snapshot_path": f"snapshot-{index}.html",
+                "source_snapshot_sha256": "a" * 64,
+                "old_pair": {"asking_price_vnd": 200, "area_m2": 52},
+                "proposed_new_pair": {"asking_price_vnd": 285, "area_m2": 52},
+                "verdict": "CONFIRMED_TARGET_ERROR",
+                "applied": False,
+                "source_evidence": {"quote": "must not be projected"},
+            }
+        )
+    path.write_text("".join(json.dumps(row) + "\n" for row in rows), encoding="utf-8")
+    digest = hashlib.sha256(path.read_bytes()).hexdigest()
+    monkeypatch.setattr(adapter, "EXACT113_CORRECTIONS_SHA256", digest)
+    projected = adapter._read_correction_proposals(path)
+    assert len(projected) == 4
+    assert projected["obs-0"] == {
+        "source_listing_id": "listing-0",
+        "source_snapshot_path": "snapshot-0.html",
+        "source_snapshot_sha256": "a" * 64,
+        "old_target_vnd": 200,
+        "new_target_vnd": 285,
+        "old_area_m2": 52,
+        "new_area_m2": 52,
+    }
