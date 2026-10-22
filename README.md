@@ -16,7 +16,7 @@ An offline automated valuation pipeline for Vietnamese apartment asking prices. 
 | Test median absolute percentage error | 5.94% |
 | Test MAE, total asking price | VND 504.35 million |
 
-Test and training records share no listing IDs or property clusters in the reported partition. The test partition was used in earlier work, so the numbers describe that partition. A new out-of-time evaluation is pending. [Evaluation details](docs/CURRENT_STATUS.md#nghiên-cứu-dùng-cho-slide) · [Pipeline architecture](docs/architecture/repo_architecture.md)
+The reported holdout groups observations by property. Train and test share neither listing IDs nor property clusters. The model estimates advertised asking prices from an offline dataset. The test partition was used in earlier work, so the numbers describe that partition. A new out-of-time evaluation is pending. [Evaluation details](docs/CURRENT_STATUS.md#nghiên-cứu-dùng-cho-slide) · [Pipeline architecture](docs/architecture/repo_architecture.md)
 
 ### Quick checks
 
