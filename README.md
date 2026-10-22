@@ -2,6 +2,31 @@
 
 Dự án cá nhân của Nguyễn Duy Dũng: thu thập tin rao căn hộ, chuẩn hóa giá–diện tích, nối thông tin dự án và bản đồ OpenStreetMap, kiểm soát chất lượng và dự đoán giá chào bán.
 
+[Evaluation](docs/CURRENT_STATUS.md) · [Architecture](docs/architecture/repo_architecture.md) · [Quick checks](#quick-checks)
+
+## Project overview
+
+An offline automated valuation pipeline for Vietnamese apartment asking prices. It turns listing snapshots into apartment-level observations, enriches them with project and OpenStreetMap features, groups possible reposts of the same property, and trains an ExtraTrees model on log price per square meter.
+
+| Reported evaluation | Result |
+| --- | ---: |
+| Training records | 7,842 |
+| Test records | 1,229 |
+| Test MAPE | 8.74% |
+| Test median absolute percentage error | 5.94% |
+| Test MAE, total asking price | VND 504.35 million |
+
+Test and training records share no listing IDs or property clusters in the reported partition. The test partition was used in earlier work, so the numbers describe that partition. A new out-of-time evaluation is pending. [Evaluation details](docs/CURRENT_STATUS.md#nghiên-cứu-dùng-cho-slide) · [Pipeline architecture](docs/architecture/repo_architecture.md)
+
+### Quick checks
+
+Run the baseline and leakage tests from the repository root:
+
+```bash
+uv run --extra dev --extra ml-boost python -m pytest tests/test_baselines.py tests/test_avm_eda_leakage.py -q
+```
+
+
 ## Xem kết quả
 
 - [Slide hiện hành](output/slides/NguyenDuyDung_AVM_mentor_review_v13.pptx).
