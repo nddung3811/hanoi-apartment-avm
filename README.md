@@ -6,6 +6,8 @@ Dự án cá nhân của Nguyễn Duy Dũng: thu thập tin rao căn hộ, chu�
 
 [Đánh giá lại ExtraTrees/U1](docs/research/u1_grouped_resplit_review.md) giữ đúng 39 trường logic và cohort 9.071 observations, với split nhóm định danh 70/15/15 cố định. Test mới đạt **MAPE 9,63%, MdAPE 6,25%, MAE 723,6 triệu VND**. Báo cáo đối chiếu đầy đủ với kết quả lịch sử trong bảng bên dưới và mô tả giới hạn của việc đổi phân hoạch.
 
+[Chẩn đoán MAE và tuning validation](docs/research/u1_mae_diagnostics_and_validation_tuning.md) phân rã ảnh hưởng của nhóm giá cao và so sánh tám cấu hình trên cùng manifest. Cấu hình U1 gốc vẫn đạt MAE validation thấp nhất trong lưới đã thử.
+
 ## Project overview
 
 An offline automated valuation pipeline for Vietnamese apartment asking prices. It turns listing snapshots into apartment-level observations, enriches them with project and OpenStreetMap features, groups possible reposts of the same property, and trains an ExtraTrees model on log price per square meter.
