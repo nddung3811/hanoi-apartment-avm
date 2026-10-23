@@ -10,6 +10,7 @@ from avm.modeling import model_adapters, offline_experiment
 from avm.modeling.offline_experiment import (
     ExperimentRow,
     eda_report,
+    freeze_split_manifest,
     load_experiment_rows,
     prepare_model_rows,
     run_offline_experiment,
@@ -43,6 +44,70 @@ def _rows(count: int = 40) -> tuple[ExperimentRow, ...]:
         )
         for index in range(count)
     )
+
+
+def test_fixed_manifest_is_order_independent_and_reused_before_training(monkeypatch):
+    rows = _rows()
+    manifest = freeze_split_manifest(rows, validation_share=0.2, test_share=0.2)
+    assert manifest == freeze_split_manifest(
+        tuple(reversed(rows)), validation_share=0.2, test_share=0.2
+    )
+    report, artifact = run_offline_experiment(
+        rows, models=("B0_global_median_unit_price",),
+        validation_share=0.2, test_share=0.2, split_manifest=manifest,
+    )
+    assert report["split_manifest_reused"] is True
+    assert report["split_sizes"] == {"train": 24, "validation": 8, "test": 8}
+    assert artifact == manifest
+    def forbid_training(*args, **kwargs):
+        raise AssertionError("Training must follow manifest validation")
+    monkeypatch.setattr(offline_experiment, "_predict_named", forbid_training)
+    changed = (replace(rows[0], asking_price_vnd=1_000_000_000), *rows[1:])
+    with pytest.raises(ValueError, match="manifest"):
+        run_offline_experiment(
+            changed, models=("B0_global_median_unit_price",),
+            validation_share=0.2, test_share=0.2, split_manifest=manifest,
+        )
+
+
+def test_manifest_keeps_property_clusters_out_of_earlier_partitions():
+    rows = list(_rows())
+    rows[-1] = replace(rows[-1], property_cluster_id=rows[0].property_cluster_id)
+    manifest = freeze_split_manifest(tuple(rows))
+    assert manifest["purged_train_rows"] == 1
+    assert rows[0].observation_id not in manifest["train_ids"]
+    assert rows[-1].observation_id in manifest["test_ids"]
+
+
+def test_prepare_model_rows_rejects_duplicate_observation_ids():
+    rows = _rows()
+    with pytest.raises(ValueError, match="unique"):
+        prepare_model_rows((*rows, rows[0]))
+
+
+def test_cli_freezes_without_training_and_reuses_manifest(tmp_path, monkeypatch):
+    data = tmp_path / "observations.json"
+    data.write_text(json.dumps([asdict(row) for row in _rows()], default=str))
+    manifest_path = tmp_path / "split.json"
+    argv = [
+        "run_offline_avm_experiment", "--input", str(data),
+        "--split-manifest", str(manifest_path),
+    ]
+    monkeypatch.setattr(sys, "argv", [*argv, "--freeze-only"])
+    assert main() == 0
+    original = manifest_path.read_bytes()
+    with pytest.raises(FileExistsError):
+        main()
+    monkeypatch.setattr(sys, "argv", [
+        *argv, "--models", "B0_global_median_unit_price",
+        "--reports-dir", str(tmp_path / "reports"),
+    ])
+    assert main() == 0
+    assert manifest_path.read_bytes() == original
+    report_path = next((tmp_path / "reports").glob("*_experiment.json"))
+    report = json.loads(report_path.read_text())
+    assert report["split_manifest_reused"] is True
+    assert report["split_sizes"] == {"train": 28, "validation": 6, "test": 6}
 
 
 def test_loader_requires_explicit_quality_and_timezone(tmp_path) -> None:

@@ -6,7 +6,7 @@ import hashlib
 import json
 import math
 from collections import Counter
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -215,6 +215,8 @@ def prepare_model_rows(rows: tuple[ExperimentRow, ...]) -> tuple[ExperimentRow, 
     if any(not row.property_cluster_id for row in candidates):
         raise ValueError("Clean rows require property_cluster_id before splitting")
     ready = tuple(row for row in candidates if _model_ready(row))
+    if len({row.observation_id for row in ready}) != len(ready):
+        raise ValueError("Model-ready observation IDs must be unique")
     cities = {row.city for row in ready}
     if len(cities) > 1:
         raise ValueError("Modeling requires a single-city input cohort")
@@ -271,6 +273,9 @@ def run_offline_experiment(
     *,
     seed: int = 42,
     models: tuple[str, ...] | None = None,
+    validation_share: float = 0.15,
+    test_share: float = 0.15,
+    split_manifest: dict[str, Any] | None = None,
 ) -> tuple[dict[str, Any], dict[str, Any]]:
     """Select on validation only, refit the winner, then evaluate test once."""
 
@@ -291,7 +296,16 @@ def run_offline_experiment(
     if not available:
         raise ValueError("No requested model is available; install optional ML extras")
     ready = prepare_model_rows(rows)
-    split = temporal_cluster_split(ready)
+    split = temporal_cluster_split(
+        ready, validation_share=validation_share, test_share=test_share
+    )
+    split_artifact = freeze_split_manifest(
+        ready, validation_share=validation_share, test_share=test_share
+    )
+    if split_manifest is not None and split_manifest != split_artifact:
+        raise ValueError(
+            "Split manifest does not match the input cohort or split protocol"
+        )
     train = _as_baseline_rows(split["train"])
     validation = _as_baseline_rows(split["validation"])
     test = _as_baseline_rows(split["test"])
@@ -305,18 +319,10 @@ def run_offline_experiment(
     winner = min(available, key=lambda name: validation_metrics[name]["mae_vnd"])
     final_predictions = _predict_named(winner, train + validation, test, seed=seed)
     test_metrics = evaluate_predictions(test, final_predictions)
-    split_artifact = {
-        "schema_version": "avm-temporal-cluster-split-v1",
-        "strategy": "chronological validation/test; earlier property clusters purged",
-        "validation_start_utc": split["validation_start"].isoformat(),
-        "test_start_utc": split["test_start"].isoformat(),
-        "train_ids": [row.observation_id for row in split["train"]],
-        "validation_ids": [row.observation_id for row in split["validation"]],
-        "test_ids": [row.observation_id for row in split["test"]],
-        "purged_train_rows": split["purged_train_rows"],
-        "purged_validation_rows": split["purged_validation_rows"],
-    }
     report = {
+        "requested_split_shares": split_artifact["requested_split_shares"],
+        "cohort_sha256": split_artifact["cohort_sha256"],
+        "split_manifest_reused": split_manifest is not None,
         "schema_version": "avm-offline-experiment-v1",
         "seed": seed,
         "target": "total apartment asking price, not transaction price",
@@ -342,6 +348,42 @@ def run_offline_experiment(
         ],
     }
     return report, split_artifact
+
+
+def freeze_split_manifest(
+    rows: tuple[ExperimentRow, ...],
+    *,
+    validation_share: float = 0.15,
+    test_share: float = 0.15,
+) -> dict[str, Any]:
+    """Describe a deterministic split without fitting or inspecting model scores."""
+    if any(
+        row.observed_at_provenance == "snapshot_file_mtime_provisional" for row in rows
+    ):
+        raise ValueError("Temporal validation requires trusted acquisition timestamps")
+    ready = prepare_model_rows(rows)
+    split = temporal_cluster_split(
+        ready, validation_share=validation_share, test_share=test_share
+    )
+    cohort = [asdict(row) for row in sorted(ready, key=lambda row: row.observation_id)]
+    cohort_json = json.dumps(cohort, sort_keys=True, default=str, allow_nan=False)
+    return {
+        "schema_version": "avm-temporal-cluster-split-v1",
+        "cohort_sha256": hashlib.sha256(cohort_json.encode("utf-8")).hexdigest(),
+        "requested_split_shares": {
+            "train": 1 - validation_share - test_share,
+            "validation": validation_share,
+            "test": test_share,
+        },
+        "strategy": "chronological validation/test; earlier property clusters purged",
+        "validation_start_utc": split["validation_start"].isoformat(),
+        "test_start_utc": split["test_start"].isoformat(),
+        "train_ids": [row.observation_id for row in split["train"]],
+        "validation_ids": [row.observation_id for row in split["validation"]],
+        "test_ids": [row.observation_id for row in split["test"]],
+        "purged_train_rows": split["purged_train_rows"],
+        "purged_validation_rows": split["purged_validation_rows"],
+    }
 
 
 def sha256_file(path: Path | str) -> str:
