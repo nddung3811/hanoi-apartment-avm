@@ -4,6 +4,8 @@ Dự án cá nhân của Nguyễn Duy Dũng: thu thập tin rao căn hộ, chu�
 
 [Evaluation](docs/CURRENT_STATUS.md) · [Architecture](docs/architecture/repo_architecture.md) · [Quick checks](#quick-checks)
 
+[Đánh giá chẩn đoán mới theo thời gian crawl](docs/research/current_crawl_temporal_review.md) đã chạy với manifest 70/15/15 khóa trước fit trên 1.671 observations Hà Nội. HistGradientBoosting được chọn bằng validation MAE; test có MAE 2,118 tỷ VND và **MdAPE 12,09%**. Phạm vi timestamp dưới 24 giờ nên kết quả mô tả đợt crawl hiện có. Bảng bên dưới giữ kết quả nghiên cứu ExtraTrees/U1 trước đó với cohort và target khác.
+
 ## Project overview
 
 An offline automated valuation pipeline for Vietnamese apartment asking prices. It turns listing snapshots into apartment-level observations, enriches them with project and OpenStreetMap features, groups possible reposts of the same property, and trains an ExtraTrees model on log price per square meter.
