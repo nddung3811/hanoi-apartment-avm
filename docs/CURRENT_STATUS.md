@@ -1,6 +1,10 @@
 # Trạng thái hiện tại
 
-Cập nhật: 22/10/2026. Đây là mục lục kết quả hiện hành, không thay thế manifest gốc của từng nghiên cứu.
+Cập nhật: 30/11/2026. Đây là mục lục kết quả hiện hành, không thay thế manifest gốc của từng nghiên cứu.
+
+## Đánh giá lại U1 trên split cố định
+
+[Báo cáo ExtraTrees/U1 split nhóm 70/15/15](research/u1_grouped_resplit_review.md) giữ cohort 9.071 observations, feature và cấu hình U1 lịch sử. Split mới gồm 6.350 train, 1.361 validation và 1.360 test. Test đạt MAPE 9,627300%, MdAPE 6,245391%, MAE 723.641.563 VND. Đây là đánh giá nội bộ trên cohort đã sử dụng, với nhóm listing/property không giao nhau; chưa có temporal holdout đáng tin cậy cho toàn cohort. Các số liệu slide dưới đây tiếp tục mô tả nghiên cứu lịch sử của chúng.
 
 ## Bản bàn giao
 
@@ -52,4 +56,4 @@ Dữ liệu, dự báo, SHAP matrix và mô hình vẫn giữ tại máy trong `
 
 Xem [inventory](../repo_cleanup_inventory.md). Slide cũ, gói nộp trùng và file dựng tạm đã được dọn theo danh sách. Lịch sử trạng thái/kế hoạch trước đây được giữ tại `reports/repository_cleanup_20261022/historical_docs/` để không mất bằng chứng; chúng không còn là kế hoạch đang thực hiện.
 
-Không chạy thêm mô hình hoặc mở lại nhánh QA trong đợt dọn này.
+Đợt dọn 22/10 đã kết thúc. Lần đánh giá U1 ngày 30/11 được ghi riêng trong báo cáo trên, giữ các artifact nghiên cứu lịch sử để đối chiếu.
