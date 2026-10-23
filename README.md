@@ -8,6 +8,8 @@ Dự án cá nhân của Nguyễn Duy Dũng: thu thập tin rao căn hộ, chu�
 
 [Chẩn đoán MAE và tuning validation](docs/research/u1_mae_diagnostics_and_validation_tuning.md) phân rã ảnh hưởng của nhóm giá cao và so sánh tám cấu hình trên cùng manifest. Cấu hình U1 gốc vẫn đạt MAE validation thấp nhất trong lưới đã thử.
 
+[Rà nguồn và mục tiêu học](docs/research/u1_learning_objectives_and_source_review.md) đối chiếu mười mẫu train cực trị, thử học tổng giá và loss absolute error. Hiệu chỉnh đầu ra được chọn từ validation đạt test MAPE 9,599%, MdAPE 6,093%, MAE 723,939 triệu VND; lần thử chưa giảm MAE test so với U1 cùng split.
+
 ## Project overview
 
 An offline automated valuation pipeline for Vietnamese apartment asking prices. It turns listing snapshots into apartment-level observations, enriches them with project and OpenStreetMap features, groups possible reposts of the same property, and trains an ExtraTrees model on log price per square meter.

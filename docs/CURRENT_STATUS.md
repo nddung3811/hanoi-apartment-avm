@@ -8,6 +8,8 @@ Cập nhật: 30/11/2026. Đây là mục lục kết quả hiện hành, không
 
 [Phân tích MAE và tuning validation](research/u1_mae_diagnostics_and_validation_tuning.md) dùng tám cấu hình ExtraTrees cố định, chọn bằng MAE validation và giữ nguyên manifest. Cấu hình gốc leaf 3, max_features 0.8 vẫn đứng đầu; lưới thử chưa giảm MAE validation.
 
+[Thử mục tiêu học và rà nguồn](research/u1_learning_objectives_and_source_review.md) giữ cùng split, thử bốn candidate trên validation rồi chọn hệ số đầu ra từ validation. Test sau hiệu chỉnh đạt MAE 723.938.662 VND, MAPE 9,599079%, MdAPE 6,093111%; chưa giảm MAE test. Audit mười mẫu train cực trị có chín mẫu khớp evidence và một trường hợp proxy nhiều căn cần kiểm tra tiếp; chưa áp dụng thay đổi nhãn.
+
 ## Bản bàn giao
 
 - [Slide v13](../output/slides/NguyenDuyDung_AVM_mentor_review_v13.pptx): bản hiện hành, giữ nguyên cả các sửa trực tiếp của người dùng.
