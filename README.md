@@ -4,7 +4,7 @@ Dự án cá nhân của Nguyễn Duy Dũng: thu thập tin rao căn hộ, chu�
 
 [Evaluation](docs/CURRENT_STATUS.md) · [Architecture](docs/architecture/repo_architecture.md) · [Quick checks](#quick-checks)
 
-[Đánh giá chẩn đoán mới theo thời gian crawl](docs/research/current_crawl_temporal_review.md) đã chạy với manifest 70/15/15 khóa trước fit trên 1.671 observations Hà Nội. HistGradientBoosting được chọn bằng validation MAE; test có MAE 2,118 tỷ VND và **MdAPE 12,09%**. Phạm vi timestamp dưới 24 giờ nên kết quả mô tả đợt crawl hiện có. Bảng bên dưới giữ kết quả nghiên cứu ExtraTrees/U1 trước đó với cohort và target khác.
+[Đánh giá lại ExtraTrees/U1](docs/research/u1_grouped_resplit_review.md) giữ đúng 39 trường logic và cohort 9.071 observations, với split nhóm định danh 70/15/15 cố định. Test mới đạt **MAPE 9,63%, MdAPE 6,25%, MAE 723,6 triệu VND**. Báo cáo đối chiếu đầy đủ với kết quả lịch sử trong bảng bên dưới và mô tả giới hạn của việc đổi phân hoạch.
 
 ## Project overview
 
