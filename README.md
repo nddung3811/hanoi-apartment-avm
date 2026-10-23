@@ -34,6 +34,17 @@ Run the baseline and leakage tests from the repository root:
 uv run --extra dev --extra ml-boost python -m pytest tests/test_baselines.py tests/test_avm_eda_leakage.py -q
 ```
 
+### Fixed train/validation/test protocol
+
+The offline runner defaults to chronological 70/15/15 boundaries before purging property clusters that reappear in later partitions. Actual partition sizes can shrink after purging. Freeze the cohort and split once, then reuse the manifest for each model comparison:
+
+```bash
+uv run python -m scripts.run_offline_avm_experiment --input observations.json --city Hanoi --trusted-time-only --validation-share 0.15 --test-share 0.15 --split-manifest reports/avm/split.json --freeze-only
+uv run --extra ml python -m scripts.run_offline_avm_experiment --input observations.json --city Hanoi --trusted-time-only --split-manifest reports/avm/split.json --models B0_global_median_unit_price B1_district_median_unit_price B4_random_forest
+```
+
+`observations.json` must follow the gated observation contract accepted by the offline loader. The manifest pins observation IDs, chronological boundaries, requested shares, purge counts and a SHA-256 of the eligible cohort including target values and property identity. Reuse rejects edited cohorts and protocol changes before fitting. Freezing refuses to overwrite an existing manifest. Model selection uses validation MAE, then refits the chosen model on train plus validation and scores test once. Repeated test-driven tuning requires a fresh external holdout. The historical MAPE above belongs to its original evaluation partition. The synthetic demo validates pipeline mechanics and has separate metrics.
+
 
 ## Xem kết quả
 
