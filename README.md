@@ -20,6 +20,14 @@ The reported holdout groups observations by property. Train and test share neith
 
 ### Quick checks
 
+Run a self-contained experiment from the repository root with synthetic apartments:
+
+```bash
+uv run --locked --extra ml python -m scripts.demo_synthetic_avm
+```
+
+The demo runs a time-based split with property-cluster purging, selects a model using validation MAE, and reports its metrics on synthetic test rows.
+
 Run the baseline and leakage tests from the repository root:
 
 ```bash
