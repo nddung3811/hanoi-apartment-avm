@@ -6,6 +6,8 @@ Cập nhật: 30/11/2026. Đây là mục lục kết quả hiện hành, không
 
 [Báo cáo ExtraTrees/U1 split nhóm 70/15/15](research/u1_grouped_resplit_review.md) giữ cohort 9.071 observations, feature và cấu hình U1 lịch sử. Split mới gồm 6.350 train, 1.361 validation và 1.360 test. Test đạt MAPE 9,627300%, MdAPE 6,245391%, MAE 723.641.563 VND. Đây là đánh giá nội bộ trên cohort đã sử dụng, với nhóm listing/property không giao nhau; chưa có temporal holdout đáng tin cậy cho toàn cohort. Các số liệu slide dưới đây tiếp tục mô tả nghiên cứu lịch sử của chúng.
 
+[Phân tích MAE và tuning validation](research/u1_mae_diagnostics_and_validation_tuning.md) dùng tám cấu hình ExtraTrees cố định, chọn bằng MAE validation và giữ nguyên manifest. Cấu hình gốc leaf 3, max_features 0.8 vẫn đứng đầu; lưới thử chưa giảm MAE validation.
+
 ## Bản bàn giao
 
 - [Slide v13](../output/slides/NguyenDuyDung_AVM_mentor_review_v13.pptx): bản hiện hành, giữ nguyên cả các sửa trực tiếp của người dùng.
