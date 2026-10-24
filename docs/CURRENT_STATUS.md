@@ -10,6 +10,8 @@ Cập nhật: 30/11/2026. Đây là mục lục kết quả hiện hành, không
 
 [Thử mục tiêu học và rà nguồn](research/u1_learning_objectives_and_source_review.md) giữ cùng split, thử bốn candidate trên validation rồi chọn hệ số đầu ra từ validation. Test sau hiệu chỉnh đạt MAE 723.938.662 VND, MAPE 9,599079%, MdAPE 6,093111%; chưa giảm MAE test. Audit mười mẫu train cực trị có chín mẫu khớp evidence và một trường hợp proxy nhiều căn cần kiểm tra tiếp; chưa áp dụng thay đổi nhãn.
 
+[Review cấu trúc feature và phân khúc](research/u1_structural_feature_review.md) so tám candidate cấu trúc và 21 tổ hợp theo MAE validation. Lựa chọn 75% U1 + 25% CatBoost tổng giá giảm MAE validation từ 486,744 xuống 484,354 triệu VND, nhưng test tăng lên 746,338 triệu VND. MdAPE test 5,899905%; phân khúc từ 20 tỷ trở lên là nơi MAE tổ hợp xấu hơn rõ nhất. Chưa có bằng chứng cải thiện MAE ngoài validation.
+
 ## Bản bàn giao
 
 - [Slide v13](../output/slides/NguyenDuyDung_AVM_mentor_review_v13.pptx): bản hiện hành, giữ nguyên cả các sửa trực tiếp của người dùng.
