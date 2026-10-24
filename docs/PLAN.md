@@ -1,23 +1,18 @@
-# Kế hoạch hiện hành
+# Trạng thái bảo trì và bàn giao
 
-Cập nhật: 22/10/2026.
+Cập nhật: 30/11/2026.
 
-Nghiên cứu và slide hiện hành được dẫn ở [CURRENT_STATUS](CURRENT_STATUS.md). Không có lệnh chạy thêm mô hình, đổi dữ liệu hoặc mở lại QA.
+Vòng nghiên cứu AVM đã kết thúc theo yêu cầu của chủ repo. Không còn task tuning, làm sạch dữ liệu hoặc train thêm trên bộ dữ liệu thật đang được giao. Các runner và báo cáo được giữ để đối chiếu và tái lập khi có yêu cầu mới.
 
-## Đợt dọn và bàn giao
+## Phạm vi đã chốt
 
-1. Giữ slide v13, kịch bản v13, gói Overleaf và các tệp LaTeX đang được sử dụng.
-2. Xóa phiên bản slide cũ, bản xuất trùng, thư mục dựng tạm và tài liệu điều phối đã hết vai trò.
-3. Giữ code, cấu hình, kiểm thử và bằng chứng kết quả; dữ liệu thô/mô hình không đưa lên Git.
-4. Kiểm tra hash bản giữ lại, cấu trúc PPTX/ZIP, phụ thuộc LaTeX, liên kết tài liệu, `git diff --check` và danh sách file chuẩn bị commit.
-5. Commit và push nhánh hiện tại theo yêu cầu người dùng. Ghi rõ nếu quyền truy cập hoặc kết nối ngăn hoàn tất.
+- README giới thiệu pipeline, tách rõ kết quả split cố định và nghiên cứu lịch sử.
+- Kết quả hiện hành ở [CURRENT_STATUS](CURRENT_STATUS.md); từng ablation và audit ở [mục lục nghiên cứu](research/README.md).
+- Code, feature contract, kiểm thử và bản bàn giao hiện hành được giữ nguyên phạm vi. Dữ liệu nguồn, dự báo từng dòng và model binary vẫn ở máy.
+- Quick start dùng dữ liệu mô phỏng; không yêu cầu crawl, API key hoặc mở lại benchmark.
 
-Tiêu chí hoàn thành: bản bàn giao không đổi nội dung, không mất phụ thuộc báo cáo, không có secret/dữ liệu thô trong phần commit và xác nhận được kết quả push. Chi tiết thao tác ở [inventory](../repo_cleanup_inventory.md).
+## Khi bảo trì tiếp
 
-Kế hoạch điều phối cũ được giữ riêng trong `reports/repository_cleanup_20261022/historical_docs/docs/PLAN.md`.
+Đọc hướng dẫn áp dụng và contract liên quan, giữ provenance/manifest của artifact gốc, chạy kiểm tra phù hợp với thay đổi. Mọi nghiên cứu mới phải nêu riêng phạm vi dữ liệu, cách chọn cấu hình và việc đã sử dụng holdout. Không coi kế hoạch hoặc metric lịch sử là kết quả mới.
 
-## Kết quả đợt dọn
-
-Đã dọn khoảng 8,16 GB; hash bản giao không đổi, 152 hash của gói kết quả khớp, đủ phụ thuộc LaTeX và kiểm tra liên kết/diff đạt. Chưa biên dịch PDF hoặc chạy lại kiểm thử mô hình.
-
-**Commit/push chưa thực hiện được:** `git add` không tạo được `.git/index.lock` vì `Permission denied` trong môi trường hiện tại. Chưa tạo commit mới; cần chạy Git từ terminal có quyền ghi repository. Không sửa ACL hoặc thay đổi quyền của `.git`.
+Đợt dọn 22/10 được lưu trong [inventory](../repo_cleanup_inventory.md); tài liệu điều phối cũ ở `reports/repository_cleanup_20261022/historical_docs/`.

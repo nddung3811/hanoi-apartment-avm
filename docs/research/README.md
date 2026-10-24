@@ -1,6 +1,23 @@
 # Nghiên cứu nguồn và đối chiếu
 
-Quy chuẩn cập nhật theo chủ đề xem [README gốc](../../README.md#quy-chuẩn-tạo-và-cập-nhật-tài-liệu). Trạng thái hiện hành ở [CURRENT_STATUS.md](../CURRENT_STATUS.md); thứ tự công việc ở [PLAN.md](../PLAN.md).
+Quy chuẩn cập nhật theo chủ đề xem [README gốc](../../README.md#documentation-conventions). Kết quả tham chiếu ở [CURRENT_STATUS.md](../CURRENT_STATUS.md); trạng thái bảo trì ở [PLAN.md](../PLAN.md). Vòng benchmark hiện đã đóng; các báo cáo dưới đây giữ bằng chứng của từng thử nghiệm.
+
+## Fixed-split model studies
+
+Các nghiên cứu này giữ cohort 9.071 observations và split nhóm 6.350 / 1.361 / 1.360. Chọn cấu hình bằng validation, ghi rõ việc test đã được dùng trong nghiên cứu nội bộ. Không gộp metric của các split thành một kết quả.
+
+| Báo cáo | Câu hỏi | Kết quả chính |
+| --- | --- | --- |
+| [ExtraTrees/U1 trên split nhóm](u1_grouped_resplit_review.md) | Giữ pipeline lịch sử, đánh giá với manifest mới | Tham chiếu: test MAPE 9,63%, MdAPE 6,25%, MAE 723,64 triệu VND |
+| [Chẩn đoán MAE và tuning](u1_mae_diagnostics_and_validation_tuning.md) | Phân rã đuôi giá, so tám cấu hình ExtraTrees | Cấu hình U1 gốc vẫn đứng đầu lưới validation |
+| [Mục tiêu học và rà nguồn](u1_learning_objectives_and_source_review.md) | Đổi loss/target và hiệu chỉnh đầu ra | Test MAE 723,94 triệu; chưa giảm so tham chiếu |
+| [Feature, residual và donor profiles](u1_structural_feature_review.md) | Native categories, tham chiếu, donor profiles và blends | Tổ hợp chọn trên validation có test MAE 746,34 triệu |
+| [Audit nguồn từ 20 tỷ](u1_high_value_source_review.md) | Kiểm tra cặp giá–diện tích của 226 observations | 30 mẫu còn mơ hồ; chưa đủ bằng chứng sửa số |
+| [Ablation bỏ 27 mẫu train](u1_train_exclusion_ablation.md) | Lọc tạm ambiguity, giữ dữ liệu gốc và holdout | Không cải thiện MAE; không áp dụng overlay |
+| [Chuyên gia phân khúc cao cấp](u1_high_value_specialists.md) | Fit riêng nhóm từ 20 tỷ, routing không dùng query target | Test MAE 764,50 triệu; thiếu phủ ở vùng từ 80 tỷ |
+| [Hedonic Ridge ngoại suy](u1_hedonic_extrapolation.md) | Log-linear, kiểm tra stress theo nhóm trong train | Validation MAE 479,03 triệu, test 766,09 triệu; chưa thay pipeline |
+
+Các báo cáo giữ đầy đủ metric, protocol, provenance và giới hạn của kết luận. Không có candidate bổ sung nào được đẩy thành pipeline mặc định từ các kết quả trên.
 
 ## Báo cáo cập nhật theo chủ đề
 

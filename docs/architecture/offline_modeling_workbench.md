@@ -32,3 +32,23 @@ Rows được xếp theo `observed_at` UTC. 15% cuối là test, 15% trước đ
 B0 median giá/m² toàn train, B1 median theo district có global fallback; tất cả model học máy khả dụng đều fit **chỉ train** để chọn bằng validation MAE. Model thắng được fit lại trên train+validation và đánh giá test đúng một lần. Báo cáo test chỉ chứa metric của model đã chọn, tránh chọn lại model theo test. Đây vẫn là diagnostic asking-price benchmark, không phải định giá giao dịch.
 
 `observed_at` phải phản ánh lúc dữ liệu thực sự khả dụng, không lấy ngày hiện tại để lấp thiếu. Khi chưa có lịch sử nhiều đợt crawl hoặc cluster ID đáng tin, `--eda-only` là chế độ phù hợp; không tuyên bố temporal test có ý nghĩa từ một snapshot ngắn.
+
+## CLI và manifest cố định
+
+CLI hiện có hỗ trợ ghi manifest trước khi fit và tái dùng manifest cho cùng cohort. Đây là workflow temporal của workbench; kết quả ExtraTrees/U1 trên split nhóm được mô tả riêng ở [trạng thái đánh giá](../CURRENT_STATUS.md). Demo ở README dùng dữ liệu mô phỏng để kiểm tra workflow, không tái lập metric nghiên cứu dữ liệu thật.
+
+Từ root repo, với `observations.json` tuân thủ hợp đồng input trên và có bằng chứng timestamp đáng tin cậy:
+
+```powershell
+uv run --locked --extra ml python -m scripts.run_offline_avm_experiment `
+  --input observations.json --city Hanoi --trusted-time-only `
+  --validation-share 0.15 --test-share 0.15 `
+  --split-manifest reports/avm/split.json --freeze-only
+
+uv run --locked --extra ml python -m scripts.run_offline_avm_experiment `
+  --input observations.json --city Hanoi --trusted-time-only `
+  --split-manifest reports/avm/split.json `
+  --models B0_global_median_unit_price B1_district_median_unit_price B4_random_forest
+```
+
+Manifest ghim ID, cutoff, tỷ lệ yêu cầu, số mẫu purge và hash cohort chứa target/identity. Freeze không ghi đè manifest đã tồn tại; reuse từ chối cohort hoặc protocol đã đổi trước khi fit. Mặc định chia theo thời gian 70/15/15 trước purge, nên số mẫu thực tế có thể giảm. Chọn bằng validation MAE, refit trên train + validation rồi chấm model đã chọn trên test. Các lần tối ưu đã xem test phải ghi rõ lịch sử sử dụng holdout.

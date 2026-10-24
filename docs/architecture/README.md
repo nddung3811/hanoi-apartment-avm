@@ -1,6 +1,6 @@
 # Kiến trúc
 
-Quy chuẩn cập nhật ở [README gốc](../../README.md#quy-chuẩn-tạo-và-cập-nhật-tài-liệu). Các file ở đây sở hữu hợp đồng kỹ thuật, không giữ bảng tiến độ hoặc kết quả của mỗi phiên. Công việc và tiêu chí nghiệm thu ở [PLAN.md](../PLAN.md).
+Quy chuẩn cập nhật ở [README gốc](../../README.md#documentation-conventions). Các file ở đây sở hữu hợp đồng kỹ thuật, không giữ bảng tiến độ hoặc kết quả của mỗi phiên. Trạng thái bảo trì và bàn giao ở [PLAN.md](../PLAN.md).
 
 ## Pipeline Batdongsan hiện hành
 
