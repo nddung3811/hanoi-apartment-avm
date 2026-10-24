@@ -88,3 +88,15 @@ See the [public release scope and privacy review](docs/PUBLICATION.md) for what 
 ## License
 
 Code is released under the [MIT License](LICENSE). Source access conditions are recorded in the [research documentation](docs/research/README.md#điều-kiện-truy-cập-nguồn).
+
+
+## Lightweight CI
+
+[Offline checks](.github/workflows/offline-ci.yml) run on the standard Ubuntu runner
+only while the repository is public. No deployments, API calls, model/data downloads,
+research training or artifact uploads are part of this job. Dependencies are installed
+before the tests. The workflow has read-only permissions, pinned actions and a timeout.
+
+The scope is synthetic offline experiments, small baseline fixtures and leakage
+checks. Historical data bundles and full research runs are not required. Network
+sockets are disabled during pytest.
