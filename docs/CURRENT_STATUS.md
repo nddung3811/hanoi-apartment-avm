@@ -14,6 +14,8 @@ Cập nhật: 30/11/2026. Đây là mục lục kết quả hiện hành, không
 
 ## Bản bàn giao
 
+[Audit nguồn nhóm từ 20 tỷ](research/u1_high_value_source_review.md) đã đối chiếu 226 observations, trong đó 58 mẫu cần review thêm và 30 mẫu vẫn mơ hồ. Không sửa nhãn, diện tích hoặc loại mẫu khi chưa có giá trị thay thế được xác minh. Giữ nguyên manifest; replay xác nhận các metric cũ, chưa có cải thiện MAE.
+
 - [Slide v13](../output/slides/NguyenDuyDung_AVM_mentor_review_v13.pptx): bản hiện hành, giữ nguyên cả các sửa trực tiếp của người dùng.
 - [Kịch bản v13](../output/slides/NguyenDuyDung_AVM_kich_ban_thuyet_trinh_v13.md).
 - [Nguồn LaTeX](../report/README.md): nghiên cứu tổng giá trước nhánh đơn giá. Không thay số liệu báo cáo bằng số liệu slide khi chưa biên tập lại nghiên cứu tương ứng.
