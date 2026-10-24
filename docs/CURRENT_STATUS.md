@@ -16,6 +16,8 @@ Cập nhật: 30/11/2026. Đây là mục lục kết quả hiện hành, không
 
 [Audit nguồn nhóm từ 20 tỷ](research/u1_high_value_source_review.md) đã đối chiếu 226 observations, trong đó 58 mẫu cần review thêm và 30 mẫu vẫn mơ hồ. Không sửa nhãn, diện tích hoặc loại mẫu khi chưa có giá trị thay thế được xác minh. Giữ nguyên manifest; replay xác nhận các metric cũ, chưa có cải thiện MAE.
 
+[Ablation bỏ tạm 27 mẫu train](research/u1_train_exclusion_ablation.md) giữ nguyên validation/test và train lại U1 cùng tổ hợp 75% U1 + 25% CatBoost. MAE validation U1 tăng từ 486,744 lên 500,523 triệu VND; tổ hợp tăng từ 484,354 lên 496,381 triệu VND. MAE test U1 gần như không đổi, 723,642 lên 723,779 triệu; tổ hợp tăng từ 746,338 lên 748,130 triệu. Lựa chọn đã khóa là tổ hợp dùng train đầy đủ; không áp dụng overlay vào dữ liệu hoặc pipeline mặc định.
+
 - [Slide v13](../output/slides/NguyenDuyDung_AVM_mentor_review_v13.pptx): bản hiện hành, giữ nguyên cả các sửa trực tiếp của người dùng.
 - [Kịch bản v13](../output/slides/NguyenDuyDung_AVM_kich_ban_thuyet_trinh_v13.md).
 - [Nguồn LaTeX](../report/README.md): nghiên cứu tổng giá trước nhánh đơn giá. Không thay số liệu báo cáo bằng số liệu slide khi chưa biên tập lại nghiên cứu tương ứng.
