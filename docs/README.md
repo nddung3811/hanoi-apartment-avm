@@ -8,6 +8,7 @@
 | Ngữ nghĩa dữ liệu, audit và quyết định nghiên cứu | [Nghiên cứu](research/README.md) |
 | Nguồn báo cáo | [LaTeX](../report/README.md) |
 | Phạm vi dọn repository | [Inventory](../repo_cleanup_inventory.md) |
+| Phạm vi public và rà soát riêng tư | [Publication](PUBLICATION.md) |
 
 Các tài liệu nghiên cứu cũ có phạm vi và mẫu số riêng. Dùng trạng thái hiện hành để tìm kết quả mới, không lấy số từ một kế hoạch hoặc báo cáo lịch sử làm kết quả cuối.
 

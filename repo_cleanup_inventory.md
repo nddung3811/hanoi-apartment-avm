@@ -2,6 +2,8 @@
 
 Ngày: 22/10/2026. Thực hiện theo yêu cầu xóa bản cũ, giữ tài liệu cần thiết rồi commit/push.
 
+Đây là inventory lịch sử của lần bàn giao private. Khi xuất bản public, gói Overleaf chứa bảng từng dòng được giữ riêng và loại khỏi lịch sử Git public; xem [phạm vi xuất bản](docs/PUBLICATION.md). Các hash bên dưới tiếp tục mô tả bản bàn giao private, không khẳng định mọi artifact đều được phân phối công khai.
+
 ## Bản được giữ
 
 | Bản giao | SHA-256 |

@@ -73,7 +73,7 @@ For supplied datasets, see the [input contract and frozen-manifest CLI](docs/arc
 - [Architecture and module contracts](docs/architecture/README.md).
 - [Research index](docs/research/README.md), including source audits and unsuccessful alternatives.
 - [Presentation](output/slides/NguyenDuyDung_AVM_mentor_review_v13.pptx) and [speaker notes](output/slides/NguyenDuyDung_AVM_kich_ban_thuyet_trinh_v13.md).
-- [LaTeX report](report/README.md) and [Overleaf package](output/AVM_bao_cao_ca_nhan_final_v5_layout_fix_Overleaf.zip).
+- [LaTeX report source](report/README.md). The full Overleaf export stays private because it contains row-level research tables.
 
 The slides describe the historical unit-price study. The LaTeX report covers an earlier total-price study; their metrics belong to separate experiments. Technical research notes are mainly in Vietnamese.
 
@@ -82,6 +82,8 @@ The slides describe the historical unit-price study. The LaTeX report covers an 
 Keep current results in [CURRENT_STATUS](docs/CURRENT_STATUS.md), maintenance status in [PLAN](docs/PLAN.md), contracts under `docs/architecture/` and study evidence under `docs/research/`. Preserve input manifests and hashes with local run artifacts. Raw listings, contact information, credentials and fitted model binaries are not published with the checkout.
 
 The research round is closed; existing runners remain available for reproduction. See the [documentation index](docs/README.md) and [cleanup inventory](repo_cleanup_inventory.md).
+
+See the [public release scope and privacy review](docs/PUBLICATION.md) for what is included in this checkout. Raw research tables and the full Overleaf export are excluded from the public Git history.
 
 ## License
 

@@ -6,7 +6,7 @@ Báo cáo cá nhân của Nguyễn Duy Dũng. `main.tex`, `chapters/`, `appendic
 
 Trên Overleaf: mở `main.tex`, chọn **XeLaTeX**, chạy **Recompile from scratch**. Trên Windows có LaTeX, chạy `./build_report.ps1`. Không cần Biber.
 
-[Gói Overleaf đã bàn giao](../output/AVM_bao_cao_ca_nhan_final_v5_layout_fix_Overleaf.zip) là bản xuất cuối đã lưu. Khi chỉnh nguồn tiếp, tạo lại gói từ nguồn hiện hành thay vì dùng một gói cũ.
+Gói Overleaf đầy đủ được giữ trong lưu trữ private vì có các bảng nghiên cứu từng dòng. Gói đó không nằm trong lịch sử Git public. Checkout này giữ nguồn LaTeX, hình và bảng đã chọn; xem [phạm vi xuất bản](../docs/PUBLICATION.md). Chưa biên dịch lại PDF trong đợt rà soát xuất bản này.
 
 ## Phạm vi kết quả
 

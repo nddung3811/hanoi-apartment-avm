@@ -1,0 +1,13 @@
+# Extend every default rule. Only one exact model-registry assignment is exempt.
+[extend]
+useDefault = true
+
+[[rules]]
+id = "generic-api-key"
+
+[[rules.allowlists]]
+description = "OOF baseline model identifier, not authentication material"
+condition = "AND"
+regexTarget = "line"
+paths = ['''(^|/)scripts/run_comparable_ablation\.py$''']
+regexes = ['''^\s*reference_key\s*=\s*"M1__B0_structural_GEO15"\s*$''']
