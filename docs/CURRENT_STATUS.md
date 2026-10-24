@@ -1,30 +1,31 @@
 # Trạng thái hiện tại
 
-Cập nhật: 30/11/2026. Đây là mục lục kết quả hiện hành, không thay thế manifest gốc của từng nghiên cứu.
+Cập nhật: 30/11/2026. Vòng nghiên cứu AVM đã khép lại; repo giữ code, demo và bằng chứng để tái lập. Không có benchmark mới hoặc tác vụ huấn luyện dữ liệu thật đang được mở.
 
-## Đánh giá lại U1 trên split cố định
+## Kết quả tham chiếu trên split cố định
 
-[Báo cáo ExtraTrees/U1 split nhóm 70/15/15](research/u1_grouped_resplit_review.md) giữ cohort 9.071 observations, feature và cấu hình U1 lịch sử. Split mới gồm 6.350 train, 1.361 validation và 1.360 test. Test đạt MAPE 9,627300%, MdAPE 6,245391%, MAE 723.641.563 VND. Đây là đánh giá nội bộ trên cohort đã sử dụng, với nhóm listing/property không giao nhau; chưa có temporal holdout đáng tin cậy cho toàn cohort. Các số liệu slide dưới đây tiếp tục mô tả nghiên cứu lịch sử của chúng.
+[Báo cáo ExtraTrees/U1 split nhóm 70/15/15](research/u1_grouped_resplit_review.md) giữ cohort 9.071 observations, 39 feature logic và cấu hình U1 lịch sử. Manifest gồm **6.350 train, 1.361 validation và 1.360 test**, với listing/property không giao nhau giữa các tập.
 
-[Phân tích MAE và tuning validation](research/u1_mae_diagnostics_and_validation_tuning.md) dùng tám cấu hình ExtraTrees cố định, chọn bằng MAE validation và giữ nguyên manifest. Cấu hình gốc leaf 3, max_features 0.8 vẫn đứng đầu; lưới thử chưa giảm MAE validation.
+| Metric test | ExtraTrees / U1 |
+| --- | ---: |
+| MAPE | 9,627300% |
+| MdAPE | 6,245391% |
+| MAE tổng giá | 723.641.563 VND |
 
-[Thử mục tiêu học và rà nguồn](research/u1_learning_objectives_and_source_review.md) giữ cùng split, thử bốn candidate trên validation rồi chọn hệ số đầu ra từ validation. Test sau hiệu chỉnh đạt MAE 723.938.662 VND, MAPE 9,599079%, MdAPE 6,093111%; chưa giảm MAE test. Audit mười mẫu train cực trị có chín mẫu khớp evidence và một trường hợp proxy nhiều căn cần kiểm tra tiếp; chưa áp dụng thay đổi nhãn.
+Đây là đánh giá nội bộ trên cohort đã được sử dụng, chưa có temporal holdout độc lập đáng tin cậy cho toàn cohort. Mô hình ước lượng giá chào bán. Các số liệu lịch sử của slide ở phần dưới tiếp tục thuộc nghiên cứu gốc, không thay bằng kết quả split mới.
 
-[Review cấu trúc feature và phân khúc](research/u1_structural_feature_review.md) so tám candidate cấu trúc và 21 tổ hợp theo MAE validation. Lựa chọn 75% U1 + 25% CatBoost tổng giá giảm MAE validation từ 486,744 xuống 484,354 triệu VND, nhưng test tăng lên 746,338 triệu VND. MdAPE test 5,899905%; phân khúc từ 20 tỷ trở lên là nơi MAE tổ hợp xấu hơn rõ nhất. Chưa có bằng chứng cải thiện MAE ngoài validation.
+## Nghiên cứu bổ sung
+
+[Mục lục nghiên cứu trên cùng split](research/README.md#fixed-split-model-studies) tập hợp tuning, mục tiêu học, donor profiles, audit nguồn, thử loại 27 mẫu train, chuyên gia giá cao và hedonic Ridge. Giữ đầy đủ kết quả validation/test, kể cả khi không cải thiện MAE. Các thử nghiệm này chưa thay pipeline tham chiếu; dữ liệu gốc và manifest không đổi.
+
+Giới hạn nổi bật ở đuôi giá: train chỉ có 1 mẫu từ 80 tỷ, validation không có mẫu nào và test có 4 mẫu. Không xóa hoặc sửa các căn đó chỉ vì residual cao; xem evidence và giới hạn trong từng báo cáo.
 
 ## Bản bàn giao
 
-[Audit nguồn nhóm từ 20 tỷ](research/u1_high_value_source_review.md) đã đối chiếu 226 observations, trong đó 58 mẫu cần review thêm và 30 mẫu vẫn mơ hồ. Không sửa nhãn, diện tích hoặc loại mẫu khi chưa có giá trị thay thế được xác minh. Giữ nguyên manifest; replay xác nhận các metric cũ, chưa có cải thiện MAE.
-
-[Ablation bỏ tạm 27 mẫu train](research/u1_train_exclusion_ablation.md) giữ nguyên validation/test và train lại U1 cùng tổ hợp 75% U1 + 25% CatBoost. MAE validation U1 tăng từ 486,744 lên 500,523 triệu VND; tổ hợp tăng từ 484,354 lên 496,381 triệu VND. MAE test U1 gần như không đổi, 723,642 lên 723,779 triệu; tổ hợp tăng từ 746,338 lên 748,130 triệu. Lựa chọn đã khóa là tổ hợp dùng train đầy đủ; không áp dụng overlay vào dữ liệu hoặc pipeline mặc định.
-
-[Chuyên gia cho nhóm từ 20 tỷ](research/u1_high_value_specialists.md) so tám candidate với routing không đọc giá thật của query. Validation chọn CatBoost chuyên gia trộn 50% khi dự báo nền từ 20 tỷ, MAE giảm từ 484,354 xuống 483,814 triệu. Test MAE tăng từ 746,338 lên 764,497 triệu; nhóm 20–80 tỷ cải thiện nhưng từ 80 tỷ xấu hơn. Train/validation/test chỉ có 1/0/4 mẫu từ 80 tỷ, giữ nguyên split và pipeline mặc định.
-
-[Hedonic Ridge ngoại suy](research/u1_hedonic_extrapolation.md) thử tám candidate không dùng giá tham chiếu trong expert, kèm stress giữ riêng nhóm từ 40 tỷ ngay trong train. Validation chọn train từ 10 tỷ, alpha 10, strength 0.5; MAE 479,030 triệu. Test MAE 766,093 triệu so nền 746,338 triệu, chưa cải thiện. Nhóm từ 80 tỷ giảm lỗi so chuyên gia cây trước nhưng vẫn kém nền; giữ nguyên dữ liệu, split và pipeline mặc định.
-
-- [Slide v13](../output/slides/NguyenDuyDung_AVM_mentor_review_v13.pptx): bản hiện hành, giữ nguyên cả các sửa trực tiếp của người dùng.
-- [Kịch bản v13](../output/slides/NguyenDuyDung_AVM_kich_ban_thuyet_trinh_v13.md).
-- [Nguồn LaTeX](../report/README.md): nghiên cứu tổng giá trước nhánh đơn giá. Không thay số liệu báo cáo bằng số liệu slide khi chưa biên tập lại nghiên cứu tương ứng.
+- [Slide v13](../output/slides/NguyenDuyDung_AVM_mentor_review_v13.pptx) và [kịch bản v13](../output/slides/NguyenDuyDung_AVM_kich_ban_thuyet_trinh_v13.md).
+- [Nguồn LaTeX](../report/README.md): nghiên cứu tổng giá trước nhánh đơn giá.
+- [README](../README.md#quick-checks): demo mô phỏng và kiểm tra workflow không cần dữ liệu nguồn.
+- [Trạng thái bảo trì](PLAN.md): đóng vòng benchmark, giữ đường tái lập và giới hạn kết quả.
 
 ## Nghiên cứu dùng cho slide
 

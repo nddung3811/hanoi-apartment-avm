@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "hanoi-apartment-avm"
 version = "0.1.0"
-description = "Research foundation for a Hanoi apartment asking-price AVM."
+description = "Offline apartment asking-price valuation with source audits and geospatial features."
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
 license = { file = "LICENSE" }
