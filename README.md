@@ -12,6 +12,8 @@ Dự án cá nhân của Nguyễn Duy Dũng: thu thập tin rao căn hộ, chu�
 
 [Review feature và phân khúc giá](docs/research/u1_structural_feature_review.md) bổ sung native categories, reference residual, donor profiles và tổ hợp hai mô hình. Tổ hợp chọn trên validation đạt test MdAPE 5,900% nhưng MAE 746,338 triệu VND, nên đợt này chưa đạt mục tiêu giảm MAE holdout. Báo cáo có bảng sai số riêng từng khoảng giá.
 
+[Chuyên gia phân khúc từ 20 tỷ](docs/research/u1_high_value_specialists.md) dùng routing từ feature/dự báo, chọn trên validation. MAE test chưa cải thiện; phân rã cho thấy train chỉ có một mẫu từ 80 tỷ và validation không có mẫu nào ở khoảng này.
+
 ## Project overview
 
 [Audit nguồn nhóm từ 20 tỷ](docs/research/u1_high_value_source_review.md) đối chiếu 226 observations với snapshot gốc. Có 30 mẫu còn mơ hồ, chưa đủ bằng chứng thay giá hoặc diện tích; giữ nguyên cohort/split và xác minh lại kết quả validation–test từ dự báo đã lưu. [Ablation bỏ tạm 27 mẫu train](docs/research/u1_train_exclusion_ablation.md) làm MAE validation tăng ở cả U1 và tổ hợp cố định, nên tiếp tục giữ train đầy đủ.
