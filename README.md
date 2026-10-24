@@ -14,7 +14,7 @@ Dự án cá nhân của Nguyễn Duy Dũng: thu thập tin rao căn hộ, chu�
 
 ## Project overview
 
-[Audit nguồn nhóm từ 20 tỷ](docs/research/u1_high_value_source_review.md) đối chiếu 226 observations với snapshot gốc. Có 30 mẫu còn mơ hồ, chưa đủ bằng chứng thay giá hoặc diện tích; giữ nguyên cohort/split và xác minh lại kết quả validation–test từ dự báo đã lưu.
+[Audit nguồn nhóm từ 20 tỷ](docs/research/u1_high_value_source_review.md) đối chiếu 226 observations với snapshot gốc. Có 30 mẫu còn mơ hồ, chưa đủ bằng chứng thay giá hoặc diện tích; giữ nguyên cohort/split và xác minh lại kết quả validation–test từ dự báo đã lưu. [Ablation bỏ tạm 27 mẫu train](docs/research/u1_train_exclusion_ablation.md) làm MAE validation tăng ở cả U1 và tổ hợp cố định, nên tiếp tục giữ train đầy đủ.
 
 An offline automated valuation pipeline for Vietnamese apartment asking prices. It turns listing snapshots into apartment-level observations, enriches them with project and OpenStreetMap features, groups possible reposts of the same property, and trains an ExtraTrees model on log price per square meter.
 
